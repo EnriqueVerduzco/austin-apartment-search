@@ -806,8 +806,8 @@
   "sqftMin": 684,
   "sqftMax": 684,
   "url": "https://www.parkatsummersgrove.com/floorplans",
-  "note": "Only 1x1 plan is The Briar Grove (684 sqft): 'Call for details', no online price (apartmentratings also shows no price for it). The 1 bed/1.5 bath plans (China Grove 814sf $895 on apartmentratings, Green Grove 839sf from $1,130) are excluded.",
-  "checkedAt": "2026-11-27",
+  "note": "Only 1x1 plan is The Briar Grove (684 sqft): 'Call for details', no online price (rechecked 2026-11-28). The Green Grove is 1bd/1.5ba, $1,130, excluded.",
+  "checkedAt": "2026-11-28",
   "method": "browser (sonnet agent)"
  },
  "512345705778759": {
@@ -1510,9 +1510,9 @@
   "totalMin": null,
   "sqftMin": null,
   "sqftMax": null,
-  "url": "https://www.thereserveaustin.com/",
-  "note": "could not check: browser navigation to thereserveaustin.com denied/failed; web search found no alternate official site",
-  "checkedAt": "2026-11-27",
+  "url": "https://www.apartmentratings.com/tx/austin/the-reserve_512440885578745/",
+  "note": "could not check: browser navigation to thereserveaustin.com denied/failed; web search (standard) found no official site, only third-party listings. apartmentratings shows $910-$1,515 (unconfirmed)",
+  "checkedAt": "2026-11-28",
   "method": "browser (sonnet agent)"
  },
  "512873720078758": {
@@ -1677,8 +1677,8 @@
   "sqftMin": null,
   "sqftMax": null,
   "url": "https://www.rentcafe.com/apartments/tx/austin/ethos-apartments-1/default.aspx",
-  "note": "could not check: no website in input, web search found no official site, RentCafe page redirects to a generic Austin search",
-  "checkedAt": "2026-11-27",
+  "note": "could not check: no official site found (web search standard returned only third-party listings); RentCafe page redirects to the Austin search results. Possibly 8001 S IH-35 Frontage Rd, managed by Highmark Residential (unconfirmed).",
+  "checkedAt": "2026-11-28",
   "method": "browser (sonnet agent)"
  },
  "866813857678728": {
@@ -1843,14 +1843,15 @@
   "method": "browser (sonnet agent)"
  },
  "512472391478705": {
-  "min": null,
-  "max": null,
-  "totalMin": null,
-  "sqftMin": null,
-  "sqftMax": null,
-  "url": "https://www.apartments.com/river-oaks-austin-tx/r6njp20/",
-  "note": "could not check: no official website found (3001 Medical Arts St, Hancock area; web search returned only third-party listings). Third-party sites show 1 bed 767 sf around $1,399-$1,654, unconfirmed and not from the property",
-  "checkedAt": "2026-11-27",
+  "min": 1399,
+  "max": 1399,
+  "totalMin": 1481,
+  "sqftMin": 767,
+  "sqftMax": 767,
+  "url": "https://www.rainieratx.com/listings/detail/be8ff65e-b624-4345-a81c-e5cc6d42389f",
+  "website": "https://www.rainieratx.com/river-oaks",
+  "note": "Official page is on Rainier Management site. Only 1x1 listed: unit #218 767sqft, available 12/30/2026, base rent $1,399, total monthly $1,481 with required fees (internet $55, pest $6.50, utilities admin $5.50, damage waiver $15). Admin fee $250, app fee $70, deposit $500 one-time. 12-month term not stated.",
+  "checkedAt": "2026-11-28",
   "method": "browser (sonnet agent)"
  },
  "9199332346275190972": {
@@ -1961,15 +1962,14 @@
   "method": "browser (sonnet agent)"
  },
  "512326500078745": {
-  "min": null,
-  "max": null,
+  "min": 1100,
+  "max": 1568,
   "totalMin": null,
   "sqftMin": 590,
   "sqftMax": 934,
-  "url": "https://www.bridgeatsococrossing.com/models",
-  "website": "https://www.bridgeatsococrossing.com/",
-  "note": "1x1 plans Charles 590-689sf, Clapton 705sf, Joplin 760sf, King 860-934sf all show 'Est. Total Monthly Leasing Price: Call For Pricing'; no prices published (apartmentratings listed rent $1,148, unconfirmed).",
-  "checkedAt": "2026-11-27",
+  "url": "https://www.rentcafe.com/apartments/tx/austin/bridge-at-soco-crossing/default.aspx",
+  "note": "Own site shows 'Call For Pricing' on unit pages; prices from the community's RentCafe page (base rent, 12 mo): Charles 590-689sf from $1,100, Clapton 705sf from $1,232, Joplin 760sf from $1,293, King 860-934sf from $1,422 (unit 00334 $1,568). Max is highest unit price seen, not exhaustive. Some units may be income restricted per RentCafe.",
+  "checkedAt": "2026-11-28",
   "method": "browser (sonnet agent)"
  },
  "9199332346275200524": {

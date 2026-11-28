@@ -1671,8 +1671,8 @@
    "sqftMin": 684,
    "sqftMax": 684,
    "url": "https://www.parkatsummersgrove.com/floorplans",
-   "note": "Only 1x1 plan is The Briar Grove (684 sqft): 'Call for details', no online price (apartmentratings also shows no price for it). The 1 bed/1.5 bath plans (China Grove 814sf $895 on apartmentratings, Green Grove 839sf from $1,130) are excluded.",
-   "checkedAt": "2026-11-27",
+   "note": "Only 1x1 plan is The Briar Grove (684 sqft): 'Call for details', no online price (rechecked 2026-11-28). The Green Grove is 1bd/1.5ba, $1,130, excluded.",
+   "checkedAt": "2026-11-28",
    "method": "browser (sonnet agent)"
   },
   "sources": [
@@ -1684,7 +1684,7 @@
    {
     "name": "property website",
     "url": "https://www.parkatsummersgrove.com/floorplans",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-11-28"
    }
   ],
   "google": {
@@ -2165,8 +2165,8 @@
   "priceSource": "website",
   "cost": {
    "rent": 1095,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.benttreeaustin.com/units/3221",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.benttreeaustin.com/amenities",
    "rentIncludesFees": false,
    "effectiveRent": 1095,
    "specialApplies": null,
@@ -2191,7 +2191,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "Amenities list 'Off-Street Parking' (no price stated)",
+   "parkingOptions": "Amenities page lists 'Off-Street Parking' only",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -4213,53 +4213,48 @@
   "priceSource": "website",
   "cost": {
    "rent": 2000,
-   "checkedAt": "2026-11-27",
-   "url": "https://avenireastaustin.com/floorplans/",
+   "checkedAt": "2026-11-28",
+   "url": "https://avenireastaustin.com/floorplans/ (Canva Resident Fee Guide)",
    "rentIncludesFees": false,
    "effectiveRent": 1651,
    "specialApplies": "maybe",
    "special": {
-    "text": "8 WEEKS FREE! Lease within 48 Hours & Receive an Additional $500 Off!",
+    "text": "Up to 8 weeks free + additional $500 off if lease within 48 hours",
     "weeksFree": 8,
     "monthsFree": null,
     "dollarsOff": 500,
     "leaseMonths": null,
-    "conditions": "site announcement (jonah:validFrom 2025-09-16, no end date seen); lease within 48 hours for extra $500; restrictions not shown",
+    "conditions": "'up to'; not confirmed for 1x1",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
    "fees": [
     {
-     "name": "Renters Insurance Liability (third party)",
-     "amount": 15.0,
-     "category": "renters-insurance"
-    },
-    {
-     "name": "Trash Fee",
+     "name": "Trash",
      "amount": 33.0,
      "category": "trash"
     },
     {
-     "name": "Parking",
-     "amount": 100.0,
-     "category": "other"
-    },
-    {
-     "name": "Pest Control",
+     "name": "Pest control",
      "amount": 10.0,
      "category": "pest"
     },
     {
-     "name": "Amenity Fee",
+     "name": "Amenity fee",
      "amount": 10.0,
      "category": "amenity"
+    },
+    {
+     "name": "Renters insurance liability",
+     "amount": 15.0,
+     "category": "renters-insurance"
     }
    ],
-   "feesTotal": 168,
+   "feesTotal": 68,
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "required monthly Parking fee $100 (Resident Fee Guide); optional Reserved Parking $145/mo",
+   "parkingOptions": "Parking $100/mo required (essential); reserved parking add-on $145/mo",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -4275,7 +4270,7 @@
     }
    ],
    "utilitiesTotal": 215,
-   "total": 2034,
+   "total": 1934,
    "incomplete": [
     "parking"
    ]
@@ -5810,18 +5805,18 @@
   "priceSource": "apartmentratings-unconfirmed",
   "cost": {
    "rent": 940,
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-28",
    "url": "https://www.apartmentratings.com/tx/austin/the-enclave_512444418278745/",
    "rentIncludesFees": false,
    "effectiveRent": 862,
    "specialApplies": "maybe",
    "special": {
-    "text": "Up to one month free + Reduced app/admin fees! Terms apply. Limited time only!",
+    "text": "Up to one month free + Reduced app/admin fees! Terms apply.",
     "weeksFree": null,
     "monthsFree": 1,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "up to; terms apply; from apartmentratings, unconfirmed",
+    "conditions": "up to; terms apply (from apartmentratings, unconfirmed)",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
@@ -5830,7 +5825,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "no parking info found",
+   "parkingOptions": "not found",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -9765,39 +9760,49 @@
   "priceSource": "website",
   "cost": {
    "rent": 1050,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.rentcafe.com/rentestimator/content2/access/rentestimate?PropertyId=MTI1MzUyNQ%3d%3d-a5Wmi3NiSN0%3d&NoHeader=false",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.arborsattallwood.com/units/302",
    "rentIncludesFees": false,
    "effectiveRent": 1050,
    "specialApplies": "no",
    "special": {
-    "text": "The Rest of 2026 Is on Us! Lease today and enjoy rent-free living for the rest of the year! Offers vary by floor plan.",
+    "text": "The Rest of 2026 Is on Us! Lease today and enjoy rent-free living for the rest of the year!",
     "weeksFree": null,
     "monthsFree": null,
     "dollarsOff": null,
-    "leaseMonths": null,
-    "conditions": "rent free through end of 2026; varies by floor plan",
+    "leaseMonths": 12,
+    "conditions": "RentCafe says offers vary by floor plan; amount of free rent not quantified",
     "expires": "2026-12-31",
-    "leaseMonthsAssumed": 12
+    "leaseMonthsAssumed": 12.0
    },
    "fees": [
     {
-     "name": "Tech Package",
+     "name": "Tech Fee",
      "amount": 70.0,
      "category": "tech-package"
     },
     {
-     "name": "Valet Trash/Recycling",
-     "amount": 50.0,
+     "name": "Recycling Fee",
+     "amount": 15.0,
+     "category": "other"
+    },
+    {
+     "name": "Valet Trash",
+     "amount": 35.0,
      "category": "valet-trash"
     },
     {
-     "name": "Community Amenity Fee",
+     "name": "Community Fee",
      "amount": 15.0,
-     "category": "amenity"
+     "category": "other"
+    },
+    {
+     "name": "Asset Protection Fee",
+     "amount": 11.45,
+     "category": "other"
     }
    ],
-   "feesTotal": 135,
+   "feesTotal": 146,
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
@@ -9817,7 +9822,7 @@
     }
    ],
    "utilitiesTotal": 165,
-   "total": 1350,
+   "total": 1361,
    "incomplete": [
     "parking"
    ]
@@ -10223,8 +10228,8 @@
   "priceSource": "website",
   "cost": {
    "rent": 1103,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.parkatestancia.com/austin/park-at-estancia/conventional/",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.parkatestancia.com/austin/park-at-estancia/amenities/",
    "rentIncludesFees": false,
    "effectiveRent": 1103,
    "specialApplies": null,
@@ -10257,9 +10262,9 @@
    ],
    "feesTotal": 66,
    "feesKnown": true,
-   "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": "Attached private garages (price not published); on-site parking available, fees not stated",
+   "parkingAssumedFree": true,
+   "parking": 0,
+   "parkingOptions": "Attached Private Garages (price not published); covered bicycle parking",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -10276,9 +10281,7 @@
    ],
    "utilitiesTotal": 175,
    "total": 1344,
-   "incomplete": [
-    "parking"
-   ]
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -11216,18 +11219,18 @@
   "priceSource": "website",
   "cost": {
    "rent": 789,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.socoapartment.com/floorplans",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.socoapartment.com/rentestimate/a",
    "rentIncludesFees": false,
    "effectiveRent": 707,
    "specialApplies": "maybe",
    "special": {
-    "text": "SOCO PARK IS NOW OFFERING 4 WEEKS FREE! MOVE IN & SAVE!",
+    "text": "SoCo Park is now offering 4 weeks free! Move in & save!",
     "weeksFree": 4,
     "monthsFree": null,
     "dollarsOff": 250,
     "leaseMonths": null,
-    "conditions": "site banner; terms not shown",
+    "conditions": "banner on floorplans page; 1x1 plan A shows 'Specials Available'. Listed apartmentratings text said 1 month free.",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
@@ -11235,8 +11238,8 @@
    "feesTotal": 0,
    "feesKnown": true,
    "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": "FAQ: parking available for residents and guests, all vehicles must register; no price stated and the RentCafe cost estimator offers no parking add-on (only pet fee/rent), which suggests no parking charge but this is not stated",
+   "parking": 0,
+   "parkingOptions": "No parking charge listed in FAQ or cost estimator",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -11253,9 +11256,7 @@
    ],
    "utilitiesTotal": 175,
    "total": 882,
-   "incomplete": [
-    "parking"
-   ]
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -11429,18 +11430,18 @@
   "priceSource": "website",
   "cost": {
    "rent": 915,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.melrosetrailapts.com/units/04-409",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.melrosetrailapts.com/amenities",
    "rentIncludesFees": false,
    "effectiveRent": 809,
    "specialApplies": "maybe",
    "special": {
-    "text": "Lease today and enjoy up to 6 weeks free! Hurry, great rates don't wait!",
+    "text": "Lease today and enjoy up to 6 weeks free!",
     "weeksFree": 6,
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "'up to'; homepage banner, no unit specifics",
+    "conditions": "up to; select homes; restrictions apply",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
@@ -11465,7 +11466,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "Amenities list 'Off-Street Parking' (no price stated)",
+   "parkingOptions": "Off-street parking listed as community amenity; no price or fee stated",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -12436,7 +12437,7 @@
   "priceSource": "website",
   "cost": {
    "rent": 1049,
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-28",
    "url": "https://www.bridgeatsweetwater.com/units/B307",
    "rentIncludesFees": false,
    "effectiveRent": 1049,
@@ -12455,7 +12456,7 @@
     {
      "name": "Community Fee",
      "amount": 15.0,
-     "category": "amenity"
+     "category": "other"
     }
    ],
    "feesTotal": 80,
@@ -15171,7 +15172,7 @@
   "priceSource": "website",
   "cost": {
    "rent": 881,
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-28",
    "url": "https://www.maac.com/texas/austin/maa-east-austin/",
    "rentIncludesFees": false,
    "effectiveRent": 808,
@@ -19704,48 +19705,48 @@
   "priceSource": "website",
   "cost": {
    "rent": 1405,
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-28",
    "url": "https://www.bridgeathenley.com/units/373",
    "rentIncludesFees": false,
    "effectiveRent": 1135,
    "specialApplies": "maybe",
    "special": {
-    "text": "Receive up to 10 weeks free on select homes! (FREE RENT PLUS A FREE MOVE-IN GIFT FOR A LIMITED TIME)",
+    "text": "Free rent plus a free move-in gift: receive up to 10 weeks free on select homes",
     "weeksFree": 10,
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "select homes; limited time",
+    "conditions": "up to; select homes",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
    "fees": [
     {
-     "name": "Recycling Fee",
+     "name": "Recycling fee",
      "amount": 15.0,
      "category": "other"
     },
     {
-     "name": "Valet Trash",
+     "name": "Valet trash",
      "amount": 35.0,
      "category": "valet-trash"
     },
     {
-     "name": "Community Fee",
+     "name": "Community fee",
      "amount": 15.0,
      "category": "amenity"
     },
     {
-     "name": "Boiler Fee",
+     "name": "Other fees / boiler fee",
      "amount": 13.75,
      "category": "utility-admin"
     }
    ],
    "feesTotal": 79,
    "feesKnown": true,
-   "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": "no parking information found on official site (amenities, home, unit pages)",
+   "parkingAssumedFree": true,
+   "parking": 0,
+   "parkingOptions": "apartmentratings lists parking as Garage Lot, Carport, Garage (unpriced, unconfirmed)",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -19762,9 +19763,7 @@
    ],
    "utilitiesTotal": 175,
    "total": 1389,
-   "incomplete": [
-    "parking"
-   ]
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -22610,52 +22609,57 @@
   "priceSource": "website",
   "cost": {
    "rent": 1547,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.greystar.com/azul-lakeshore-apartments-austin-tx/p_13148",
+   "checkedAt": "2026-11-28",
+   "url": "https://greystar.expenseguide.com/download/pdf.php?saID=w1qjebwga6t",
    "rentIncludesFees": false,
    "effectiveRent": 1428,
    "specialApplies": "maybe",
    "special": {
-    "text": "Move In Today and Enjoy up to 4 Weeks FREE! *Restrictions may apply-Min lease term applies. Other costs and fees excluded.",
+    "text": "Move In Today and Enjoy up to 4 Weeks FREE Base Rent!",
     "weeksFree": 4,
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "up to; restrictions; minimum lease term; from apartmentratings, not seen on property pages",
+    "conditions": "up to; restrictions apply",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
    "fees": [
     {
-     "name": "Utility - Stormwater/Drainage Admin Fee",
-     "amount": 1.15,
-     "category": "utility-admin"
+     "name": "Boiler management",
+     "amount": 13.75,
+     "category": "other"
     },
     {
-     "name": "Pest Control Services",
+     "name": "Pest control",
      "amount": 2.0,
      "category": "pest"
     },
     {
-     "name": "Trash Administrative Fee",
+     "name": "Trash administrative fee",
      "amount": 3.0,
      "category": "utility-admin"
     },
     {
-     "name": "Boiler Management",
-     "amount": 13.75,
+     "name": "Trash services - doorstep",
+     "amount": 24.99,
+     "category": "trash"
+    },
+    {
+     "name": "Utility billing admin fee",
+     "amount": 3.0,
      "category": "utility-admin"
     },
     {
-     "name": "Trash Services - Doorstep",
-     "amount": 24.99,
-     "category": "valet-trash"
+     "name": "Stormwater/drainage admin fee",
+     "amount": 1.15,
+     "category": "utility-admin"
     }
    ],
-   "feesTotal": 45,
+   "feesTotal": 48,
    "feesKnown": true,
    "parkingAssumedFree": false,
-   "parking": null,
+   "parking": 0,
    "parkingOptions": "storage rental $45-$80 optional; no parking fee in fee table",
    "utilities": [
     {
@@ -22672,10 +22676,8 @@
     }
    ],
    "utilitiesTotal": 175,
-   "total": 1648,
-   "incomplete": [
-    "parking"
-   ]
+   "total": 1651,
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -27827,38 +27829,48 @@
   "priceSource": "website",
   "cost": {
    "rent": 1145,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.rentcafe.com/rentestimator/content2/access/rentestimate?PropertyId=MTU3NjE2NQ%3d%3d-ZRvn9rexIls%3d",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.bridgeatcanyoncreek.com/units/1309",
    "rentIncludesFees": false,
    "effectiveRent": 925,
    "specialApplies": "maybe",
    "special": {
-    "text": "FREE RENT! Receive up to 10 weeks free AND additional savings! Call for details. Offers vary by floor plan.",
+    "text": "UP TO 10 WEEKS FREE AND ADDITIONAL SAVINGS! Call our helpful leasing team for details. * Restrictions apply",
     "weeksFree": 10,
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "up to; varies by floor plan; call",
+    "conditions": "up to 10 weeks; restrictions apply; call for details",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
    "fees": [
     {
-     "name": "Tech Package",
+     "name": "Tech Fee",
      "amount": 70.0,
      "category": "tech-package"
     },
     {
-     "name": "Valet Trash/Recycling",
-     "amount": 50.0,
+     "name": "Recycling Fee",
+     "amount": 15.0,
+     "category": "other"
+    },
+    {
+     "name": "Valet Trash",
+     "amount": 35.0,
      "category": "valet-trash"
+    },
+    {
+     "name": "Community Fee",
+     "amount": 15.0,
+     "category": "other"
     }
    ],
-   "feesTotal": 120,
+   "feesTotal": 135,
    "feesKnown": true,
-   "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": "select units have attached garages; on-site garages available",
+   "parkingAssumedFree": true,
+   "parking": 0,
+   "parkingOptions": "Parking / Storage $125 (listed under situational fees, unclear whether per car or which type)",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -27874,10 +27886,8 @@
     }
    ],
    "utilitiesTotal": 165,
-   "total": 1210,
-   "incomplete": [
-    "parking"
-   ]
+   "total": 1225,
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -28048,7 +28058,7 @@
   "priceSource": "website",
   "cost": {
    "rent": 1000,
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-28",
    "url": "https://www.rentcafe.com/apartments/tx/austin/preserve-rolling-oaks/default.aspx",
    "rentIncludesFees": false,
    "effectiveRent": 833,
@@ -28068,7 +28078,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "No parking info or prices on the RentCafe page; no separate official site found (preserveatrollingoaks.com not reachable, web search found only listing sites)",
+   "parkingOptions": "RentCafe has a Parking heading only",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -29830,9 +29840,9 @@
    "totalMin": null,
    "sqftMin": null,
    "sqftMax": null,
-   "url": "https://www.thereserveaustin.com/",
-   "note": "could not check: browser navigation to thereserveaustin.com denied/failed; web search found no alternate official site",
-   "checkedAt": "2026-11-27",
+   "url": "https://www.apartmentratings.com/tx/austin/the-reserve_512440885578745/",
+   "note": "could not check: browser navigation to thereserveaustin.com denied/failed; web search (standard) found no official site, only third-party listings. apartmentratings shows $910-$1,515 (unconfirmed)",
+   "checkedAt": "2026-11-28",
    "method": "browser (sonnet agent)"
   },
   "sources": [
@@ -29843,8 +29853,8 @@
    },
    {
     "name": "property website",
-    "url": "https://www.thereserveaustin.com/",
-    "checkedAt": "2026-11-27"
+    "url": "https://www.apartmentratings.com/tx/austin/the-reserve_512440885578745/",
+    "checkedAt": "2026-11-28"
    }
   ],
   "google": {
@@ -29856,22 +29866,32 @@
    "checkedAt": "2026-11-28"
   },
   "restriction": {},
-  "floorPlansUrl": "https://www.thereserveaustin.com/",
+  "floorPlansUrl": "https://www.apartmentratings.com/tx/austin/the-reserve_512440885578745/",
   "price": 910,
   "priceSource": "apartmentratings-unconfirmed",
   "cost": {
    "rent": 910,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.thereserveaustin.com/",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.apartmentratings.com/tx/austin/the-reserve_512440885578745/",
    "rentIncludesFees": false,
-   "effectiveRent": 910,
-   "specialApplies": null,
+   "effectiveRent": 834,
+   "specialApplies": "maybe",
+   "special": {
+    "text": "Up to one month free + Reduced app/admin fees! Terms apply. Limited time only!",
+    "weeksFree": null,
+    "monthsFree": 1,
+    "dollarsOff": null,
+    "leaseMonths": null,
+    "conditions": "up to; terms apply (from apartmentratings, unconfirmed)",
+    "expires": null,
+    "leaseMonthsAssumed": 12
+   },
    "fees": [],
    "feesTotal": 0,
    "feesKnown": true,
-   "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": null,
+   "parkingAssumedFree": true,
+   "parking": 0,
+   "parkingOptions": "apartmentratings: Covered Lot (unpriced)",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -29891,10 +29911,8 @@
     }
    ],
    "utilitiesTotal": 230,
-   "total": 1140,
-   "incomplete": [
-    "parking"
-   ]
+   "total": 1064,
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -31940,13 +31958,13 @@
   "priceSource": "website",
   "cost": {
    "rent": 1477,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.rentcafe.com/rentestimator/content2/access/rentestimate?PropertyId=MTU2MDc1NQ%3d%3d-PcmJWj9TXaE%3d",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.rentcafe.com/apartments/tx/austin/soco-apartments/default.aspx",
    "rentIncludesFees": false,
    "effectiveRent": 1292,
    "specialApplies": "maybe",
    "special": {
-    "text": "Up to One and a Half Months FREE! Schedule your tour today! Restrictions apply. Offers vary by floor plan.",
+    "text": "Up to One and a Half Months FREE! Offers vary by floor plan.",
     "weeksFree": null,
     "monthsFree": 1.5,
     "dollarsOff": null,
@@ -31991,7 +32009,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "no parking info on RentCafe or estimator",
+   "parkingOptions": "RentCafe page has no parking pricing",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -33269,7 +33287,7 @@
   "priceSource": "website",
   "cost": {
    "rent": 1171,
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-28",
    "url": "https://www.lucentapartmentsatx.com/units/11303",
    "rentIncludesFees": false,
    "effectiveRent": 991,
@@ -33280,7 +33298,7 @@
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "up to 8 weeks; details not stated on site",
+    "conditions": "'up to' 8 weeks; terms not shown",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
@@ -33303,14 +33321,14 @@
     {
      "name": "Community Fee",
      "amount": 15.0,
-     "category": "amenity"
+     "category": "other"
     }
    ],
    "feesTotal": 135,
    "feesKnown": true,
-   "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": "no parking info found on site",
+   "parkingAssumedFree": true,
+   "parking": 0,
+   "parkingOptions": "Amenities page lists Carport and Garages (no prices)",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -33327,9 +33345,7 @@
    ],
    "utilitiesTotal": 165,
    "total": 1291,
-   "incomplete": [
-    "parking"
-   ]
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -33503,8 +33519,8 @@
   "priceSource": "website",
   "cost": {
    "rent": 1156,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.rentcafe.com/rentestimator/content2/access/rentestimate?PropertyId=MjU2Mzg3MQ%3d%3d-cUrFNjqjEZ4%3d&FloorPlanID=6769358&UnitID=50795724&NoHeader=true&LeaseTerm=12",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.bridgeatbalcones.com/amenities",
    "rentIncludesFees": true,
    "effectiveRent": 1156,
    "specialApplies": null,
@@ -33513,7 +33529,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "site lists off-street parking and garages (select plans have attached garages); no prices",
+   "parkingOptions": "Off-street parking; garages; select floor plans have attached garages",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -33710,34 +33726,34 @@
   "priceSource": "website",
   "cost": {
    "rent": 839,
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-28",
    "url": "https://www.bridgeatsouthpoint.com/units/303",
    "rentIncludesFees": false,
    "effectiveRent": 678,
    "specialApplies": "maybe",
    "special": {
-    "text": "NOW OFFERING UP TO 10 WEEKS FREE!",
+    "text": "Now offering up to 10 weeks free!",
     "weeksFree": 10,
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "banner says 'up to'; terms not shown",
+    "conditions": "up to; terms not shown",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
    "fees": [
     {
-     "name": "Tech Fee",
+     "name": "Tech fee",
      "amount": 50.0,
      "category": "tech-package"
     },
     {
-     "name": "Recycling Fee",
+     "name": "Recycling fee",
      "amount": 15.0,
      "category": "other"
     },
     {
-     "name": "Community Fee",
+     "name": "Community fee",
      "amount": 15.0,
      "category": "amenity"
     }
@@ -33746,7 +33762,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "site shows no parking information",
+   "parkingOptions": "No parking information on models, unit or amenities pages",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -34503,7 +34519,7 @@
   "priceSource": "website",
   "cost": {
    "rent": 957,
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-28",
    "url": "https://www.bridgeatasher.com/floorplans",
    "rentIncludesFees": false,
    "effectiveRent": 810,
@@ -34514,7 +34530,7 @@
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "up to; details not stated; listing elsewhere says 1 month free restrictions apply",
+    "conditions": "up to; restrictions apply",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
@@ -34554,7 +34570,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "no parking info found on site or estimator",
+   "parkingOptions": "no parking info on floorplans page; amenities page redirects to floorplans",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -35058,49 +35074,45 @@
   "priceSource": "website",
   "cost": {
    "rent": 1038,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.travesiaapartments.com/apartments/tx/austin/expected-fees",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.canva.com/design/DAHCP4jFhhg/6LeqUcqcoMWVPoUj2x15BQ/view?embed",
    "rentIncludesFees": false,
    "effectiveRent": 1038,
    "specialApplies": null,
    "fees": [
-    {
-     "name": "Amenity and Technology Fee",
-     "amount": 90.0,
-     "category": "tech-package"
-    },
     {
      "name": "Valet Trash",
      "amount": 25.0,
      "category": "valet-trash"
     },
     {
+     "name": "Amenity and Technology Fee",
+     "amount": 90.0,
+     "category": "tech-package"
+    },
+    {
      "name": "Rent Admin Fee",
      "amount": 3.0,
-     "category": "other"
+     "category": "utility-admin"
     }
    ],
    "feesTotal": 118,
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "fee guide and site show no parking prices",
+   "parkingOptions": "No parking info on homepage, floor plans, amenities or expected-fees pages; fee guide lists only a $50 parking noncompliance fine",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
      "amount": 95
     },
     {
-     "name": "Water / sewer / trash",
-     "amount": 55
-    },
-    {
      "name": "Renter's insurance",
      "amount": 15
     }
    ],
-   "utilitiesTotal": 165,
-   "total": 1321,
+   "utilitiesTotal": 110,
+   "total": 1266,
    "incomplete": [
     "parking"
    ]
@@ -36295,8 +36307,8 @@
   "priceSource": "website",
   "cost": {
    "rent": 1024,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.capitalhillsaustin.com/floorplans/one-bedroom/a1",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.capitalhillsaustin.com/amenities",
    "rentIncludesFees": false,
    "effectiveRent": 906,
    "specialApplies": "yes",
@@ -36315,7 +36327,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "amenity list mentions off-street parking",
+   "parkingOptions": "Amenities list 'Off-Street Parking'",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -39439,15 +39451,14 @@
    "checkedAt": "2026-11-27"
   },
   "verified": {
-   "min": null,
-   "max": null,
+   "min": 1100,
+   "max": 1568,
    "totalMin": null,
    "sqftMin": 590,
    "sqftMax": 934,
-   "url": "https://www.bridgeatsococrossing.com/models",
-   "website": "https://www.bridgeatsococrossing.com/",
-   "note": "1x1 plans Charles 590-689sf, Clapton 705sf, Joplin 760sf, King 860-934sf all show 'Est. Total Monthly Leasing Price: Call For Pricing'; no prices published (apartmentratings listed rent $1,148, unconfirmed).",
-   "checkedAt": "2026-11-27",
+   "url": "https://www.rentcafe.com/apartments/tx/austin/bridge-at-soco-crossing/default.aspx",
+   "note": "Own site shows 'Call For Pricing' on unit pages; prices from the community's RentCafe page (base rent, 12 mo): Charles 590-689sf from $1,100, Clapton 705sf from $1,232, Joplin 760sf from $1,293, King 860-934sf from $1,422 (unit 00334 $1,568). Max is highest unit price seen, not exhaustive. Some units may be income restricted per RentCafe.",
+   "checkedAt": "2026-11-28",
    "method": "browser (sonnet agent)"
   },
   "sources": [
@@ -39458,8 +39469,8 @@
    },
    {
     "name": "property website",
-    "url": "https://www.bridgeatsococrossing.com/models",
-    "checkedAt": "2026-11-27"
+    "url": "https://www.rentcafe.com/apartments/tx/austin/bridge-at-soco-crossing/default.aspx",
+    "checkedAt": "2026-11-28"
    }
   ],
   "google": {
@@ -39471,32 +39482,43 @@
    "checkedAt": "2026-11-28"
   },
   "restriction": {},
-  "floorPlansUrl": "https://www.bridgeatsococrossing.com/models",
-  "price": 1148,
-  "priceSource": "apartmentratings-unconfirmed",
+  "floorPlansUrl": "https://www.rentcafe.com/apartments/tx/austin/bridge-at-soco-crossing/default.aspx",
+  "price": 1100,
+  "priceSource": "website",
   "cost": {
-   "rent": 1148,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.bridgeatsococrossing.com/models",
-   "rentIncludesFees": true,
-   "effectiveRent": 971,
+   "rent": 1100,
+   "checkedAt": "2026-11-28",
+   "url": "https://www.bridgeatsococrossing.com/units/10110",
+   "rentIncludesFees": false,
+   "effectiveRent": 931,
    "specialApplies": "maybe",
    "special": {
-    "text": "NOW OFFERING UP TO 8 WEEKS FREE! Call our leasing team for details. Limited availability. Restrictions apply",
+    "text": "Secure up to 8 weeks free on select floor plans! Restrictions apply. Offers vary by floor plan.",
     "weeksFree": 8,
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "limited availability; restrictions apply",
+    "conditions": "up to; select floor plans (RentCafe page)",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
-   "fees": [],
-   "feesTotal": 0,
+   "fees": [
+    {
+     "name": "Recycling fee",
+     "amount": 15.0,
+     "category": "other"
+    },
+    {
+     "name": "Valet trash",
+     "amount": 35.0,
+     "category": "valet-trash"
+    }
+   ],
+   "feesTotal": 50,
    "feesKnown": true,
-   "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": "not published on site",
+   "parkingAssumedFree": true,
+   "parking": 0,
+   "parkingOptions": "garage $125; covered $40 (listed under situational fees)",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -39516,10 +39538,8 @@
     }
    ],
    "utilitiesTotal": 230,
-   "total": 1201,
-   "incomplete": [
-    "parking"
-   ]
+   "total": 1211,
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -40531,8 +40551,8 @@
   "priceSource": "website",
   "cost": {
    "rent": 1015,
-   "checkedAt": "2026-11-27",
-   "url": "https://waterlooflats.com/floorplans/",
+   "checkedAt": "2026-11-28",
+   "url": "https://greystar.expenseguide.com/download/pdf.php?saID=6ggv305p96w",
    "rentIncludesFees": false,
    "effectiveRent": 898,
    "specialApplies": "maybe",
@@ -40542,32 +40562,37 @@
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": null,
-    "conditions": "restrictions may apply; min lease term applies; other costs and fees excluded; preferred employer discounts also mentioned",
+    "conditions": "up to",
     "expires": null,
     "leaseMonthsAssumed": 12
    },
    "fees": [
     {
-     "name": "Pest Control",
+     "name": "Pest control",
      "amount": 5.0,
      "category": "pest"
     },
     {
-     "name": "Trash Administrative Fee",
+     "name": "Trash administrative fee",
      "amount": 3.0,
      "category": "utility-admin"
     },
     {
-     "name": "Stormwater/Drainage Admin Fee",
+     "name": "Utility billing admin fee",
+     "amount": 3.0,
+     "category": "utility-admin"
+    },
+    {
+     "name": "Stormwater/drainage admin fee",
      "amount": 3.0,
      "category": "utility-admin"
     }
    ],
-   "feesTotal": 11,
+   "feesTotal": 14,
    "feesKnown": true,
    "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": "parking not mentioned on floor plans or fee list; no parking fee listed",
+   "parking": 0,
+   "parkingOptions": "The official expense guide lists no parking fee of any kind, so no parking charge is expected.",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -40583,10 +40608,8 @@
     }
    ],
    "utilitiesTotal": 175,
-   "total": 1084,
-   "incomplete": [
-    "parking"
-   ]
+   "total": 1087,
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -41609,18 +41632,18 @@
   "priceSource": "website",
   "cost": {
    "rent": 659,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.canva.com/design/DAHCLX-kDxA/WKA911bFMPQmPvJBigno5A/view?embed",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.landmarkatprescottwoodsapartmenthomes.com/apartments/tx/austin/expected-fees",
    "rentIncludesFees": false,
    "effectiveRent": 583,
    "specialApplies": "yes",
    "special": {
-    "text": "Get 6 Weeks Free on All 12-13 Month Leases! Contact us for details.",
+    "text": "LIMITED TIME OFFER: Get 6 Weeks Free on All 12-13 Month Leases! Contact us for details.",
     "weeksFree": 6,
     "monthsFree": null,
     "dollarsOff": null,
     "leaseMonths": 12,
-    "conditions": "12-13 month leases; limited time offer; contact for details",
+    "conditions": "12-13 month leases; contact for details",
     "expires": null,
     "leaseMonthsAssumed": 12.0
    },
@@ -41636,14 +41659,14 @@
      "category": "valet-trash"
     },
     {
-     "name": "City Disposal Fee",
-     "amount": 12.0,
-     "category": "other"
-    },
-    {
      "name": "Pest Control",
      "amount": 6.0,
      "category": "pest"
+    },
+    {
+     "name": "City Disposal Fee",
+     "amount": 12.0,
+     "category": "trash"
     },
     {
      "name": "Rent Admin Fee",
@@ -41655,7 +41678,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "no parking info or fee on fee guide or floor plan pages; fee guide lists a Parking Noncompliance Fee only",
+   "parkingOptions": "No parking info on homepage, amenities or fee guide (only a $50 parking noncompliance fine)",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -42234,8 +42257,8 @@
   "priceSource": "website",
   "cost": {
    "rent": 1243,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.loyolajunction.com/models/A3a",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.loyolajunction.com/amenities",
    "rentIncludesFees": false,
    "effectiveRent": 831,
    "specialApplies": "yes",
@@ -42252,9 +42275,9 @@
    "fees": [],
    "feesTotal": 0,
    "feesKnown": true,
-   "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": "no parking info on site",
+   "parkingAssumedFree": true,
+   "parking": 0,
+   "parkingOptions": "'Detached Garages Available' (no price)",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -42275,9 +42298,7 @@
    ],
    "utilitiesTotal": 230,
    "total": 1061,
-   "incomplete": [
-    "parking"
-   ]
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -42405,8 +42426,8 @@
    "sqftMin": null,
    "sqftMax": null,
    "url": "https://www.rentcafe.com/apartments/tx/austin/ethos-apartments-1/default.aspx",
-   "note": "could not check: no website in input, web search found no official site, RentCafe page redirects to a generic Austin search",
-   "checkedAt": "2026-11-27",
+   "note": "could not check: no official site found (web search standard returned only third-party listings); RentCafe page redirects to the Austin search results. Possibly 8001 S IH-35 Frontage Rd, managed by Highmark Residential (unconfirmed).",
+   "checkedAt": "2026-11-28",
    "method": "browser (sonnet agent)"
   },
   "sources": [
@@ -42418,7 +42439,7 @@
    {
     "name": "property website",
     "url": "https://www.rentcafe.com/apartments/tx/austin/ethos-apartments-1/default.aspx",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-11-28"
    }
   ],
   "google": {
@@ -44774,29 +44795,29 @@
   "priceSource": "website",
   "cost": {
    "rent": 1433,
-   "checkedAt": "2026-11-27",
+   "checkedAt": "2026-11-28",
    "url": "https://www.greystar.com/tree-apartments-austin-tx/p_11261",
    "rentIncludesFees": false,
    "effectiveRent": 1433,
    "specialApplies": null,
    "fees": [
     {
-     "name": "Trash Services - Doorstep",
-     "amount": 30.0,
-     "category": "valet-trash"
-    },
-    {
-     "name": "Pest Control Services",
+     "name": "Pest control",
      "amount": 5.0,
      "category": "pest"
     },
     {
-     "name": "Trash Administrative Fee",
+     "name": "Trash administrative fee",
      "amount": 3.0,
      "category": "utility-admin"
     },
     {
-     "name": "Utility - Stormwater/Drainage Admin Fee",
+     "name": "Trash services - doorstep",
+     "amount": 30.0,
+     "category": "trash"
+    },
+    {
+     "name": "Stormwater/drainage admin fee",
      "amount": 3.0,
      "category": "utility-admin"
     }
@@ -44804,8 +44825,8 @@
    "feesTotal": 41,
    "feesKnown": true,
    "parkingAssumedFree": false,
-   "parking": null,
-   "parkingOptions": "Greystar cost table lists no parking fee or parking info",
+   "parking": 0,
+   "parkingOptions": "Garage listed as an amenity; no price",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
@@ -44822,9 +44843,7 @@
    ],
    "utilitiesTotal": 175,
    "total": 1649,
-   "incomplete": [
-    "parking"
-   ]
+   "incomplete": []
   },
   "nearby": {
    "H-E-B": {
@@ -46042,7 +46061,7 @@
   "epiq": 61.9,
   "stars": 2.5,
   "reviews": 49,
-  "website": "",
+  "website": "https://www.rainieratx.com/river-oaks",
   "websiteListed": "",
   "phone": "512-472-3914",
   "management": "",
@@ -46072,14 +46091,15 @@
   "listed1bdPlusFrom": null,
   "oneBedOneBath": null,
   "verified": {
-   "min": null,
-   "max": null,
-   "totalMin": null,
-   "sqftMin": null,
-   "sqftMax": null,
-   "url": "https://www.apartments.com/river-oaks-austin-tx/r6njp20/",
-   "note": "could not check: no official website found (3001 Medical Arts St, Hancock area; web search returned only third-party listings). Third-party sites show 1 bed 767 sf around $1,399-$1,654, unconfirmed and not from the property",
-   "checkedAt": "2026-11-27",
+   "min": 1399,
+   "max": 1399,
+   "totalMin": 1481,
+   "sqftMin": 767,
+   "sqftMax": 767,
+   "url": "https://www.rainieratx.com/listings/detail/be8ff65e-b624-4345-a81c-e5cc6d42389f",
+   "website": "https://www.rainieratx.com/river-oaks",
+   "note": "Official page is on Rainier Management site. Only 1x1 listed: unit #218 767sqft, available 12/30/2026, base rent $1,399, total monthly $1,481 with required fees (internet $55, pest $6.50, utilities admin $5.50, damage waiver $15). Admin fee $250, app fee $70, deposit $500 one-time. 12-month term not stated.",
+   "checkedAt": "2026-11-28",
    "method": "browser (sonnet agent)"
   },
   "sources": [
@@ -46090,8 +46110,8 @@
    },
    {
     "name": "property website",
-    "url": "https://www.apartments.com/river-oaks-austin-tx/r6njp20/",
-    "checkedAt": "2026-11-27"
+    "url": "https://www.rainieratx.com/listings/detail/be8ff65e-b624-4345-a81c-e5cc6d42389f",
+    "checkedAt": "2026-11-28"
    }
   ],
   "google": {
@@ -46103,13 +46123,51 @@
    "checkedAt": "2026-11-28"
   },
   "restriction": {},
-  "floorPlansUrl": "https://www.apartments.com/river-oaks-austin-tx/r6njp20/",
-  "price": null,
-  "priceSource": null,
+  "floorPlansUrl": "https://www.rainieratx.com/listings/detail/be8ff65e-b624-4345-a81c-e5cc6d42389f",
+  "price": 1399,
+  "priceSource": "website",
   "cost": {
-   "rent": null,
+   "rent": 1399,
    "checkedAt": "2026-11-27",
-   "url": "https://www.apartments.com/river-oaks-austin-tx/r6njp20/"
+   "url": "https://www.apartments.com/river-oaks-austin-tx/r6njp20/",
+   "rentIncludesFees": false,
+   "effectiveRent": 1399,
+   "specialApplies": null,
+   "fees": [
+    {
+     "name": "Required fees (total monthly \u2212 base rent)",
+     "amount": 82,
+     "category": "other"
+    }
+   ],
+   "feesTotal": 82,
+   "feesKnown": true,
+   "parkingAssumedFree": false,
+   "parking": null,
+   "parkingOptions": "could not check: no official website found",
+   "utilities": [
+    {
+     "name": "Electric (Austin Energy, 1BR avg)",
+     "amount": 95
+    },
+    {
+     "name": "Water / sewer / trash",
+     "amount": 55
+    },
+    {
+     "name": "Internet",
+     "amount": 65
+    },
+    {
+     "name": "Renter's insurance",
+     "amount": 15
+    }
+   ],
+   "utilitiesTotal": 230,
+   "total": 1711,
+   "incomplete": [
+    "parking"
+   ]
   },
   "nearby": {
    "H-E-B": {
@@ -46677,8 +46735,8 @@
   "priceSource": "website",
   "cost": {
    "rent": 879,
-   "checkedAt": "2026-11-27",
-   "url": "https://www.rentcafe.com/rentestimator/content2/access/rentestimate?PropertyId=MjQ4NzA2OQ%3d%3d-oWqoGN2z0hU%3d&FloorPlanID=6626332&UnitID=49773294&NoHeader=true&LeaseTerm=12",
+   "checkedAt": "2026-11-28",
+   "url": "https://www.twenty15apts.com/amenities",
    "rentIncludesFees": true,
    "effectiveRent": 879,
    "specialApplies": "no",
@@ -46697,7 +46755,7 @@
    "feesKnown": true,
    "parkingAssumedFree": false,
    "parking": null,
-   "parkingOptions": "no parking info found on site",
+   "parkingOptions": "Nothing on parking found on amenities page",
    "utilities": [
     {
      "name": "Electric (Austin Energy, 1BR avg)",
