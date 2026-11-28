@@ -1,0 +1,100 @@
+{
+ "_about": "Curated by the orchestrator from price-check notes. age = minimum resident age; income = 'all' (every 1x1 is income-restricted) or 'some'. Properties marked here are labelled on the map and can be hidden with a filter.",
+ "9199332346275165170": {
+  "age": "55+",
+  "income": "some",
+  "note": "Overture Mueller: 55+; Travis 1x1 is affordable"
+ },
+ "9199332346275173927": {
+  "age": "55+",
+  "note": "Overture Domain: Overture is a 55+ brand"
+ },
+ "9199332346275175174": {
+  "age": "55+",
+  "note": "Overture Arboretum: 55+"
+ },
+ "9199332346275189776": {
+  "age": "60+",
+  "note": "Everleigh Lakeline: 60+ community"
+ },
+ "9199332346275216479": {
+  "age": "55+",
+  "note": "Heritage Estates at Wells Branch: 55+; $849 A1 may be a lower/income-restricted unit (unverified)"
+ },
+ "9199332346275202772": {
+  "income": "all",
+  "note": "La Cima: every 1x1 is income-restricted (40%/60% AMI)"
+ },
+ "9199332346275153670": {
+  "income": "all",
+  "note": "Corazon: affordable community; no market-rate 1x1 listed"
+ },
+ "512345176878759": {
+  "income": "some",
+  "note": "Arbors at Tallwood: Magnolia 1x1 is income-restricted"
+ },
+ "9199332346275224815": {
+  "income": "some",
+  "note": "52 TEN: affordable 1x1 plans"
+ },
+ "9199332346275161964": {
+  "income": "some",
+  "note": "West Koenig Flats: -AFF plans"
+ },
+ "9199332346275200567": {
+  "income": "some",
+  "note": "The Upland: affordable 1x1 plans"
+ },
+ "9199332346275198062": {
+  "income": "all",
+  "note": "Aspire at Onion Creek: income-restricted community (cost check 2026-11-26)"
+ },
+ "9199332346275204255": {
+  "income": "some",
+  "note": "Urban East: the 1x1 plans priced on 2026-11-26 were 'Affordable' plans; market-rate 1x1 rent may be higher"
+ },
+ "9199332346275204116": {
+  "income": "some",
+  "note": "Crosstown: in Austin's Affordable Rental Program (income-based units); unclear whether market-rate 1x1s exist"
+ },
+ "9199332346275199715": {
+  "income": "all",
+  "note": "Harris Branch: LIHTC (low-income tax credit) units per third-party sources; not confirmed on an official site"
+ },
+ "9199332346275146032": {
+  "income": "some",
+  "note": "Retreat at North Bluff: 'Attainable Living' affordable 1x1 plans (excluded from price)"
+ },
+ "512346491178759": {
+  "income": "some",
+  "note": "Capital Hills: mentions affordable options (unpriced)"
+ },
+ "9199332346275206286": {
+  "income": "some",
+  "note": "Residences at Saltillo: SMART income-restricted plans (excluded from price)"
+ },
+ "512247333078741": {
+  "income": "all",
+  "note": "Frontier East: income-restricted at 60% AMI; waitlist possible"
+ },
+ "9199332346275216766": {
+  "income": "all",
+  "note": "Carson Crossing: every 1x1 is income-restricted (40/50/60% AMI)"
+ },
+ "9199332346275204801": {
+  "income": "all",
+  "note": "Prospect: every 1x1 carries an AMI tier (60-120%)"
+ },
+ "9199332346275204874": {
+  "student": true,
+  "note": "Noble 2500: student housing (per-installment pricing for the academic year)"
+ },
+ "9199332346275198212": {
+  "student": true,
+  "note": "Villas on Rio: student housing; no 1x1 plan"
+ },
+ "512674410078724": {
+  "income": "all",
+  "note": "Park Place at Loyola: every 1x1 is income-restricted (50%/60% AMI)"
+ }
+}

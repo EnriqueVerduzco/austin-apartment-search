@@ -1,0 +1,16 @@
+# --- Private: your work address and everything derived from it (never publish) ---
+data/commute_config.json
+data/sources/commute.json
+map/commute.local.js
+
+# --- Generated work packets: contain absolute paths of your machine; recreate with scripts/todo.py / make_packets.py ---
+data/todo/
+
+# --- OS / editor noise ---
+.DS_Store
+**/.DS_Store
+__pycache__/
+*.pyc
+
+# --- Local agent settings ---
+.claude/settings.local.json

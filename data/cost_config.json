@@ -1,0 +1,15 @@
+{
+ "cars": 2,
+ "defaultLeaseMonths": 12,
+ "utilities": {
+  "electric": {"amount": 95, "label": "Electric (Austin Energy, 1BR avg)"},
+  "water_sewer_trash": {"amount": 55, "label": "Water / sewer / trash", "replacedByFeeCategories": ["water-sewer", "utility-admin"]},
+  "internet": {"amount": 65, "label": "Internet", "replacedByFeeCategories": ["internet", "tech-package", "cable"]},
+  "renters_insurance": {"amount": 15, "label": "Renter's insurance", "replacedByFeeCategories": ["renters-insurance"]}
+ },
+ "_sources": [
+  "Electric: Texas 1BR apartments typically 500-750 kWh/mo, $82-123 (Payless Power); Austin Energy average bill below the Texas average (Austin Energy / EIA-861). $95 is a year-round average; summer runs higher.",
+  "Total utilities for Austin are about $230/mo for electric, gas and water (Apartment List, 2024), and $160-200/mo (Zumper, 2025). Internet $65 is a typical fiber/cable plan.",
+  "If a property charges a required flat fee in one of the replacedByFeeCategories, that fee is used and the estimate is dropped, so nothing is counted twice."
+ ]
+}

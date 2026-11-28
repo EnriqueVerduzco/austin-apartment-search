@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "apartment-map", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "8767", "--directory", "map"], "port": 8767 }
+  ]
+}

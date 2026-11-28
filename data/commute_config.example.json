@@ -1,0 +1,33 @@
+{
+ "destination": {
+  "label": "Work",
+  "address": "Replace with your work address (use: python3 scripts/commute.py --address \"...\")",
+  "lat": null,
+  "lng": null
+ },
+ "windows": {
+  "am": {
+   "label": "To work, 8-9 AM",
+   "direction": "to_destination",
+   "factor": 1.3,
+   "low": 1.15,
+   "high": 1.5
+  },
+  "pm": {
+   "label": "Home, 3-4 PM",
+   "direction": "from_destination",
+   "factor": 1.15,
+   "low": 1.05,
+   "high": 1.3
+  }
+ },
+ "_notes": [
+  "Drive times come from Valhalla (valhalla1.openstreetmap.de, OpenStreetMap data) with use_tolls=0, so routes avoid toll roads (183A, SH-130, SH-45, MoPac express lanes). Valhalla times include intersection/turn delays but no live traffic.",
+  "The factors scale those times to a typical weekday in Austin: 8-9 AM is near the morning peak; 3-4 PM is before the evening peak (school traffic).",
+  "low/high give the range shown on the map. Adjust them once you've driven the route a few times, then run: python3 scripts/commute.py --rescale",
+  "lat/lng are filled in by scripts/commute.py the first time it geocodes the address (OpenStreetMap Nominatim); set them by hand to skip geocoding.",
+  "Copy this file to data/commute_config.json (or just run commute.py --address). The real file is git-ignored."
+ ],
+ "router": "valhalla",
+ "avoidTolls": true
+}
