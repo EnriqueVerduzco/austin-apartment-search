@@ -19,7 +19,7 @@ BBOX = (30.064, -98.074, 30.544, -97.527)  # S, W, N, E: apartments + ~4 mi marg
 
 # brand -> (regex on OSM brand/name, map colour, short label)
 BRANDS = {
-    "H-E-B": (r"^h-?e-?b\b|central market", "#dc2626", "H"),
+    "H-E-B": (r"^h-?e-?b\b|central market", "#dc2626", "HEB"),
     "Crunch Fitness": (r"crunch", "#7c3aed", "Cr"),
     "Planet Fitness": (r"planet fitness", "#a21caf", "PF"),
     "LA Fitness": (r"\bla fitness|esporta", "#1d4ed8", "LA"),
