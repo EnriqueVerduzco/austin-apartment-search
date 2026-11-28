@@ -1,0 +1,1721 @@
+{
+ "512401811078717": {
+  "rating": 4.0,
+  "count": 168,
+  "url": "https://www.google.com/maps/search/Griffis%20Lakeline%20Station%2013425%20North%20FM%20620%20Austin%20TX%2078717",
+  "match": "exact",
+  "googleName": "Griffis Lakeline Station",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512346469778759": {
+  "rating": 4.0,
+  "count": 170,
+  "url": "https://www.google.com/maps/place/Arboretum+Oaks/@30.3946009,-97.7534958,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cb61dd226b8b:0x630a0b2df825bfac!8m2!3d30.3946009!4d-97.7534958!16s%2Fg%2F1tk6_x4y",
+  "match": "exact",
+  "googleName": "Arboretum Oaks",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275165170": {
+  "rating": 4.1,
+  "count": 48,
+  "url": "https://www.google.com/maps/place/Overture+Mueller/@30.301734,-97.7008568,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5ff84fa8a89:0xd571b5105bc63365!8m2!3d30.301734!4d-97.7008568!16s%2Fg%2F11bz_3yf6s",
+  "match": "probable",
+  "googleName": "Overture Mueller",
+  "checkedAt": "2026-11-28",
+  "note": "Same street address; Google name omits 'Apartments'"
+ },
+ "9199332346275224815": {
+  "rating": 3.9,
+  "count": 14,
+  "url": "https://www.google.com/maps/place/52+TEN/@30.3202968,-97.7302943,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cbf75db9cc83:0x30a488d432dd46!8m2!3d30.3202968!4d-97.7302943!16s%2Fg%2F11zbnjxlhm",
+  "match": "exact",
+  "googleName": "52 TEN",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512401044478726": {
+  "rating": 3.1,
+  "count": 230,
+  "url": "https://www.google.com/maps/place/The+Verandah+Apartments/@30.4252938,-97.8454281,17z/data=!3m1!4b1!4m6!3m5!1s0x865b33b7478a82c1:0xdebb958a92542a35!8m2!3d30.4252938!4d-97.8454281!16s%2Fg%2F113hrqsqz",
+  "match": "probable",
+  "googleName": "The Verandah Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name adds 'Apartments'"
+ },
+ "512707630078744": {
+  "rating": 3.7,
+  "count": 219,
+  "url": "https://www.google.com/maps/place/Saratoga+Ridge+Apartments/@30.1916657,-97.7641831,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b342f8922cb5:0x753a43001638857e!8m2!3d30.1916657!4d-97.7641831!16s%2Fg%2F1jglzfvc6",
+  "match": "probable",
+  "googleName": "Saratoga Ridge Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name adds 'Apartments'"
+ },
+ "512444418278745": {
+  "rating": 4.1,
+  "count": 76,
+  "url": "https://www.google.com/maps/place/The+Enclave+Apartments/@30.209941,-97.7862568,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4b54a6ed7ba9:0x2487559c6f654546!8m2!3d30.209941!4d-97.7862568!16s%2Fg%2F11cfdnx7j",
+  "match": "probable",
+  "googleName": "The Enclave Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name adds 'Apartments'"
+ },
+ "512288336178735": {
+  "rating": 3.6,
+  "count": 48,
+  "url": "https://www.google.com/maps/place/Settler%27s+Creek+Apartments/@30.2442029,-97.8859226,17z/data=!3m1!4b1!4m6!3m5!1s0x865b499d6228cc17:0xcbe9db4c430ee2a3!8m2!3d30.2442029!4d-97.8859226!16s%2Fg%2F1tfwks9l",
+  "match": "probable",
+  "googleName": "Settler's Creek Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address (W Highway 71 = State Hwy 71); Google name 'Settler's Creek Apartments'"
+ },
+ "512336262278726": {
+  "rating": 3.9,
+  "count": 93,
+  "url": "https://www.google.com/maps/place/Bridge+at+Volente+Apartments/@30.4573477,-97.8272003,17z/data=!3m1!4b1!4m6!3m5!1s0x865b328a68fe3cf3:0x3f5b33b0af2b7b35!8m2!3d30.4573477!4d-97.8272003!16s%2Fg%2F1thr7lgk",
+  "match": "probable",
+  "googleName": "Bridge at Volente Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name adds 'Apartments'"
+ },
+ "9199332346275210776": {
+  "rating": 3.7,
+  "count": 41,
+  "url": "https://www.google.com/maps/place/The+Janis/@30.377332,-97.6287903,17z/data=!3m6!1s0x8644c93c274a1f0b:0xef8aa13e968db3aa!8m2!3d30.377156!4d-97.6293421",
+  "match": "exact",
+  "googleName": "The Janis",
+  "checkedAt": "2026-11-28",
+  "note": "Search returned a list; chose 'The Janis' (leasing/rental agency, 41 reviews); the other entry 'The Janis Apartments Building 2' has no reviews"
+ },
+ "512345176878759": {
+  "rating": 4.3,
+  "count": 37,
+  "url": "https://www.google.com/maps/place/The+Arbors+at+Tallwood+Apartments/@30.3797169,-97.7424434,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cbd7d3910ee3:0x85c061231bcb7ef1!8m2!3d30.3797169!4d-97.7424434!16s%2Fg%2F11mw0q3__k",
+  "match": "probable",
+  "googleName": "The Arbors at Tallwood Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name 'The Arbors at Tallwood Apartments'"
+ },
+ "9199332346275200567": {
+  "rating": 4.0,
+  "count": 236,
+  "url": "https://www.google.com/maps/place/The+Upland/@30.3967544,-97.670883,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cff62b2442f3:0x6bb22b0be3a4d3bc!8m2!3d30.3967544!4d-97.670883!16s%2Fg%2F11pycgjxf7",
+  "match": "exact",
+  "googleName": "The Upland",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275149213": {
+  "rating": 4.6,
+  "count": 146,
+  "url": "https://www.google.com/maps/place/Elan+East+Apartments/@30.2858908,-97.7104543,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5efa01adb41:0x1a7a0cc45474109b!8m2!3d30.2858908!4d-97.7104543!16s%2Fg%2F1ptwpq58c",
+  "match": "exact",
+  "googleName": "Elan East Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512336900078729": {
+  "rating": 4.0,
+  "count": 240,
+  "url": "https://www.google.com/maps/place/Villages+at+Turtle+Rock+Apartments/@30.4512488,-97.7746567,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd30cb5b310f:0x9a7fd65430059583!8m2!3d30.4512488!4d-97.7746567!16s%2Fg%2F1hhkctt8y",
+  "match": "exact",
+  "googleName": "Villages at Turtle Rock Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275170887": {
+  "rating": 4.2,
+  "count": 341,
+  "url": "https://www.google.com/maps/place/The+Michael+at+Presidio/@30.4761788,-97.7849517,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd52e6044c05:0x507b63bfb69b6675!8m2!3d30.4761788!4d-97.7849517!16s%2Fg%2F11c0x8k78t",
+  "match": "exact",
+  "googleName": "The Michael at Presidio",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512327414078746": {
+  "rating": 4.1,
+  "count": 174,
+  "url": "https://www.google.com/maps/place/MAA+Barton+Skyway/@30.2578596,-97.7881623,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4ad2351eb1ef:0x7fdeda70a02dc709!8m2!3d30.2578596!4d-97.7881623!16s%2Fg%2F1tcwrkfw",
+  "match": "exact",
+  "googleName": "MAA Barton Skyway",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512251778478728": {
+  "rating": 3.9,
+  "count": 207,
+  "url": "https://www.google.com/maps/place/Preserve+at+Wells+Branch+Apartments/@30.4353436,-97.6732579,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cef4773ec99f:0xe6995728b221d059!8m2!3d30.4353436!4d-97.6732579!16s%2Fg%2F1tj3lgq3",
+  "match": "probable",
+  "googleName": "Preserve at Wells Branch Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name adds 'Apartments'"
+ },
+ "512441199178744": {
+  "rating": 3.9,
+  "count": 246,
+  "url": "https://www.google.com/maps/place/Logan%27s+Mill/@30.1887488,-97.765034,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b34211e06a8b:0xff496421d621cec5!8m2!3d30.1887488!4d-97.765034!16s%2Fg%2F1th63s3j",
+  "match": "probable",
+  "googleName": "Logan's Mill",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name has apostrophe (Logan's Mill)"
+ },
+ "512291133778748": {
+  "rating": 4.2,
+  "count": 365,
+  "url": "https://www.google.com/maps/place/Camden+Shadow+Brook+Apartments/@30.1735551,-97.8055387,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4cc217506d27:0x8e71ff95b0a0c132!8m2!3d30.1735551!4d-97.8055387!16s%2Fg%2F1hc2fq_b5",
+  "match": "probable",
+  "googleName": "Camden Shadow Brook Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name adds 'Apartments'"
+ },
+ "9199332346275190813": {
+  "rating": 4.1,
+  "count": 167,
+  "url": "https://www.google.com/maps/place/Rhythm/@30.4804591,-97.7700276,17z/data=!3m1!4b1!4m6!3m5!1s0x8644d3aa3d840eeb:0xef2b8d74fa5e0432!8m2!3d30.4804591!4d-97.7700276!16s%2Fg%2F11j0bk8z39",
+  "match": "exact",
+  "googleName": "Rhythm",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275204255": {
+  "rating": 4.0,
+  "count": 167,
+  "url": "https://www.google.com/maps/place/Urban+East/@30.2248587,-97.7017424,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5181ae064c7:0xa99270f4815c529c!8m2!3d30.2248587!4d-97.7017424!16s%2Fg%2F11ss3f2_wb",
+  "match": "exact",
+  "googleName": "Urban East",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275166201": {
+  "rating": 3.1,
+  "count": 195,
+  "url": "https://www.google.com/maps/place/The+Atlantic+Grand+Oaks/@30.1787922,-97.8200775,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4cf2c148d6f7:0x611af6e168255b8c!8m2!3d30.1787922!4d-97.8200775!16s%2Fg%2F1tm0tk_w",
+  "match": "exact",
+  "googleName": "The Atlantic Grand Oaks",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512306999078746": {
+  "rating": 4.0,
+  "count": 126,
+  "url": "https://www.google.com/maps/place/MAA+Barton+Creek/@30.2581576,-97.7961392,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4ad08b70d17f:0xce8905164655b2cd!8m2!3d30.2581576!4d-97.7961392!16s%2Fg%2F1tdz0cp5",
+  "match": "exact",
+  "googleName": "MAA Barton Creek",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275217736": {
+  "rating": 4.5,
+  "count": 52,
+  "url": "https://www.google.com/maps/place/The+Amber/@30.3735153,-97.6284905,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c94baede4be9:0x60b80d34b804f9b5!8m2!3d30.3735153!4d-97.6284905!16s%2Fg%2F11xs5xy51n",
+  "match": "exact",
+  "googleName": "The Amber",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275202767": {
+  "rating": 4.3,
+  "count": 138,
+  "url": "https://www.google.com/maps/place/Trillium+Terrace/@30.207252,-97.8063342,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4b5e39836a71:0xaa2faf10c6ed7382!8m2!3d30.207252!4d-97.8063342!16s%2Fg%2F11ckc317ny",
+  "match": "exact",
+  "googleName": "Trillium Terrace",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512257799078729": {
+  "rating": 4.3,
+  "count": 538,
+  "url": "https://www.google.com/maps/place/MAA+Quarry+Oaks/@30.4413355,-97.7474845,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd04077ecda9:0x20e7f71cf76e4891!8m2!3d30.4413355!4d-97.7474845!16s%2Fg%2F1tczf8vq",
+  "match": "exact",
+  "googleName": "MAA Quarry Oaks",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275202978": {
+  "rating": 4.7,
+  "count": 358,
+  "url": "https://www.google.com/maps/place/Bridge+at+Heritage+Woods+Apartments/@30.3986251,-97.6791023,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cf828945c349:0x251537ef9e62c2a8!8m2!3d30.3986251!4d-97.6791023!16s%2Fg%2F11r9vsnv6x",
+  "match": "probable",
+  "googleName": "Bridge at Heritage Woods Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name adds 'Apartments'"
+ },
+ "9199332346275197340": {
+  "rating": 4.4,
+  "count": 241,
+  "url": "https://www.google.com/maps/place/Bridge+at+Davenport+Place+Apartments/@30.4018279,-97.6389078,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cf4a97d3fcdd:0xd5a2cadc94d0883f!8m2!3d30.4018279!4d-97.6389078!16s%2Fg%2F11rfrn4jmz",
+  "match": "probable",
+  "googleName": "Bridge at Davenport Place Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name adds 'Apartments'"
+ },
+ "512218414478728": {
+  "rating": 4.1,
+  "count": 504,
+  "url": "https://www.google.com/maps/place/Preserve+at+Rolling+Oaks/@30.4638657,-97.6949484,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ce0a4ceba58b:0x7684de5f030f30dc!8m2!3d30.4638657!4d-97.6949484!16s%2Fg%2F1wd3wfph",
+  "match": "exact",
+  "googleName": "Preserve at Rolling Oaks",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512336050078726": {
+  "rating": 4.1,
+  "count": 267,
+  "url": "https://www.google.com/maps/place/MAA+Canyon+Creek/@30.434511,-97.8361182,17z/data=!3m1!4b1!4m6!3m5!1s0x865b33b738064c5f:0x2c538c601a9b1086!8m2!3d30.434511!4d-97.8361182!16s%2Fg%2F1wl4r073",
+  "match": "exact",
+  "googleName": "MAA Canyon Creek",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "877661062478704": {
+  "rating": 3.8,
+  "count": 421,
+  "url": "https://www.google.com/maps/place/MAA+South+Lamar/@30.2528099,-97.7644783,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b520114b2d39:0x3150095cd4d61d16!8m2!3d30.2528099!4d-97.7644783!16s%2Fg%2F1hhlj4v1q",
+  "match": "exact",
+  "googleName": "MAA South Lamar",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512873720078758": {
+  "rating": 3.7,
+  "count": 229,
+  "url": "https://www.google.com/maps/place/Village+at+Gracy+Farms/@30.4054166,-97.7117208,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc11caa896b9:0x16ed014e756d02af!8m2!3d30.4054166!4d-97.7117208!16s%2Fg%2F1tlz_k_8",
+  "match": "probable",
+  "googleName": "Village at Gracy Farms",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name 'Village at Gracy Farms' (no 'The', no 'Apartments')"
+ },
+ "9199332346275153668": {
+  "rating": 3.9,
+  "count": 294,
+  "url": "https://www.google.com/maps/place/Lamar+Union/@30.2556904,-97.7630622,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b51f15bb2ce7:0x5d95c33087de1f0d!8m2!3d30.2556904!4d-97.7630622!16s%2Fg%2F1q2v_pq7j",
+  "match": "exact",
+  "googleName": "Lamar Union",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275199647": {
+  "rating": 4.4,
+  "count": 324,
+  "url": "https://www.google.com/maps/place/Lucent+Apartments/@30.384848,-97.649207,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c9f4962fcb7d:0x22d896bfd50eb23f!8m2!3d30.384848!4d-97.649207!16s%2Fg%2F11j38wsmmm",
+  "match": "probable",
+  "googleName": "Lucent Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name 'Lucent Apartments' (no 'The')"
+ },
+ "512292475078748": {
+  "rating": 3.8,
+  "count": 277,
+  "url": "https://www.google.com/maps/place/Iron+Rock+Ranch/@30.1719949,-97.8143615,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4cee838cc24f:0xd24402bbf4860425!8m2!3d30.1719949!4d-97.8143615!16s%2Fg%2F1tmpwd6s",
+  "match": "exact",
+  "googleName": "Iron Rock Ranch",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275147274": {
+  "rating": 3.3,
+  "count": 178,
+  "url": "https://www.google.com/maps/place/Lotus+Village+Apartments/@30.3769554,-97.6851052,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c9436340f77b:0x2037135c66eb8b3f!8m2!3d30.3769554!4d-97.6851052!16s%2Fg%2F11g_2xqwp",
+  "match": "probable",
+  "googleName": "Lotus Village Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name adds 'Apartments'"
+ },
+ "512346491178759": {
+  "rating": 3.1,
+  "count": 104,
+  "url": "https://www.google.com/maps/place/Capital+Hills+Apartment+Homes/@30.3867703,-97.7630622,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cb0028e9f6af:0xcc6b8bb80a8bf6c1!8m2!3d30.3867703!4d-97.7630622!16s%2Fg%2F11y76f5q3g",
+  "match": "exact",
+  "googleName": "Capital Hills Apartment Homes",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512834886178758": {
+  "rating": 4.1,
+  "count": 173,
+  "url": "https://www.google.com/maps/place/Alara+North+Burnet/@30.3762255,-97.7114609,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cbef220afa2b:0x8da3e4f79a2f0a19!8m2!3d30.3762255!4d-97.7114609!16s%2Fg%2F11bxjs7dbf",
+  "match": "exact",
+  "googleName": "Alara North Burnet",
+  "checkedAt": "2026-11-28",
+  "note": "Google category is 'Property management company' but same name and address"
+ },
+ "512899010178745": {
+  "rating": 3.9,
+  "count": 158,
+  "url": "https://www.google.com/maps/place/Highlands+Hill+Country+Apartments/@30.2107885,-97.8217234,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4b7bae5cc9bb:0xbf6caa42bf3b186d!8m2!3d30.2107885!4d-97.8217234!16s%2Fg%2F1tgb7s8z",
+  "match": "exact",
+  "googleName": "Highlands Hill Country Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512326500078745": {
+  "rating": 3.6,
+  "count": 183,
+  "url": "https://www.google.com/maps/place/Bridge+at+SoCo+Crossing/@30.2024825,-97.7712966,17z/data=!3m6!1s0x8644b358edb9f2f1:0x296a5cfcc4be2be9!8m2!3d30.2030249!4d-97.7707622",
+  "match": "exact",
+  "googleName": "Bridge at SoCo Crossing",
+  "checkedAt": "2026-11-28",
+  "note": "Search returned a list (with sponsored ads); chose the 500 E Stassney Ln entry. The neighbouring 'Bridge at Austin City Lights' (501 E Stassney Ln) is a different property"
+ },
+ "9199332346275161561": {
+  "rating": 3.7,
+  "count": 156,
+  "url": "https://www.google.com/maps/place/Waterloo+Flats/@30.2403198,-97.7196272,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b438796d70ef:0xd853a6f5e2143427!8m2!3d30.2403198!4d-97.7196272!16s%2Fg%2F1tfk4twt",
+  "match": "exact",
+  "googleName": "Waterloo Flats",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275199715": {
+  "rating": 4.3,
+  "count": 200,
+  "url": "https://www.google.com/maps/place/Nova+North+Apartments/@30.38896,-97.6448511,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c8d1d5bc6b85:0x668bff811f7c496c!8m2!3d30.38896!4d-97.6448511!16s%2Fg%2F1v3_31zf",
+  "match": "probable",
+  "googleName": "Nova North Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same street address but Google shows it as 'Nova North Apartments' (site novanorthapartments.com), so likely renamed/rebranded from Harris Branch Apartments; no separate Harris Branch listing found"
+ },
+ "9199332346275215623": {
+  "rating": 4.5,
+  "count": 74,
+  "url": "https://www.google.com/maps/place/Loyola+Junction+Apartments/@30.3045708,-97.659817,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c9b679af4ee5:0xf0d23ac18df7afd6!8m2!3d30.3045708!4d-97.659817!16s%2Fg%2F11wx92btqv",
+  "match": "probable",
+  "googleName": "Loyola Junction Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google lists 'Loyola Junction Apartments' with no 'Phase I' distinction (may cover the whole community)"
+ },
+ "512674410078724": {
+  "rating": 3.6,
+  "count": 210,
+  "url": "https://www.google.com/maps/place/Park+Place+at+Loyola+Apartments/@30.3024968,-97.6497249,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b7d5ce6f92d9:0x2636e9619f779394!8m2!3d30.3024968!4d-97.6497249!16s%2Fg%2F1tj7ffx3",
+  "match": "exact",
+  "googleName": "Park Place at Loyola Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275206286": {
+  "rating": 3.5,
+  "count": 240,
+  "url": "https://www.google.com/maps/place/Residences+at+Saltillo/@30.2632031,-97.7312693,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5d938420497:0xab276f75023502d6!8m2!3d30.2632031!4d-97.7312693!16s%2Fg%2F11gy1n54ql",
+  "match": "exact",
+  "googleName": "Residences at Saltillo",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512247333078741": {
+  "rating": 3.7,
+  "count": 114,
+  "url": "https://www.google.com/maps/place/Frontier+East+Apartments/@30.2246178,-97.694495,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b6a7ba2e8c9b:0x75579bb0407aa0fc!8m2!3d30.2246178!4d-97.694495!16s%2Fg%2F1tk1zfhy",
+  "match": "exact",
+  "googleName": "Frontier East Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275219713": {
+  "rating": 3.9,
+  "count": 202,
+  "url": "https://www.google.com/maps/place/1900+Parmer+Apartments/@30.3861236,-97.6447892,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c9ddbdac103d:0xd3ffc836902bb6b4!8m2!3d30.3861236!4d-97.6447892!16s%2Fg%2F11krhdg71q",
+  "match": "exact",
+  "googleName": "1900 Parmer Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512834775578758": {
+  "rating": 4.0,
+  "count": 270,
+  "url": "https://www.google.com/maps/place/Twenty+15+Apartments/@30.4093307,-97.6996432,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc1e75c3c3e1:0x7914d7483b50d083!8m2!3d30.4093307!4d-97.6996432!16s%2Fg%2F1td3gdq8",
+  "match": "probable",
+  "googleName": "Twenty 15 Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name 'Twenty 15 Apartments' (spacing differs); Google category 'Condominium complex'"
+ },
+ "9199332346275167103": {
+  "rating": 4.4,
+  "count": 239,
+  "url": "https://www.google.com/maps/search/DK+Riata+5705+Diehl+Trail+Austin+TX+78727",
+  "match": "exact",
+  "googleName": "DK Riata",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275193842": {
+  "rating": 4.0,
+  "count": 102,
+  "url": "https://www.google.com/maps/place/The+Marlowe/@30.2441344,-97.7252062,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b520b480ffdd:0x90f5f50c40566c1f!8m2!3d30.2441344!4d-97.7252062!16s%2Fg%2F11hjn0sgwf",
+  "match": "exact",
+  "googleName": "The Marlowe",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512345705778759": {
+  "rating": 4.5,
+  "count": 26,
+  "url": "https://www.google.com/maps/place/Bridge+at+Bent+Tree+Apartments/@30.3725331,-97.7432193,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cb75c491f0cf:0xa0b72fd8d63cb3d8!8m2!3d30.3725331!4d-97.7432193!16s%2Fg%2F1wzt2s1r",
+  "match": "probable",
+  "googleName": "Bridge at Bent Tree Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Google name is Bridge at Bent Tree Apartments (same address, website benttreeaustin.com)"
+ },
+ "9199332346275185003": {
+  "rating": 4.1,
+  "count": 86,
+  "url": "https://www.google.com/maps/place/Bridge+at+Goodnight+Ranch+Apartments/@30.1521033,-97.761528,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b3874ca1ee5b:0x498c90cc1a43eaa0!8m2!3d30.1521033!4d-97.761528!16s%2Fg%2F11hz0f0k29",
+  "match": "exact",
+  "googleName": "Bridge at Goodnight Ranch Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275196868": {
+  "rating": 4.1,
+  "count": 237,
+  "url": "https://www.google.com/maps/place/Southpark+Crossing+Apartments/@30.1653374,-97.7852414,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4cd3498fc091:0x200e1188c40d14f1!8m2!3d30.1653374!4d-97.7852414!16s%2Fg%2F11cn3txy3f",
+  "match": "exact",
+  "googleName": "Southpark Crossing Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "888281694578744": {
+  "rating": 4.1,
+  "count": 129,
+  "url": "https://www.google.com/maps/place/Stonecreek+Ranch/@30.1658778,-97.7812123,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b32c4f88a753:0xbab5d416c310c890!8m2!3d30.1658778!4d-97.7812123!16s%2Fg%2F1tdg3lzv",
+  "match": "exact",
+  "googleName": "Stonecreek Ranch",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275161054": {
+  "rating": 3.6,
+  "count": 144,
+  "url": "https://www.google.com/maps/place/SYNC+at+Mueller/@30.3006205,-97.7076344,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5f86840da69:0xf60a1a114759ec29!8m2!3d30.3006205!4d-97.7076344!16s%2Fg%2F11bccm9dgm",
+  "match": "exact",
+  "googleName": "SYNC at Mueller",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512331131578750": {
+  "rating": 3.6,
+  "count": 167,
+  "url": "https://www.google.com/maps/place/Summit+at+Westwood+Apartments/@30.4365119,-97.7779464,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd28469e454b:0x141ee28455b35d5d!8m2!3d30.4365119!4d-97.7779464!16s%2Fg%2F1tt0rj33",
+  "match": "exact",
+  "googleName": "Summit at Westwood Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512280722278748": {
+  "rating": 3.9,
+  "count": 246,
+  "url": "https://www.google.com/maps/place/MAA+Onion+Creek/@30.1373041,-97.8001217,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4d3f237e481f:0x7f7b51605a4266e6!8m2!3d30.1373041!4d-97.8001217!16s%2Fg%2F11r8j61jn",
+  "match": "exact",
+  "googleName": "MAA Onion Creek",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275175174": {
+  "rating": 4.7,
+  "count": 40,
+  "url": "https://www.google.com/maps/place/Overture+Arboretum/@30.4001557,-97.7494402,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc85a4f47921:0xfe4dca1fd5cd32de!8m2!3d30.4001557!4d-97.7494402!16s%2Fg%2F11fz257qkz",
+  "match": "exact",
+  "googleName": "Overture Arboretum",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275153334": {
+  "rating": 3.3,
+  "count": 287,
+  "url": "https://www.google.com/maps/place/Agave+Falls+Apartments/@30.3280701,-97.6804441,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c994e247473f:0x471a7490b4918b31!8m2!3d30.3280701!4d-97.6804441!16s%2Fg%2F11b5yx7yky",
+  "match": "exact",
+  "googleName": "Agave Falls Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512892700178745": {
+  "rating": 4.4,
+  "count": 204,
+  "url": "https://www.google.com/maps/place/MAA+Sunset+Valley/@30.2250347,-97.8239857,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4b74ade9452b:0x4db18db6dd896c65!8m2!3d30.2250347!4d-97.8239857!16s%2Fg%2F1tgkhq3_",
+  "match": "exact",
+  "googleName": "MAA Sunset Valley",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275143316": {
+  "rating": 4.4,
+  "count": 321,
+  "url": "https://www.google.com/maps/place/MAA+Double+Creek/@30.1450947,-97.8024676,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4d384f9aa489:0xa1e6ef83dc062542!8m2!3d30.1450947!4d-97.8024676!16s%2Fg%2F1tnqhdr6",
+  "match": "exact",
+  "googleName": "MAA Double Creek",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512346685078759": {
+  "rating": 3.5,
+  "count": 267,
+  "url": "https://www.google.com/maps/place/MAA+Balcones+Woods/@30.4086111,-97.7439656,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc8a35c13e1f:0xc2e6d2148fa0e560!8m2!3d30.4086111!4d-97.7439656!16s%2Fg%2F1thxwm46",
+  "match": "exact",
+  "googleName": "MAA Balcones Woods",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512389202178741": {
+  "rating": 4.2,
+  "count": 172,
+  "url": "https://www.google.com/maps/place/Lexington+Hills+Apartments/@30.2270372,-97.7209428,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b46b46ac4e6b:0x8d2a29a91103b28b!8m2!3d30.2270372!4d-97.7209428!16s%2Fg%2F1tdfnnl4",
+  "match": "exact",
+  "googleName": "Lexington Hills Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512928965078723": {
+  "rating": 4.4,
+  "count": 393,
+  "url": "https://www.google.com/maps/place/MAA+East+Austin/@30.3060287,-97.6620593,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c9d64e062a7d:0x278121b846abb0cc!8m2!3d30.3060287!4d-97.6620593!16s%2Fg%2F1trcgtkz",
+  "match": "exact",
+  "googleName": "MAA East Austin",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512899232278735": {
+  "rating": 3.8,
+  "count": 268,
+  "url": "https://www.google.com/maps/place/The+Preserve+at+Travis+Creek+Apartments/@30.2470714,-97.8462513,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4a4b517dcc95:0xa621aa77f1d853ff!8m2!3d30.2470714!4d-97.8462513!16s%2Fg%2F1w2yzwck",
+  "match": "exact",
+  "googleName": "The Preserve at Travis Creek Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512346038478731": {
+  "rating": 4.0,
+  "count": 119,
+  "url": "https://www.google.com/maps/place/Bridge+at+Northwest+Hills+Apartments/@30.3588598,-97.7516358,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cb0e3dd5fca7:0x10afb9bd6557ece!8m2!3d30.3588598!4d-97.7516358!16s%2Fm%2F0hgrlz_",
+  "match": "exact",
+  "googleName": "Bridge at Northwest Hills Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512444722278745": {
+  "rating": 4.0,
+  "count": 38,
+  "url": "https://www.google.com/maps/place/Bridge+at+Sterling+Springs+Apartments/@30.2071811,-97.8179738,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4b7cb3b650a3:0x817de9398a7ee030!8m2!3d30.2071811!4d-97.8179738!16s%2Fg%2F1tdd12y6",
+  "match": "exact",
+  "googleName": "Bridge at Sterling Springs Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275208871": {
+  "rating": 4.5,
+  "count": 96,
+  "url": "https://www.google.com/maps/place/The+Met/@30.3818153,-97.7179553,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cbe52db108e5:0x38cc18ee199e1823!8m2!3d30.3818153!4d-97.7179553!16s%2Fg%2F11vj4_mh7_",
+  "match": "exact",
+  "googleName": "The Met",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275202772": {
+  "rating": 4.3,
+  "count": 298,
+  "url": "https://www.google.com/maps/place/La+Cima+Apartments/@30.2106448,-97.7138593,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5d70a36af49:0x606a80c5385e3291!8m2!3d30.2106448!4d-97.7138593!16s%2Fg%2F11rq_77ndp",
+  "match": "exact",
+  "googleName": "La Cima Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram; Google zip 78744 (input listed 78701)"
+ },
+ "9199332346275198062": {
+  "rating": 3.9,
+  "count": 159,
+  "url": "https://www.google.com/maps/place/Aspire+at+Onion+Creek/@30.1317299,-97.7945256,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4dc85076ec35:0xd5146d28492bb306!8m2!3d30.1317299!4d-97.7945256!16s%2Fg%2F11rd20c141",
+  "match": "exact",
+  "googleName": "Aspire at Onion Creek",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275159039": {
+  "rating": 4.6,
+  "count": 322,
+  "url": "https://www.google.com/maps/place/Bridge+at+Steiner+Ranch+Apartments/@30.3832805,-97.8737047,17z/data=!3m1!4b1!4m6!3m5!1s0x865b31553b9c1ec3:0xa2bcc364e633dce8!8m2!3d30.3832805!4d-97.8737047!16s%2Fg%2F11b7qbglrf",
+  "match": "exact",
+  "googleName": "Bridge at Steiner Ranch Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275199472": {
+  "rating": 4.1,
+  "count": 128,
+  "url": "https://www.google.com/maps/place/Perch/@30.193772,-97.8107555,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4dd551fe9c51:0xd076567297e3a2b8!8m2!3d30.193772!4d-97.8107555!16s%2Fg%2F11sgn7xjh4",
+  "match": "exact",
+  "googleName": "Perch",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275195794": {
+  "rating": 4.2,
+  "count": 182,
+  "url": "https://www.google.com/maps/place/The+Haywood+Apartments/@30.1428731,-97.7998767,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4d49dc970543:0xceae7828ce7b8221!8m2!3d30.1428731!4d-97.7998767!16s%2Fg%2F11nmw7vkdb",
+  "match": "exact",
+  "googleName": "The Haywood Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275161964": {
+  "rating": 4.4,
+  "count": 209,
+  "url": "https://www.google.com/maps/place/West+Koenig+Flats+Apartment+Homes/@30.3220081,-97.7192241,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ca153b64ac33:0xe0be817a3844da92!8m2!3d30.3220081!4d-97.7192241!16s%2Fg%2F11cknjrlq6",
+  "match": "exact",
+  "googleName": "West Koenig Flats Apartment Homes",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275152621": {
+  "rating": 3.9,
+  "count": 370,
+  "url": "https://www.google.com/maps/place/Bridge+at+Southpark+Meadows+Apartments/@30.1711346,-97.802352,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4cc3e9d2af59:0x765dd43407217732!8m2!3d30.1711346!4d-97.802352!16s%2Fg%2F1ptwk1wdx",
+  "match": "exact",
+  "googleName": "Bridge at Southpark Meadows Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275213910": {
+  "rating": 4.2,
+  "count": 81,
+  "url": "https://www.google.com/maps/place/The+Maris/@30.4765377,-97.789084,17z/data=!3m1!4b1!4m6!3m5!1s0x865b333e8a76dd13:0x40829cd0402e69bb!8m2!3d30.4765377!4d-97.789084!16s%2Fg%2F11shr1yp6q",
+  "match": "exact",
+  "googleName": "The Maris",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512531055578730": {
+  "rating": 4.3,
+  "count": 324,
+  "url": "https://www.google.com/maps/place/Bridge+at+River+Place/@30.3915963,-97.8392943,17z/data=!3m1!4b1!4m6!3m5!1s0x865b338f12b54035:0x36f9546a4ed28a9a!8m2!3d30.3915963!4d-97.8392943!16s%2Fg%2F1tm2b2fz",
+  "match": "exact",
+  "googleName": "Bridge at River Place",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512236087278701": {
+  "rating": 4.2,
+  "count": 195,
+  "url": "https://www.google.com/maps/place/Ashton+Austin/@30.2645078,-97.7454648,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5061f64aa9f:0xd89147d0904cfcb3!8m2!3d30.2645078!4d-97.7454648!16s%2Fm%2F0bmcqvm",
+  "match": "exact",
+  "googleName": "Ashton Austin",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512448360078744": {
+  "rating": 3.7,
+  "count": 257,
+  "url": "https://www.google.com/maps/place/Hillside+on+Cannon/@30.1867467,-97.7586517,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b36b8daab42b:0x6f44b18d4b4e3523!8m2!3d30.1867467!4d-97.7586517!16s%2Fg%2F1tftfq11",
+  "match": "exact",
+  "googleName": "Hillside on Cannon",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275145926": {
+  "rating": 4.0,
+  "count": 193,
+  "url": "https://www.google.com/maps/place/Bridge+at+Indigo/@30.4825067,-97.7939026,17z/data=!3m1!4b1!4m6!3m5!1s0x865b2d581deb51b9:0x3d529c1a17eef281!8m2!3d30.4825067!4d-97.7939026!16s%2Fg%2F11cfcvn01",
+  "match": "exact",
+  "googleName": "Bridge at Indigo",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275173923": {
+  "rating": 3.4,
+  "count": 192,
+  "url": "https://www.google.com/maps/place/Ella+Parkside/@30.323577,-97.7134876,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ca1792eb4c3f:0xf387a904fe0530de!8m2!3d30.323577!4d-97.7134876!16s%2Fg%2F11d_tsfd02",
+  "match": "exact",
+  "googleName": "Ella Parkside",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512506809078729": {
+  "rating": 4.0,
+  "count": 130,
+  "url": "https://www.google.com/maps/place/Bridge+at+Balcones+Apartments/@30.4402493,-97.7740071,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd2606f2a423:0x3c0685d33fb6d0fb!8m2!3d30.4402493!4d-97.7740071!16s%2Fg%2F11gdvm2h3w",
+  "match": "exact",
+  "googleName": "Bridge at Balcones Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512282690078747": {
+  "rating": 3.8,
+  "count": 273,
+  "url": "https://www.google.com/maps/place/Bridge+at+Asher+Apartments/@30.1455858,-97.793399,17z/data=!3m1!5s0x865b4d2e71b2b885:0x95795595bb5bdccd",
+  "match": "exact",
+  "googleName": "Bridge at Asher Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "search returned a list; opened the matching entry; count summed from star histogram (matches 273 in list); URL trimmed of search params"
+ },
+ "9199332346275176419": {
+  "rating": 4.0,
+  "count": 311,
+  "url": "https://www.google.com/maps/place/Terra+Apartments/@30.169857,-97.7734118,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b32481e106a5:0xbfd8a03915432621!8m2!3d30.169857!4d-97.7734118!16s%2Fg%2F11hblhl67l",
+  "match": "exact",
+  "googleName": "Terra Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512251177378728": {
+  "rating": 3.6,
+  "count": 201,
+  "url": "https://www.google.com/maps/place/The+Lakes+at+Renaissance+Park/@30.4374726,-97.6868433,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ce88f751ef4d:0xfd9964b671065074!8m2!3d30.4374726!4d-97.6868433!16s%2Fg%2F1thq12r_",
+  "match": "exact",
+  "googleName": "The Lakes at Renaissance Park",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512467180078752": {
+  "rating": 3.7,
+  "count": 408,
+  "url": "https://www.google.com/maps/place/Bridge+at+Midtown+Commons+Apartments/@30.3398626,-97.7184166,17z/data=!3m6!1s0x8644ca360e054973:0x554a0f97fdaf8b2!8m2!3d30.33977!4d-97.7183052!16s%2Fg%2F1xtf1z5f",
+  "match": "exact",
+  "googleName": "Bridge at Midtown Commons Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "search returned a list of two at 810 W St Johns Ave; this entry is categorized 'Apartment rental agency' with 408 reviews (rating and count read from the list); the other, 'Landing Furnished Apartments at Bridge at Midtown Commons', has no reviews; used the one with most reviews; URL trimmed of search params"
+ },
+ "9199332346275212124": {
+  "rating": 4.5,
+  "count": 229,
+  "url": "https://www.google.com/maps/place/700+River/@30.2577499,-97.7385616,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5620889dfd1:0xf43b475f4c40daff!8m2!3d30.2577499!4d-97.7385616!16s%2Fg%2F11y3yptjy5",
+  "match": "exact",
+  "googleName": "700 River",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275192832": {
+  "rating": 4.3,
+  "count": 174,
+  "url": "https://www.google.com/maps/place/Sentral+East+Austin+%7C+Austin+Apartments/@30.2628341,-97.7255815,17z/data=!4m9!3m8!1s0x8644b5fac40681bd:0x1b279bb9cfc27e31!5m2!4m1!1i2!8m2!3d30.2628341!4d-97.7255815!16s%2Fg%2F11h3ft5qb5",
+  "match": "exact",
+  "googleName": "Sentral East Austin | Austin Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Google lists this place with a hotel-style panel ('4-star hotel', check availability); same name and address; ratings may include furnished/short-stay guests"
+ },
+ "9199332346275200524": {
+  "rating": 4.2,
+  "count": 98,
+  "url": "https://www.google.com/maps/place/The+Vaughan/@30.3801262,-97.6285632,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c9d6a298fb33:0xa3036e78bee85706!8m2!3d30.3801262!4d-97.6285632!16s%2Fg%2F11ryhd1w_f",
+  "match": "exact",
+  "googleName": "The Vaughan",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512282692278748": {
+  "rating": 3.6,
+  "count": 227,
+  "url": "https://www.google.com/maps/place/Landmark+at+Prescott+Woods+Apartment+Homes/@30.1818446,-97.8376193,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4c67afd9a147:0xf88b538ef100f8dd!8m2!3d30.1818446!4d-97.8376193!16s%2Fg%2F1tltmsxg",
+  "match": "exact",
+  "googleName": "Landmark at Prescott Woods Apartment Homes",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275201557": {
+  "rating": 4.1,
+  "count": 464,
+  "url": "https://www.google.com/maps/place/Ethos+Apartments/@30.1762789,-97.7784859,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b3314aa66c65:0x90d1a8392472f0e3!8m2!3d30.1762789!4d-97.7784859!16s%2Fg%2F11clzrm76b",
+  "match": "exact",
+  "googleName": "Ethos Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram; input lat/lng (30.342,-97.698) does not match this address, Google location is 30.176,-97.778"
+ },
+ "9199332346275196741": {
+  "rating": 4.5,
+  "count": 398,
+  "url": "https://www.google.com/maps/place/Alexan+Waterloo/@30.2708343,-97.7337775,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5a3843fffff:0x27f202cd66c8e535!8m2!3d30.2708343!4d-97.7337775!16s%2Fg%2F11h7v7s9yn",
+  "match": "exact",
+  "googleName": "Alexan Waterloo",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275207062": {
+  "rating": 3.8,
+  "count": 147,
+  "url": "https://www.google.com/maps/place/Parkview+Terraces+Apartment+Homes/@30.1573456,-97.7997367,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4de8038bd1db:0xc624aabd5d6440f4!8m2!3d30.1573456!4d-97.7997367!16s%2Fg%2F11vd6vr04q",
+  "match": "exact",
+  "googleName": "Parkview Terraces Apartment Homes",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275151682": {
+  "rating": 4.2,
+  "count": 864,
+  "url": "https://www.google.com/maps/place/Bell+South+Shore/@30.2435601,-97.7270663,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b44f6a50c98f:0x1ce7687c11a051ea!8m2!3d30.2435601!4d-97.7270663!16s%2Fg%2F1yg4d_nb4",
+  "match": "exact",
+  "googleName": "Bell South Shore",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "512472391478705": {
+  "rating": 3.5,
+  "count": 50,
+  "url": "https://www.google.com/maps/place/River+Oaks+Apartments/@30.2896019,-97.7280534,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b58e485ef767:0xdb0ee67a44c1b579!8m2!3d30.2896019!4d-97.7280534!16s%2Fg%2F1tgqjtgt",
+  "match": "exact",
+  "googleName": "River Oaks Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275146032": {
+  "rating": 3.7,
+  "count": 107,
+  "url": "https://www.google.com/maps/place/Retreat+at+North+Bluff/@30.1978231,-97.7718926,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b35a53f4a87d:0x115420730dae4e67!8m2!3d30.1978231!4d-97.7718926!16s%2Fg%2F1thx4fr4",
+  "match": "exact",
+  "googleName": "Retreat at North Bluff",
+  "checkedAt": "2026-11-28",
+  "note": "count summed from star histogram"
+ },
+ "9199332346275153379": {
+  "rating": 4.0,
+  "count": 603,
+  "url": "https://www.google.com/maps/search/Griffis%20at%20The%20Domain%203001%20Esperanza%20Crossing%20Austin%20TX%2078758",
+  "match": "exact",
+  "googleName": "Griffis at The Domain",
+  "checkedAt": "2026-11-28",
+  "note": "URL is the search URL Google stayed on"
+ },
+ "512249128578726": {
+  "rating": 4.2,
+  "count": 263,
+  "url": "https://www.google.com/maps/place/Sonterra+Apartment+Homes/@30.426945,-97.842393,17z/data=!3m1!4b1!4m6!3m5!1s0x865b33b2684ea61b:0xdf82da8870926cf!8m2!3d30.426945!4d-97.842393!16s%2Fg%2F1v3khy7p",
+  "match": "exact",
+  "googleName": "Sonterra Apartment Homes",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: apartment rental agency"
+ },
+ "9199332346275173927": {
+  "rating": 4.7,
+  "count": 85,
+  "url": "https://www.google.com/maps/place/Overture+Domain+55%2B+Active+Adult+Apartments/@30.3970457,-97.7242321,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc74043b87b9:0x643cc811ef8ba989!8m2!3d30.3970457!4d-97.7242321!16s%2Fg%2F11d__0k1t1",
+  "match": "probable",
+  "googleName": "Overture Domain 55+ Active Adult Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Same address; Google name includes '55+ Active Adult'"
+ },
+ "9199332346275198061": {
+  "rating": 4.4,
+  "count": 182,
+  "url": "https://www.google.com/maps/place/Avenir+Apartments/@30.2710911,-97.7318551,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b57417fcf031:0x1c8dfdadf1431c1e!8m2!3d30.2710911!4d-97.7318551!16s%2Fg%2F11nmgqkp85",
+  "match": "exact",
+  "googleName": "Avenir Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512451993378731": {
+  "rating": 4.7,
+  "count": 93,
+  "url": "https://www.google.com/maps/place/MAA+Park+Mesa/@30.3437452,-97.7711152,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cb2762795173:0xe7040a18519e1fd!8m2!3d30.3437452!4d-97.7711152!16s%2Fg%2F1tj5lk17",
+  "match": "exact",
+  "googleName": "MAA Park Mesa",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: apartment rental agency"
+ },
+ "512349770078759": {
+  "rating": 4.2,
+  "count": 305,
+  "url": "https://www.google.com/maps/place/Canyon+Resort+at+Great+Hills+Apartments/@30.3910795,-97.7657622,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cca070276515:0x49fb55a1eed8c838!8m2!3d30.3910795!4d-97.7657622!16s%2Fg%2F1hm3zzwzk",
+  "match": "exact",
+  "googleName": "Canyon Resort at Great Hills Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275157327": {
+  "rating": 4.5,
+  "count": 435,
+  "url": "https://www.google.com/maps/place/The+Royce+at+8100/@30.4606757,-97.756988,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd6d11e2affb:0x51055e046d5cdc2!8m2!3d30.4606757!4d-97.756988!16s%2Fg%2F11b75gm6jw",
+  "match": "exact",
+  "googleName": "The Royce at 8100",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512257311078729": {
+  "rating": 3.1,
+  "count": 268,
+  "url": "https://www.google.com/maps/place/Artisan+Apartments+and+Shops/@30.467656,-97.7638521,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd6826977985:0x88581e9dfa5959a6!8m2!3d30.467656!4d-97.7638521!16s%2Fg%2F1tfp2vn7",
+  "match": "exact",
+  "googleName": "Artisan Apartments and Shops",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: apartment rental agency"
+ },
+ "9199332346275189776": {
+  "rating": 4.8,
+  "count": 66,
+  "url": "https://www.google.com/maps/place/Everleigh+Lakeline/@30.4731535,-97.7919124,17z/data=!3m1!4b1!4m6!3m5!1s0x865b331a56551d8f:0x386e589f87836d5!8m2!3d30.4731535!4d-97.7919124!16s%2Fg%2F11hdx2q7j1",
+  "match": "exact",
+  "googleName": "Everleigh Lakeline",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512288340078749": {
+  "rating": 4.4,
+  "count": 219,
+  "url": "https://www.google.com/maps/place/MAA+Western+Oaks/@30.2061312,-97.8646351,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4bfbc4672327:0xeec910a823a8e129!8m2!3d30.2061312!4d-97.8646351!16s%2Fg%2F1tfw3g5q",
+  "match": "exact",
+  "googleName": "MAA Western Oaks",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: apartment rental agency"
+ },
+ "9199332346275186027": {
+  "rating": 3.9,
+  "count": 148,
+  "url": "https://www.google.com/maps/place/Park+at+Estancia/@30.1243844,-97.8046385,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4d6ba6c1261d:0xe42778d6ea2f371d!8m2!3d30.1243844!4d-97.8046385!16s%2Fg%2F11h3c52g9g",
+  "match": "exact",
+  "googleName": "Park at Estancia",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512445500078745": {
+  "rating": 4.1,
+  "count": 187,
+  "url": "https://www.google.com/maps/place/SoCo+Park+Apartments/@30.1853833,-97.7804228,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b34bed08344f:0xd495f77463150a28!8m2!3d30.1853833!4d-97.7804228!16s%2Fg%2F1wrtd7dv",
+  "match": "exact",
+  "googleName": "SoCo Park Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512241010178750": {
+  "rating": 4.3,
+  "count": 161,
+  "url": "https://www.google.com/maps/place/Bridge+at+Ribelin+Ranch+Apartments/@30.3955136,-97.832376,17z/data=!3m1!4b1!4m6!3m5!1s0x865b338368156b2b:0xc71858f568720282!8m2!3d30.3955136!4d-97.832376!16s%2Fg%2F11bbrmdcnh",
+  "match": "exact",
+  "googleName": "Bridge at Ribelin Ranch Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512258595978729": {
+  "rating": 4.5,
+  "count": 326,
+  "url": "https://www.google.com/maps/place/Camden+Amber+Oaks+Apartments/@30.4696815,-97.7666484,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd5cd978e591:0xa852a60ab3b216e3!8m2!3d30.4696815!4d-97.7666484!16s%2Fg%2F1vlqqlqd",
+  "match": "exact",
+  "googleName": "Camden Amber Oaks Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Input address misspelled 'Bouelvard'; Google category: apartment rental agency"
+ },
+ "512462260078745": {
+  "rating": 3.7,
+  "count": 463,
+  "url": "https://www.google.com/maps/place/Avana+SoCo/@30.2000706,-97.7725294,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b3598e7faa73:0xb22a9394d366c290!8m2!3d30.2000706!4d-97.7725294!16s%2Fg%2F1vs1s84_",
+  "match": "exact",
+  "googleName": "Avana SoCo",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "5124990244787031": {
+  "rating": 3.4,
+  "count": 68,
+  "url": "https://www.google.com/maps/place/Pressler+Apartments/@30.2732874,-97.7603203,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5151d137f39:0xeb689b1253b6e571!8m2!3d30.2732874!4d-97.7603203!16s%2Fg%2F1tdkh0vs",
+  "match": "exact",
+  "googleName": "Pressler Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "78705": {
+  "rating": 3.8,
+  "count": 55,
+  "url": "https://www.google.com/maps/place/5th+Street+Commons+Apartments/@30.2739251,-97.7644631,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b53ff1dbf7ad:0x4bc5fcf6b29e406a!8m2!3d30.2739251!4d-97.7644631!16s%2Fg%2F1tkc2hfp",
+  "match": "exact",
+  "googleName": "5th Street Commons Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512282565678749": {
+  "rating": 4.5,
+  "count": 118,
+  "url": "https://www.google.com/maps/place/Camden+Cedar+Hills+Apartments/@30.189608,-97.8561483,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4c0de00af49f:0xea62237c3fdb906f!8m2!3d30.189608!4d-97.8561483!16s%2Fg%2F1hc248khp",
+  "match": "exact",
+  "googleName": "Camden Cedar Hills Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275192081": {
+  "rating": 4.1,
+  "count": 138,
+  "url": "https://www.google.com/maps/place/Korina+%26+Alder+at+The+Grove/@30.3171596,-97.7528915,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cbdc9dc45c8d:0x8e98d9d349b23573!8m2!3d30.3171596!4d-97.7528915!16s%2Fg%2F11fvy53gc3",
+  "match": "exact",
+  "googleName": "Korina & Alder at The Grove",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275153590": {
+  "rating": 3.8,
+  "count": 185,
+  "url": "https://www.google.com/maps/place/Bridge+at+The+Kenzie/@30.3995041,-97.7235185,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc73ba90ac33:0x317751e0547597c0!8m2!3d30.3995041!4d-97.7235185!16s%2Fg%2F1ptwt7dj6",
+  "match": "exact",
+  "googleName": "Bridge at The Kenzie",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275151019": {
+  "rating": 3.6,
+  "count": 236,
+  "url": "https://www.google.com/maps/place/Berkshire+Riverview+Apartments/@30.2485963,-97.7343175,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b453db650ccf:0x402b160b566f2259!8m2!3d30.2485963!4d-97.7343175!16s%2Fg%2F12hnpfs41",
+  "match": "exact",
+  "googleName": "Berkshire Riverview Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512447380678741": {
+  "rating": 3.3,
+  "count": 143,
+  "url": "https://www.google.com/maps/place/Montecito+Apartments/@30.2238918,-97.7420372,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b46211c3e47f:0xffdc3257b5daeb75!8m2!3d30.2238918!4d-97.7420372!16s%2Fg%2F1tg_m059",
+  "match": "exact",
+  "googleName": "Montecito Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512973800078758": {
+  "rating": 4.2,
+  "count": 278,
+  "url": "https://www.google.com/maps/place/Renaissance+at+North+Bend/@30.4115598,-97.6954971,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cea0d97cddc3:0x238650e79c81961b!8m2!3d30.4115598!4d-97.6954971!16s%2Fg%2F1th57crk",
+  "match": "exact",
+  "googleName": "Renaissance at North Bend",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275204116": {
+  "rating": 3.6,
+  "count": 75,
+  "url": "https://www.google.com/maps/place/Crosstown+Apartments/@30.223657,-97.701563,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b51072049391:0x481ebb3fe0471c7d!8m2!3d30.223657!4d-97.701563!16s%2Fg%2F11ssjrp0hf",
+  "match": "exact",
+  "googleName": "Crosstown Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512282680078744": {
+  "rating": 4.1,
+  "count": 305,
+  "url": "https://www.google.com/maps/place/Bridge+at+Monarch+Bluffs+Apartments/@30.1710102,-97.7819554,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b332893ed587:0x5d2c359448af30f5!8m2!3d30.1710102!4d-97.7819554!16s%2Fg%2F1tcvc8kq",
+  "match": "exact",
+  "googleName": "Bridge at Monarch Bluffs Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275193518": {
+  "rating": 4.4,
+  "count": 150,
+  "url": "https://www.google.com/maps/place/The+View+at+Belterra/@30.2024446,-97.982284,17z/data=!3m1!4b1!4m6!3m5!1s0x865b47eadce07a45:0xa6753b6c0cbdc717!8m2!3d30.2024446!4d-97.982284!16s%2Fg%2F11hrk2yr4_",
+  "match": "exact",
+  "googleName": "The View at Belterra",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275163208": {
+  "rating": 3.7,
+  "count": 403,
+  "url": "https://www.google.com/maps/place/Platform+Apartments/@30.280821,-97.7102881,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5e8e5441f29:0x12af097b1c42ba15!8m2!3d30.280821!4d-97.7102881!16s%2Fg%2F11byz8ld18",
+  "match": "exact",
+  "googleName": "Platform Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: apartment rental agency"
+ },
+ "9199332346275207024": {
+  "rating": 4.7,
+  "count": 241,
+  "url": "https://www.google.com/maps/place/Bridge+at+Tech+Crossing+Apartments/@30.4064213,-97.6373588,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cf3718f618ed:0x9ddd442e69ea4b38!8m2!3d30.4064213!4d-97.6373588!16s%2Fg%2F11rnb37st5",
+  "match": "exact",
+  "googleName": "Bridge at Tech Crossing Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: condominium complex"
+ },
+ "512391010078701": {
+  "rating": 4.3,
+  "count": 65,
+  "url": "https://www.google.com/maps/place/404+Rio+Grande/@30.2683127,-97.7502918,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b50e66da0d7b:0xf466da2bf2cff164!8m2!3d30.2683127!4d-97.7502918!16s%2Fg%2F1hc5ggpng",
+  "match": "exact",
+  "googleName": "404 Rio Grande",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512257870078717": {
+  "rating": 3.5,
+  "count": 144,
+  "url": "https://www.google.com/maps/place/Legends+Lakeline+Apartments/@30.4774742,-97.7935717,17z/data=!3m1!4b1!4m6!3m5!1s0x865b32a84d37acbf:0x643b5b98f5d9f93b!8m2!3d30.4774742!4d-97.7935717!16s%2Fg%2F1tfdz8b1",
+  "match": "exact",
+  "googleName": "Legends Lakeline Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275204340": {
+  "rating": 4.2,
+  "count": 121,
+  "url": "https://www.google.com/maps/place/Cascades+at+Onion+Creek+Apartments/@30.1328841,-97.797776,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4d9544da5c79:0x38d7a1cdd84aed0!8m2!3d30.1328841!4d-97.797776!16s%2Fg%2F11kjhh7j1s",
+  "match": "exact",
+  "googleName": "Cascades at Onion Creek Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275203441": {
+  "rating": 4.5,
+  "count": 210,
+  "url": "https://www.google.com/maps/place/The+Banks+of+Springdale/@30.2982783,-97.6745083,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b7ff8029a015:0x977279ae7733b455!8m2!3d30.2982783!4d-97.6745083!16s%2Fg%2F11q1gc78fy",
+  "match": "exact",
+  "googleName": "The Banks of Springdale",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: apartment rental agency"
+ },
+ "512401810078738": {
+  "rating": 4.0,
+  "count": 236,
+  "url": "https://www.google.com/maps/place/MAA+Canyon+Pointe/@30.4361277,-97.8379804,17z/data=!3m1!4b1!4m6!3m5!1s0x865b3251ee6cb355:0x95b985c3649baf84!8m2!3d30.4361277!4d-97.8379804!16s%2Fg%2F1pp2vblys",
+  "match": "exact",
+  "googleName": "MAA Canyon Pointe",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: apartment rental agency"
+ },
+ "512448077778745": {
+  "rating": 3.7,
+  "count": 78,
+  "url": "https://www.google.com/maps/place/Bridge+at+South+Point+Apartments/@30.1879954,-97.772985,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b345f918dea1:0xf4fb2a7331d9f3ab!8m2!3d30.1879954!4d-97.772985!16s%2Fg%2F11b7ycgky8",
+  "match": "exact",
+  "googleName": "Bridge at South Point Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512860300078703": {
+  "rating": 4.4,
+  "count": 76,
+  "url": "https://www.google.com/maps/place/Boulevard+at+Town+Lake/@30.2801652,-97.7732512,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b545fab35719:0xceac39d210ddb3e4!8m2!3d30.2801652!4d-97.7732512!16s%2Fg%2F1jgm58fhk",
+  "match": "exact",
+  "googleName": "Boulevard at Town Lake",
+  "checkedAt": "2026-11-28",
+  "note": "Google name lacks leading 'The' and 'Apartments'; same street address; Google category: apartment rental agency"
+ },
+ "512989980078753": {
+  "rating": 4.3,
+  "count": 298,
+  "url": "https://www.google.com/maps/place/Bridge+at+Center+Ridge+Apartments/@30.4129095,-97.6683333,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cec3880cfb17:0xa69bc3e03d1b2727!8m2!3d30.4129095!4d-97.6683333!16s%2Fg%2F119wmpsv9",
+  "match": "exact",
+  "googleName": "Bridge at Center Ridge Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512719840078758": {
+  "rating": 3.9,
+  "count": 486,
+  "url": "https://www.google.com/maps/place/Windsor+Walnut+Creek/@30.4038362,-97.6984368,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cea80421d6bf:0xd7191d6035b64e5e!8m2!3d30.4038362!4d-97.6984368!16s%2Fg%2F1tf6mlrm",
+  "match": "exact",
+  "googleName": "Windsor Walnut Creek",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275204874": {
+  "rating": 3.9,
+  "count": 213,
+  "url": "https://www.google.com/maps/place/Noble+2500/@30.2895933,-97.7478258,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b53c07573841:0x325a085f86504a7c!8m2!3d30.2895933!4d-97.7478258!16s%2Fg%2F11q3673h_2",
+  "match": "exact",
+  "googleName": "Noble 2500",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512719100078759": {
+  "rating": 4.3,
+  "count": 246,
+  "url": "https://www.google.com/maps/place/Bridge+at+Mesa+Verde/@30.4096503,-97.7170801,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc147a86e5c1:0x824f7ec26fb24df3!8m2!3d30.4096503!4d-97.7170801!16s%2Fg%2F1tgz0_0y",
+  "match": "exact",
+  "googleName": "Bridge at Mesa Verde",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: apartment rental agency"
+ },
+ "512292842378749": {
+  "rating": 4.1,
+  "count": 198,
+  "url": "https://www.google.com/maps/place/Camden+Stoneleigh+Apartments/@30.2045942,-97.8600662,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4bf73033e92d:0x662f27a97305c580!8m2!3d30.2045942!4d-97.8600662!16s%2Fg%2F1tdr3q_7",
+  "match": "exact",
+  "googleName": "Camden Stoneleigh Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512490651178759": {
+  "rating": 3.4,
+  "count": 179,
+  "url": "https://www.google.com/maps/place/San+Marin+Apartments/@30.4110154,-97.7223869,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc6b02f89385:0x4858aaaffb4c45d2!8m2!3d30.4110154!4d-97.7223869!16s%2Fg%2F1td13ns9",
+  "match": "exact",
+  "googleName": "San Marin Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Search returned a result list (with sponsored ads); opened the San Marin entry. Google category: apartment building. URL shortened from the long session URL"
+ },
+ "9199332346275170696": {
+  "rating": 4.3,
+  "count": 253,
+  "url": "https://www.google.com/maps/place/Camden+Rainey+Street+Apartments/@30.2602318,-97.7377918,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5a96c7877f1:0xebf1c617ca37e3bb!8m2!3d30.2602318!4d-97.7377918!16s%2Fg%2F11c54clrf2",
+  "match": "exact",
+  "googleName": "Camden Rainey Street Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275198212": {
+  "rating": 4.4,
+  "count": 525,
+  "url": "https://www.google.com/maps/place/Villas+on+Rio/@30.284996,-97.7447962,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5db272b5381:0x288c79d577894d6f!8m2!3d30.284996!4d-97.7447962!16s%2Fg%2F11jn5155_h",
+  "match": "exact",
+  "googleName": "Villas on Rio",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275160279": {
+  "rating": 3.7,
+  "count": 190,
+  "url": "https://www.google.com/maps/place/422+at+the+Lake/@30.2599969,-97.7490145,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5046a17fd91:0x979b3a447d7a4990!8m2!3d30.2599969!4d-97.7490145!16s%2Fg%2F11bw479yp_",
+  "match": "exact",
+  "googleName": "422 at the Lake",
+  "checkedAt": "2026-11-28",
+  "note": "Google category: apartment rental agency"
+ },
+ "9199332346275204801": {
+  "rating": 4.4,
+  "count": 106,
+  "url": "https://www.google.com/maps/place/Prospect/@30.2149111,-97.767456,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5571e2bfe87:0x3a4bc26987964ef3!8m2!3d30.2149111!4d-97.767456!16s%2Fg%2F11smdyfcdh",
+  "match": "probable",
+  "googleName": "Prospect",
+  "checkedAt": "2026-11-28",
+  "note": "Search returned a result list. Google lists the address as 122 Sheraton Ave (input: 4515 S Congress Ave) but pin coordinates (30.2149,-97.7675) match the input lat/lng (30.2150,-97.7668) and Google's site prospectsoco.com is the SoCo Prospect community. Google category: apartment rental agency. URL shortened from the long session URL"
+ },
+ "9199332346275217078": {
+  "rating": 4.4,
+  "count": 71,
+  "url": "https://www.google.com/maps/place/Cedar+Heights+Apartments/@30.2100118,-97.7022103,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b505ab50bb91:0x9e53887656edcdbb!8m2!3d30.2100118!4d-97.7022103!16s%2Fg%2F11x8rzt4x7",
+  "match": "exact",
+  "googleName": "Cedar Heights Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512288490078736": {
+  "rating": 4.0,
+  "count": 274,
+  "url": "https://www.google.com/maps/place/Alister+Oak+Hill/@30.2352477,-97.9172924,17z/data=!3m1!4b1!4m6!3m5!1s0x865b489dd2ff6a3f:0xb60a4988b4503e2f!8m2!3d30.2352477!4d-97.9172924!16s%2Fg%2F1tdzx41f",
+  "match": "exact",
+  "googleName": "Alister Oak Hill",
+  "checkedAt": "2026-11-28",
+  "note": "Google address written as US-290 (input: Highway 290 West)"
+ },
+ "9199332346275190972": {
+  "rating": 4.2,
+  "count": 222,
+  "url": "https://www.google.com/maps/place/East+Vue+Ranch+Apartments/@30.237562,-97.6885464,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b7c23de229cd:0x413e52dff93954e8!8m2!3d30.237562!4d-97.6885464!16s%2Fg%2F11hzfnt30d",
+  "match": "exact",
+  "googleName": "East Vue Ranch Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275162603": {
+  "rating": 4.3,
+  "count": 192,
+  "url": "https://www.google.com/maps/place/The+James+on+South+First/@30.175655,-97.799541,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4cc680c08a39:0x149b78c1a4de4758!8m2!3d30.175655!4d-97.799541!16s%2Fg%2F11cjs1nmmf",
+  "match": "exact",
+  "googleName": "The James on South First",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512218067278727": {
+  "rating": 4.8,
+  "count": 248,
+  "url": "https://www.google.com/maps/place/Park+at+Summers+Grove+Apartments/@30.4350289,-97.6949828,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ce8113aa62a7:0x90182fde0ba66225!8m2!3d30.4350289!4d-97.6949828!16s%2Fg%2F1tjl697n",
+  "match": "exact",
+  "googleName": "Park at Summers Grove Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Google name omits 'The'"
+ },
+ "9199332346275202173": {
+  "rating": 4.2,
+  "count": 86,
+  "url": "https://www.google.com/maps/place/The+Artesian+at+Bee+Cave/@30.3230671,-98.0137233,17z/data=!3m1!4b1!4m6!3m5!1s0x865b39f57bc7822b:0x615f46ce011c9865!8m2!3d30.3230671!4d-98.0137233!16s%2Fg%2F11t9jvrm_y",
+  "match": "probable",
+  "googleName": "The Artesian at Bee Cave",
+  "checkedAt": "2026-11-28",
+  "note": "Same name; Google street number 5500 vs 5511 and city Bee Cave; coordinates match"
+ },
+ "9199332346275218399": {
+  "rating": 4.8,
+  "count": 17,
+  "url": "https://www.google.com/maps/place/Encore+Lakeside+Luxury+Apartments/@30.2442276,-97.7260919,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b51a7a29cb97:0xc0a5d8537b0497f0!8m2!3d30.2442276!4d-97.7260919!16s%2Fg%2F11zj7_8hns",
+  "match": "exact",
+  "googleName": "Encore Lakeside Luxury Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275185654": {
+  "rating": 4.3,
+  "count": 198,
+  "url": "https://www.google.com/maps/place/FLATIRON+Domain/@30.394034,-97.7260602,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc768d143233:0xa0a8b8989403d46f!8m2!3d30.394034!4d-97.7260602!16s%2Fg%2F11hb6hdcfm",
+  "match": "exact",
+  "googleName": "FLATIRON Domain",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275164436": {
+  "rating": 3.5,
+  "count": 232,
+  "url": "https://www.google.com/maps/place/Ventana+Oaks+Apartment+Homes/@30.4827549,-97.762911,17z/data=!3m1!4b1!4m6!3m5!1s0x8644d2a09228071d:0x4ed524dcac8dd2d!8m2!3d30.4827549!4d-97.762911!16s%2Fg%2F1tdjrjp4",
+  "match": "exact",
+  "googleName": "Ventana Oaks Apartment Homes",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275216503": {
+  "rating": 4.5,
+  "count": 186,
+  "url": "https://www.google.com/maps/place/Citizen+House+Blue+Bluff/@30.3212697,-97.584061,17z/data=!3m1!4b1!4m6!3m5!1s0x8a4da688dbbe1971:0xcbca24d2ad218854!8m2!3d30.3212697!4d-97.584061!16s%2Fg%2F11kj04g026",
+  "match": "exact",
+  "googleName": "Citizen House Blue Bluff",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512282380078745": {
+  "rating": 3.8,
+  "count": 274,
+  "url": "https://www.google.com/maps/place/The+Vista+on+Brodie/@30.1975822,-97.836706,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4c77825f094b:0x75f8ea00240da40e!8m2!3d30.1975822!4d-97.836706!16s%2Fg%2F1thf8zt1",
+  "match": "exact",
+  "googleName": "The Vista on Brodie",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512912000578745": {
+  "rating": 3.9,
+  "count": 168,
+  "url": "https://www.google.com/maps/place/Agave+at+South+Congress+Apartments/@30.2008291,-97.7710341,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b3593e60a74b:0xfbc749672bade73b!8m2!3d30.2008291!4d-97.7710341!16s%2Fg%2F1tk4rk1k",
+  "match": "exact",
+  "googleName": "Agave at South Congress Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512258135378729": {
+  "rating": 3.3,
+  "count": 221,
+  "url": "https://www.google.com/maps/place/Stone+Oak+at+Parmer/@30.4365084,-97.7335151,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc52d41c64c3:0x7a921ca3f932a0e3!8m2!3d30.4365084!4d-97.7335151!16s%2Fg%2F1vh_8s7_",
+  "match": "exact",
+  "googleName": "Stone Oak at Parmer",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275153670": {
+  "rating": 4.2,
+  "count": 407,
+  "url": "https://www.google.com/maps/place/Corazon/@30.2645263,-97.7321799,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5af905bbb47:0x87d6c4839794f11b!8m2!3d30.2645263!4d-97.7321799!16s%2Fg%2F1q2w4_l6s",
+  "match": "exact",
+  "googleName": "Corazon",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512331995478727": {
+  "rating": 3.5,
+  "count": 147,
+  "url": "https://www.google.com/maps/place/Melrose+Trail+Apartment+Homes/@30.4411136,-97.744068,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd00d93bee19:0x2f7a0a64a53ec239!8m2!3d30.4411136!4d-97.744068!16s%2Fg%2F11b77hlx5_",
+  "match": "exact",
+  "googleName": "Melrose Trail Apartment Homes",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512251924378728": {
+  "rating": 4.8,
+  "count": 135,
+  "url": "https://www.google.com/maps/place/Bridge+at+Sweetwater+Apartments/@30.4391547,-97.6865881,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ce62a5d5ab59:0x2938a204ae9dac7a!8m2!3d30.4391547!4d-97.6865881!16s%2Fg%2F1v6wpqm5",
+  "match": "exact",
+  "googleName": "Bridge at Sweetwater Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275183296": {
+  "rating": 4.2,
+  "count": 343,
+  "url": "https://www.google.com/maps/place/Northshore+Apartments/@30.2653566,-97.7491832,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b50f6fc92687:0xa9d184dd4085d261!8m2!3d30.2653566!4d-97.7491832!16s%2Fg%2F11clsgv5g0",
+  "match": "exact",
+  "googleName": "Northshore Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275197339": {
+  "rating": 3.6,
+  "count": 136,
+  "url": "https://www.google.com/maps/place/Nexus+at+Goodnight+Ranch/@30.151215,-97.7634726,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b3a2f2cdb8a3:0x16306cbd9f292d19!8m2!3d30.151215!4d-97.7634726!16s%2Fg%2F11gv16r0pf",
+  "match": "exact",
+  "googleName": "Nexus at Goodnight Ranch",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512420232978731": {
+  "rating": 4.1,
+  "count": 249,
+  "url": "https://www.google.com/maps/place/MAA+West+Austin/@30.3193122,-97.7550052,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ca92e95dee0b:0x23313881d01d9dc5!8m2!3d30.3193122!4d-97.7550052!16s%2Fg%2F1tznmr8f",
+  "match": "exact",
+  "googleName": "MAA West Austin",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512707843978741": {
+  "rating": 3.5,
+  "count": 291,
+  "url": "https://www.google.com/maps/place/The+Aspect+Apartments/@30.2228292,-97.721174,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5902f88f46d:0x202d469766942bc5!8m2!3d30.2228292!4d-97.721174!16s%2Fg%2F11lgf4f8_l",
+  "match": "exact",
+  "googleName": "The Aspect Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275216479": {
+  "rating": 4.2,
+  "count": 23,
+  "url": "https://www.google.com/maps/place/Heritage+Estates+at+Wells+Branch+(55%2B+community)/@30.4311909,-97.6722852,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cf00486e2151:0x6275bdf4f4d33bf4!8m2!3d30.4311909!4d-97.6722852!16s%2Fg%2F11ydwzg4hg",
+  "match": "exact",
+  "googleName": "Heritage Estates at Wells Branch (55+ community)",
+  "checkedAt": "2026-11-28",
+  "note": "Google name includes '(55+ community)'"
+ },
+ "512288790078749": {
+  "rating": 4.5,
+  "count": 147,
+  "url": "https://www.google.com/maps/place/The+Overlook+at+Quarry+Hill/@30.2299819,-97.8782769,17z/data=!3m1!4b1!4m6!3m5!1s0x865b496381434001:0x303e455abaafbf6a!8m2!3d30.2299819!4d-97.8782769!16s%2Fg%2F1tx4psfh",
+  "match": "exact",
+  "googleName": "The Overlook at Quarry Hill",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275185735": {
+  "rating": 4.2,
+  "count": 351,
+  "url": "https://www.google.com/maps/place/Bridge+at+Henley+Apartments/@30.2252435,-97.7053508,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5aed82bf659:0x361ace61467f7641!8m2!3d30.2252435!4d-97.7053508!16s%2Fg%2F11flrp267m",
+  "match": "exact",
+  "googleName": "Bridge at Henley Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512490110078727": {
+  "rating": 4.3,
+  "count": 293,
+  "url": "https://www.google.com/maps/place/Bridge+at+Waters+Park+Apartments/@30.4221854,-97.7108463,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc3b49c14749:0x3cf3ab9583807436!8m2!3d30.4221854!4d-97.7108463!16s%2Fg%2F119tdykjy",
+  "match": "exact",
+  "googleName": "Bridge at Waters Park Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512218005378728": {
+  "rating": 3.7,
+  "count": 212,
+  "url": "https://www.google.com/maps/place/Terrastone+Travesia+Apartments/@30.4696975,-97.6891276,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ce0e35f80953:0x90141d05276ef78e!8m2!3d30.4696975!4d-97.6891276!16s%2Fg%2F1v42g5w3",
+  "match": "exact",
+  "googleName": "Terrastone Travesia Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275159130": {
+  "rating": 4.1,
+  "count": 169,
+  "url": "https://www.google.com/maps/place/Azul+Lakeshore+Apartments/@30.24295,-97.7225671,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b448768e7973:0x155792492c84259b!8m2!3d30.24295!4d-97.7225671!16s%2Fg%2F11bxc5ctwn",
+  "match": "exact",
+  "googleName": "Azul Lakeshore Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512282950078748": {
+  "rating": 4.5,
+  "count": 372,
+  "url": "https://www.google.com/maps/place/Bridge+at+Southpark+Landing+Apartments/@30.1723917,-97.7973821,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4cc59e9615c9:0x446b5e896ae34ced!8m2!3d30.1723917!4d-97.7973821!16s%2Fg%2F1th82c41",
+  "match": "exact",
+  "googleName": "Bridge at Southpark Landing Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "A separate listing 'Landing Furnished Apartments at Bridge at Southpark Landing' exists at the same address; not used"
+ },
+ "512252055578753": {
+  "rating": 4.1,
+  "count": 285,
+  "url": "https://www.google.com/maps/place/Bridge+at+Tech+Ridge+Apartments/@30.4075849,-97.6690963,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cec3880cfb17:0x9c44c066f61d3e48!8m2!3d30.4075849!4d-97.6690963!16s%2Fg%2F1hg5118yp",
+  "match": "exact",
+  "googleName": "Bridge at Tech Ridge Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512834896878753": {
+  "rating": 4.6,
+  "count": 94,
+  "url": "https://www.google.com/maps/place/Bridge+at+Sterling+Village+Apartments/@30.3717779,-97.6897453,17z/data=!3m1!4b1!4m6!3m5!1s0x8644c95d9df01021:0xc6d071fa7426f6cf!8m2!3d30.3717779!4d-97.6897453!16s%2Fg%2F1vzn5z0f",
+  "match": "exact",
+  "googleName": "Bridge at Sterling Village Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512502400078759": {
+  "rating": 3.7,
+  "count": 158,
+  "url": "https://www.google.com/maps/place/Hardrock+Canyon+Apartments/@30.3965583,-97.7524397,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc84c87a1bc7:0x102a34e86dd94628!8m2!3d30.3965583!4d-97.7524397!16s%2Fg%2F1tvm34qc",
+  "match": "exact",
+  "googleName": "Hardrock Canyon Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512918089078726": {
+  "rating": 4.0,
+  "count": 304,
+  "url": "https://www.google.com/maps/place/Bridge+at+Canyon+Creek/@30.4321974,-97.8404299,17z/data=!3m1!4b1!4m6!3m5!1s0x865b33b2c05c61e7:0xfac1b0f6553a1c68!8m2!3d30.4321974!4d-97.8404299!16s%2Fg%2F1trsyf64",
+  "match": "exact",
+  "googleName": "Bridge at Canyon Creek",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "866813857678728": {
+  "rating": 3.8,
+  "count": 290,
+  "url": "https://www.google.com/maps/place/MAA+Wells+Branch/@30.4409801,-97.6702963,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ce58b81e59dd:0xfa9e538980bed8b2!8m2!3d30.4409801!4d-97.6702963!16s%2Fg%2F11b6j7nxmp",
+  "match": "exact",
+  "googleName": "MAA Wells Branch",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512440885578745": {
+  "rating": 4.0,
+  "count": 186,
+  "url": "https://www.google.com/maps/place/The+Reserve+Apartments/@30.2107821,-97.7864353,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4b5341d5c76b:0x184547c16630c515!8m2!3d30.2107821!4d-97.7864353!16s%2Fg%2F1tdvq4l0",
+  "match": "exact",
+  "googleName": "The Reserve Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512331682078729": {
+  "rating": 4.4,
+  "count": 145,
+  "url": "https://www.google.com/maps/place/Summer+Grove/@30.4373836,-97.7691497,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cd272adc4fb1:0x1ea1ab1246578e47!8m2!3d30.4373836!4d-97.7691497!16s%2Fg%2F1v9gkd6c",
+  "match": "exact",
+  "googleName": "Summer Grove",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512444762678745": {
+  "rating": 4.4,
+  "count": 90,
+  "url": "https://www.google.com/maps/place/SoCo+Apartments/@30.1982665,-97.7770846,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b35126c75f8f:0xecf32754a3dc4a15!8m2!3d30.1982665!4d-97.7770846!16s%2Fg%2F1tdbx429",
+  "match": "exact",
+  "googleName": "SoCo Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275202019": {
+  "rating": 4.4,
+  "count": 574,
+  "url": "https://www.google.com/maps/place/Cortland+Bluff+Springs/@30.1798715,-97.7711421,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b338deaf72ef:0x8b41427320fdfde0!8m2!3d30.1798715!4d-97.7711421!16s%2Fg%2F11cn5s18lj",
+  "match": "exact",
+  "googleName": "Cortland Bluff Springs",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275206399": {
+  "rating": 4.4,
+  "count": 135,
+  "url": "https://www.google.com/maps/place/The+Waller/@30.2711278,-97.7344463,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b596856d65bf:0xc7b823e69af66775!8m2!3d30.2711278!4d-97.7344463!16s%2Fg%2F11t86ncydk",
+  "match": "exact",
+  "googleName": "The Waller",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275164455": {
+  "rating": 4.1,
+  "count": 318,
+  "url": "https://www.google.com/maps/place/Travesia+Apartments/@30.4677389,-97.688017,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cf77b79a1ce3:0x5712b6d3ab5e8ea!8m2!3d30.4677389!4d-97.688017!16s%2Fg%2F11g1z4wbsr",
+  "match": "exact",
+  "googleName": "Travesia Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Distinct from Terrastone Travesia (3701 Quick Hill Rd)"
+ },
+ "9199332346275156038": {
+  "rating": 3.7,
+  "count": 202,
+  "url": "https://www.google.com/maps/place/SEVEN+Apartments/@30.2706587,-97.7491393,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b50c3acfe2d9:0x4a82be11e0653475!8m2!3d30.2706587!4d-97.7491393!16s%2Fg%2F11b7fkcb3x",
+  "match": "exact",
+  "googleName": "SEVEN Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275171837": {
+  "rating": 4.3,
+  "count": 247,
+  "url": "https://www.google.com/maps/place/Farmhouse/@30.1443106,-97.7930389,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4d31aaab5dad:0x4e441006f7d2fa5!8m2!3d30.1443106!4d-97.7930389!16s%2Fg%2F11dyxk63yr",
+  "match": "exact",
+  "googleName": "Farmhouse",
+  "checkedAt": "2026-11-28",
+  "note": "Same street number; packet lat/lng (30.267,-97.743) look wrong, Google place is in south Austin"
+ },
+ "9199332346275204447": {
+  "rating": 4.5,
+  "count": 129,
+  "url": "https://www.google.com/maps/place/Presidium+Waterford+Apartments/@30.376182,-97.7285677,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cb60293c397b:0x57c64181c503f5ad!8m2!3d30.376182!4d-97.7285677!16s%2Fg%2F11pyl7khbd",
+  "match": "exact",
+  "googleName": "Presidium Waterford Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275216069": {
+  "rating": 4.8,
+  "count": 54,
+  "url": "https://www.google.com/maps/place/Sonora+Apartments+%26+Homes/@30.233305,-97.9027422,17z/data=!3m1!4b1!4m6!3m5!1s0x865b492c119eeb97:0x6b60542241b9adeb!8m2!3d30.233305!4d-97.9027422!16s%2Fg%2F11x2v1hzpf",
+  "match": "probable",
+  "googleName": "Sonora Apartments & Homes",
+  "checkedAt": "2026-11-28",
+  "note": "Same street number and highway, name has '& Homes'; packet lat/lng (30.267,-97.743) look wrong"
+ },
+ "9199332346275191154": {
+  "rating": 4.4,
+  "count": 71,
+  "url": "https://www.google.com/maps/place/Reveal+at+Onion+Creek+Apartments/@30.1274481,-97.8025267,17z/data=!3m1!4b1!4m6!3m5!1s0x865b4d0068d68383:0xe556df3aa8509475!8m2!3d30.1274481!4d-97.8025267!16s%2Fg%2F11xh9z3zyp",
+  "match": "exact",
+  "googleName": "Reveal at Onion Creek Apartments",
+  "checkedAt": "2026-11-28",
+  "note": "Google ZIP 78747 vs packet 78652"
+ },
+ "9199332346275216766": {
+  "rating": 4.0,
+  "count": 55,
+  "url": "https://www.google.com/maps/place/Carson+Crossing+Apartments/@30.2106329,-97.7026168,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b5749da540cd:0xf74823ad47a86728!8m2!3d30.2106329!4d-97.7026168!16s%2Fg%2F11x8s0kmzb",
+  "match": "exact",
+  "googleName": "Carson Crossing Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275221675": {
+  "rating": 4.5,
+  "count": 61,
+  "url": "https://www.google.com/maps/place/Citizen+House+Decker/@30.2865882,-97.6292232,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b7a5ac37abbf:0x9b898f11c962931f!8m2!3d30.2865882!4d-97.6292232!16s%2Fg%2F11lyzc8vn5",
+  "match": "exact",
+  "googleName": "Citizen House Decker",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275211558": {
+  "rating": 4.3,
+  "count": 103,
+  "url": "https://www.google.com/maps/place/The+Albright/@30.3682911,-97.7284497,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cbebca76f879:0xfbc639e43ca9ae87!8m2!3d30.3682911!4d-97.7284497!16s%2Fg%2F11sq5my3ps",
+  "match": "exact",
+  "googleName": "The Albright",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275155222": {
+  "rating": 3.3,
+  "count": 274,
+  "url": "https://www.google.com/maps/place/Folio+Apartments/@30.4000192,-97.7052774,17z/data=!3m1!4b1!4m6!3m5!1s0x1458b96e4b7468b1:0x7a53a9b6c89da951!8m2!3d30.4000192!4d-97.7052774!16s%2Fg%2F1hc814kl_",
+  "match": "exact",
+  "googleName": "Folio Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275145928": {
+  "rating": 3.7,
+  "count": 194,
+  "url": "https://www.google.com/maps/place/Tree+Apartments/@30.2287612,-97.7669678,17z/data=!3m1!4b1!4m6!3m5!1s0x8644b4c0835c4c23:0xd5958b15853eee7f!8m2!3d30.2287612!4d-97.7669678!16s%2Fg%2F11b5yyrf89",
+  "match": "exact",
+  "googleName": "Tree Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "9199332346275151177": {
+  "rating": 4.0,
+  "count": 220,
+  "url": "https://www.google.com/maps/place/Camden+Lamar+Heights+Apartments/@30.3224558,-97.7293435,17z/data=!3m1!4b1!4m6!3m5!1s0x8644ca429ffea77d:0x193a060bf40dbc8!8m2!3d30.3224558!4d-97.7293435!16s%2Fg%2F1pt_cx6p_",
+  "match": "exact",
+  "googleName": "Camden Lamar Heights Apartments",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ },
+ "512418760178759": {
+  "rating": 3.6,
+  "count": 240,
+  "url": "https://www.google.com/maps/place/The+Estate+On+Quarry+Lake+Apartment+Homes/@30.4029129,-97.742068,17z/data=!3m1!4b1!4m6!3m5!1s0x8644cc87fca48b37:0x7a9ffe7015cce87f!8m2!3d30.4029129!4d-97.742068!16s%2Fg%2F1txc7f48",
+  "match": "exact",
+  "googleName": "The Estate On Quarry Lake Apartment Homes",
+  "checkedAt": "2026-11-28",
+  "note": ""
+ }
+}

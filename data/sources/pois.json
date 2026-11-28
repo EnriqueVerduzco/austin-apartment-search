@@ -2,47 +2,73 @@
  "brands": {
   "H-E-B": {
    "color": "#dc2626",
-   "label": "HEB"
+   "label": "HEB",
+   "group": "grocery"
+  },
+  "Trader Joe's": {
+   "color": "#991b1b",
+   "label": "TJ",
+   "group": "grocery"
+  },
+  "Whole Foods Market": {
+   "color": "#047857",
+   "label": "WF",
+   "group": "grocery"
+  },
+  "Costco": {
+   "color": "#0284c7",
+   "label": "Co",
+   "group": "grocery"
   },
   "Crunch Fitness": {
    "color": "#7c3aed",
-   "label": "Cr"
+   "label": "Cr",
+   "group": "gym"
   },
   "Planet Fitness": {
    "color": "#a21caf",
-   "label": "PF"
+   "label": "PF",
+   "group": "gym"
   },
   "LA Fitness": {
    "color": "#1d4ed8",
-   "label": "LA"
+   "label": "LA",
+   "group": "gym"
   },
   "Gold's Gym": {
    "color": "#ca8a04",
-   "label": "G"
+   "label": "G",
+   "group": "gym"
   },
   "Life Time": {
    "color": "#0f172a",
-   "label": "LT"
+   "label": "LT",
+   "group": "gym"
   },
   "24 Hour Fitness": {
    "color": "#ea580c",
-   "label": "24"
+   "label": "24",
+   "group": "gym"
   },
   "Anytime Fitness": {
    "color": "#7e22ce",
-   "label": "AF"
+   "label": "AF",
+   "group": "gym"
   },
   "Fitness Connection": {
    "color": "#0891b2",
-   "label": "FC"
+   "label": "FC",
+   "group": "gym"
   },
   "YMCA": {
    "color": "#be123c",
-   "label": "Y"
+   "label": "Y",
+   "group": "gym"
   },
   "ChargePoint": {
    "color": "#16a34a",
-   "label": "\u26a1"
+   "label": "\u26a1",
+   "group": "ev"
   }
  },
  "pois": [
@@ -1218,6 +1244,216 @@
   },
   {
    "id": "poi78",
+   "brand": "Trader Joe's",
+   "name": "Trader Joe's - Austin Northwest (454)",
+   "address": "9722 Great Hills Trail, Ste 200",
+   "city": "Austin",
+   "zip": "78759",
+   "lat": 30.39558,
+   "lng": -97.75177,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://locations.traderjoes.com/tx/austin/454/",
+   "note": null
+  },
+  {
+   "id": "poi79",
+   "brand": "Trader Joe's",
+   "name": "Trader Joe's - Austin Rollingwood (453)",
+   "address": "2805 Bee Cave Rd",
+   "city": "Austin",
+   "zip": "78746",
+   "lat": 30.27013,
+   "lng": -97.78981,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://locations.traderjoes.com/tx/austin/453/",
+   "note": null
+  },
+  {
+   "id": "poi80",
+   "brand": "Trader Joe's",
+   "name": "Trader Joe's - Austin Seaholm (452)",
+   "address": "211 Walter Seaholm Dr, Ste 100",
+   "city": "Austin",
+   "zip": "78701",
+   "lat": 30.2675,
+   "lng": -97.75279,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://locations.traderjoes.com/tx/austin/452/",
+   "note": null
+  },
+  {
+   "id": "poi81",
+   "brand": "Costco",
+   "name": "Costco Wholesale - S Austin (#641)",
+   "address": "4301 W William Cannon Dr Bldg A Ste 100",
+   "city": "Austin",
+   "zip": "78749",
+   "lat": 30.21902782,
+   "lng": -97.84223287,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://www.costco.com/w/-/tx/austin/641",
+   "note": null
+  },
+  {
+   "id": "poi82",
+   "brand": "Costco",
+   "name": "Costco Wholesale - Austin (#681)",
+   "address": "10401 Research Blvd",
+   "city": "Austin",
+   "zip": "78759",
+   "lat": 30.39638898,
+   "lng": -97.74445499,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://www.costco.com/w/-/tx/austin/681",
+   "note": null
+  },
+  {
+   "id": "poi83",
+   "brand": "Costco",
+   "name": "Costco Wholesale - Pflugerville (#1322)",
+   "address": "1901 Kelly Ln",
+   "city": "Pflugerville",
+   "zip": "78660",
+   "lat": 30.46921574,
+   "lng": -97.59130293,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://www.costco.com/w/-/tx/pflugerville/1322",
+   "note": null
+  },
+  {
+   "id": "poi84",
+   "brand": "Costco",
+   "name": "Costco Wholesale - Cedar Park (#1152)",
+   "address": "4601 183A Toll Rd",
+   "city": "Cedar Park",
+   "zip": "78613",
+   "lat": 30.52722118,
+   "lng": -97.81899294,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://www.costco.com/w/-/tx/cedar-park/1152",
+   "note": null
+  },
+  {
+   "id": "poi85",
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market - East Austin",
+   "address": "901 E 5th Street",
+   "city": "Austin",
+   "zip": "78702",
+   "lat": 30.26427351,
+   "lng": -97.73393694,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://wfm.amazon.com/stores/eastaustin",
+   "note": null
+  },
+  {
+   "id": "poi86",
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market - Lamar",
+   "address": "525 N Lamar Blvd",
+   "city": "Austin",
+   "zip": "78703",
+   "lat": 30.270691,
+   "lng": -97.753805,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://wfm.amazon.com/stores/lamar",
+   "note": null
+  },
+  {
+   "id": "poi87",
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market - Arbor Trails",
+   "address": "4301 W William Cannon Dr",
+   "city": "Austin",
+   "zip": "78749",
+   "lat": 30.220269,
+   "lng": -97.841552,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://wfm.amazon.com/stores/arbortrails",
+   "note": null
+  },
+  {
+   "id": "poi88",
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market - Gateway",
+   "address": "9607 Research Blvd #300",
+   "city": "Austin",
+   "zip": "78759",
+   "lat": 30.389365,
+   "lng": -97.741567,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://wfm.amazon.com/stores/gateway",
+   "note": null
+  },
+  {
+   "id": "poi89",
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market - Domain",
+   "address": "11920 Domain Drive",
+   "city": "Austin",
+   "zip": "78758",
+   "lat": 30.406503,
+   "lng": -97.720728,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://wfm.amazon.com/stores/domain",
+   "note": null
+  },
+  {
+   "id": "poi90",
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market - Bee Cave",
+   "address": "12601 Hill Country Boulevard",
+   "city": "Bee Cave",
+   "zip": "78738",
+   "lat": 30.307664,
+   "lng": -97.937744,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://wfm.amazon.com/stores/beecave",
+   "note": null
+  },
+  {
+   "id": "poi91",
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market - Cedar Park",
+   "address": "5001 183A Toll Rd #16",
+   "city": "Cedar Park",
+   "zip": "78613",
+   "lat": 30.53565,
+   "lng": -97.81775,
+   "status": "confirmed",
+   "variant": null,
+   "open24h": false,
+   "url": "https://wfm.amazon.com/stores/cedarpark",
+   "note": null
+  },
+  {
+   "id": "poi92",
    "brand": "H-E-B",
    "name": "Lamar and Rundberg H-E-B",
    "address": "9414 N Lamar Blvd",
@@ -1232,7 +1468,7 @@
    "note": "H-E-B store #183"
   },
   {
-   "id": "poi79",
+   "id": "poi93",
    "brand": "Crunch Fitness",
    "name": "Crunch Fitness - Austin Northwest",
    "address": "8666 Spicewood Springs Road",
@@ -1247,7 +1483,7 @@
    "note": null
   },
   {
-   "id": "poi80",
+   "id": "poi94",
    "brand": "Crunch Fitness",
    "name": "Crunch Fitness - North Austin",
    "address": "8716 Research Blvd Suite 100",
@@ -1262,7 +1498,7 @@
    "note": null
   },
   {
-   "id": "poi81",
+   "id": "poi95",
    "brand": "Crunch Fitness",
    "name": "Crunch Fitness - Austin West Parmer Lane",
    "address": "1700 W Parmer Ln Suite 100",
@@ -1277,7 +1513,7 @@
    "note": null
   },
   {
-   "id": "poi82",
+   "id": "poi96",
    "brand": "Crunch Fitness",
    "name": "Crunch Fitness - Austin East William Cannon",
    "address": "6715 I-35",
@@ -1292,7 +1528,7 @@
    "note": "coming soon"
   },
   {
-   "id": "poi83",
+   "id": "poi97",
    "brand": "Planet Fitness",
    "name": "Planet Fitness - Austin (Lake Creek)",
    "address": "13729 N Hwy 183, Unit 1200",
@@ -1307,7 +1543,7 @@
    "note": null
   },
   {
-   "id": "poi84",
+   "id": "poi98",
    "brand": "Planet Fitness",
    "name": "Planet Fitness - Cedar Park",
    "address": "13530 Ronald W Reagan Blvd, Ste C-100",
@@ -1322,7 +1558,7 @@
    "note": null
   },
   {
-   "id": "poi85",
+   "id": "poi99",
    "brand": "Gold's Gym",
    "name": "Gold's Gym - Austin (Southeast)",
    "address": "801 E. William Cannon Dr.",
@@ -1337,7 +1573,7 @@
    "note": null
   },
   {
-   "id": "poi86",
+   "id": "poi100",
    "brand": "Gold's Gym",
    "name": "Gold's Gym - Austin South Central",
    "address": "1701 W. Ben White Blvd",
@@ -1352,7 +1588,7 @@
    "note": null
   },
   {
-   "id": "poi87",
+   "id": "poi101",
    "brand": "Gold's Gym",
    "name": "Gold's Gym - Austin Downtown",
    "address": "115 E. 6th St.",
@@ -1367,7 +1603,7 @@
    "note": null
   },
   {
-   "id": "poi88",
+   "id": "poi102",
    "brand": "Gold's Gym",
    "name": "Gold's Gym - Slaughter & South Congress",
    "address": "8900 S Congress Ave",
@@ -1382,7 +1618,7 @@
    "note": null
   },
   {
-   "id": "poi89",
+   "id": "poi103",
    "brand": "Gold's Gym",
    "name": "Gold's Gym - Austin (Burnet)",
    "address": "7301 Burnet Rd",
@@ -1397,7 +1633,7 @@
    "note": null
   },
   {
-   "id": "poi90",
+   "id": "poi104",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness Austin",
    "address": "7300 FM 2222, Ste 208",
@@ -1412,7 +1648,7 @@
    "note": null
   },
   {
-   "id": "poi91",
+   "id": "poi105",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness Austin",
    "address": "6911 N FM-620, Ste B-100",
@@ -1427,7 +1663,7 @@
    "note": null
   },
   {
-   "id": "poi92",
+   "id": "poi106",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness Austin",
    "address": "2525 W Anderson Ln, Bldg 3 Ste 100 Northcross Mall",
@@ -1442,7 +1678,7 @@
    "note": null
   },
   {
-   "id": "poi93",
+   "id": "poi107",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness Austin",
    "address": "11720 FM 1826",
@@ -1457,7 +1693,7 @@
    "note": null
   },
   {
-   "id": "poi94",
+   "id": "poi108",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness Buda",
    "address": "1671 Main St, Ste H",
@@ -1472,7 +1708,7 @@
    "note": null
   },
   {
-   "id": "poi95",
+   "id": "poi109",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness Cedar Park",
    "address": "2301 S Lakeline Blvd",
@@ -1487,7 +1723,7 @@
    "note": null
   },
   {
-   "id": "poi96",
+   "id": "poi110",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness Cedar Park",
    "address": "12101 W. Parmer Ln.",
@@ -1502,7 +1738,7 @@
    "note": null
   },
   {
-   "id": "poi97",
+   "id": "poi111",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness Spicewood",
    "address": "18217 W Highway 71, Ste 300",
@@ -1517,7 +1753,7 @@
    "note": "Lakeway/Spicewood area"
   },
   {
-   "id": "poi98",
+   "id": "poi112",
    "brand": "YMCA",
    "name": "Greater Austin YMCA - East Communities YMCA",
    "address": "5315 Ed Bluestein Blvd.",
@@ -1532,7 +1768,7 @@
    "note": "Official locations page lists no coordinates"
   },
   {
-   "id": "poi99",
+   "id": "poi113",
    "brand": "YMCA",
    "name": "Greater Austin YMCA - Schmetterling (Four Points) YMCA",
    "address": "8300 N FM 620",
@@ -1547,7 +1783,7 @@
    "note": "Official locations page lists no coordinates"
   },
   {
-   "id": "poi100",
+   "id": "poi114",
    "brand": "YMCA",
    "name": "Greater Austin YMCA - Hays Communities YMCA",
    "address": "465 Buda Sportsplex Dr.",
@@ -1562,7 +1798,7 @@
    "note": "Official locations page lists no coordinates"
   },
   {
-   "id": "poi101",
+   "id": "poi115",
    "brand": "YMCA",
    "name": "Greater Austin YMCA - North Austin YMCA",
    "address": "1000 W. Rundberg Ln.",
@@ -1577,7 +1813,7 @@
    "note": "Official locations page lists no coordinates"
   },
   {
-   "id": "poi102",
+   "id": "poi116",
    "brand": "YMCA",
    "name": "Greater Austin YMCA - Northwest Family YMCA",
    "address": "5807 McNeil Dr.",
@@ -1592,7 +1828,7 @@
    "note": "Official locations page lists no coordinates"
   },
   {
-   "id": "poi103",
+   "id": "poi117",
    "brand": "YMCA",
    "name": "Greater Austin YMCA - Southwest Family YMCA",
    "address": "6219 Oakclaire Dr.",
@@ -1607,7 +1843,7 @@
    "note": "Official locations page lists no coordinates"
   },
   {
-   "id": "poi104",
+   "id": "poi118",
    "brand": "YMCA",
    "name": "Greater Austin YMCA - TownLake YMCA",
    "address": "1100 W Cesar Chavez St",
@@ -1622,7 +1858,37 @@
    "note": "Official locations page lists no coordinates"
   },
   {
-   "id": "poi105",
+   "id": "poi119",
+   "brand": "Trader Joe's",
+   "name": "Trader Joe's - Bee Cave (450)",
+   "address": "12812 Shops Pkwy, Ste 300",
+   "city": "Bee Cave",
+   "zip": "78738",
+   "lat": 30.30663,
+   "lng": -97.94218,
+   "status": "new",
+   "variant": null,
+   "open24h": false,
+   "url": "https://locations.traderjoes.com/tx/bee-cave/450/",
+   "note": null
+  },
+  {
+   "id": "poi120",
+   "brand": "Trader Joe's",
+   "name": "Trader Joe's - Cedar Park (458)",
+   "address": "1800 E Whitestone Blvd",
+   "city": "Cedar Park",
+   "zip": "78613",
+   "lat": 30.52941,
+   "lng": -97.80074,
+   "status": "new",
+   "variant": null,
+   "open24h": false,
+   "url": "https://locations.traderjoes.com/tx/cedar-park/458/",
+   "note": "coming soon"
+  },
+  {
+   "id": "poi121",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness",
    "address": "",
@@ -1637,7 +1903,7 @@
    "note": null
   },
   {
-   "id": "poi106",
+   "id": "poi122",
    "brand": "Anytime Fitness",
    "name": "Anytime Fitness",
    "address": "3407 Guadalupe Street",
@@ -1652,7 +1918,7 @@
    "note": null
   },
   {
-   "id": "poi107",
+   "id": "poi123",
    "brand": "H-E-B",
    "name": "H-E-B plus!",
    "address": "5000 Gattis School Road",
@@ -1667,7 +1933,7 @@
    "note": null
   },
   {
-   "id": "poi108",
+   "id": "poi124",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1682,7 +1948,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi109",
+   "id": "poi125",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1697,7 +1963,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi110",
+   "id": "poi126",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1712,7 +1978,7 @@
    "note": "2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi111",
+   "id": "poi127",
    "brand": "ChargePoint",
    "name": "PIE AE ZILKER PARK",
    "address": "",
@@ -1727,7 +1993,7 @@
    "note": "access: yes; 1 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi112",
+   "id": "poi128",
    "brand": "ChargePoint",
    "name": "PIE AE ZILKER PARK",
    "address": "",
@@ -1742,7 +2008,7 @@
    "note": "access: yes; 1 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi113",
+   "id": "poi129",
    "brand": "ChargePoint",
    "name": "PIE AE ZILKERPARKPOLO2",
    "address": "",
@@ -1757,7 +2023,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi114",
+   "id": "poi130",
    "brand": "ChargePoint",
    "name": "PIE AE ZILKERPARKPOLO1",
    "address": "",
@@ -1772,7 +2038,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi115",
+   "id": "poi131",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1787,7 +2053,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi116",
+   "id": "poi132",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1802,7 +2068,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi117",
+   "id": "poi133",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1817,7 +2083,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi118",
+   "id": "poi134",
    "brand": "ChargePoint",
    "name": "PIE AE PUBCENTRALMKTN",
    "address": "",
@@ -1832,7 +2098,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi119",
+   "id": "poi135",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1847,7 +2113,7 @@
    "note": "access: yes; 1 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi120",
+   "id": "poi136",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1862,7 +2128,7 @@
    "note": "access: yes; 1 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi121",
+   "id": "poi137",
    "brand": "ChargePoint",
    "name": "CHAMPION OFFICE EV",
    "address": "",
@@ -1877,7 +2143,7 @@
    "note": "4 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi122",
+   "id": "poi138",
    "brand": "ChargePoint",
    "name": "B AUSTIN STATION 1",
    "address": "",
@@ -1892,7 +2158,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi123",
+   "id": "poi139",
    "brand": "ChargePoint",
    "name": "PIE AE WALNUTCREEKPRK 1",
    "address": "",
@@ -1907,7 +2173,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi124",
+   "id": "poi140",
    "brand": "ChargePoint",
    "name": "PIE AE WALNUTCREEKPRK 2",
    "address": "",
@@ -1922,7 +2188,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi125",
+   "id": "poi141",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1937,7 +2203,7 @@
    "note": "source: OpenStreetMap"
   },
   {
-   "id": "poi126",
+   "id": "poi142",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1952,7 +2218,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi127",
+   "id": "poi143",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1967,7 +2233,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi128",
+   "id": "poi144",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1982,7 +2248,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi129",
+   "id": "poi145",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -1997,7 +2263,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi130",
+   "id": "poi146",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2012,7 +2278,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi131",
+   "id": "poi147",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2027,7 +2293,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi132",
+   "id": "poi148",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2042,7 +2308,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi133",
+   "id": "poi149",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2057,7 +2323,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi134",
+   "id": "poi150",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2072,7 +2338,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi135",
+   "id": "poi151",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2087,7 +2353,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi136",
+   "id": "poi152",
    "brand": "ChargePoint",
    "name": "AMD GO GREEN P100 FL3 LEFT",
    "address": "",
@@ -2102,7 +2368,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi137",
+   "id": "poi153",
    "brand": "ChargePoint",
    "name": "AMD GO GREEN P100 FL3 RIGHT",
    "address": "",
@@ -2117,7 +2383,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi138",
+   "id": "poi154",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2132,7 +2398,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi139",
+   "id": "poi155",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2147,7 +2413,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi140",
+   "id": "poi156",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "4500 Steiner Ranch Boulevard",
@@ -2162,7 +2428,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi141",
+   "id": "poi157",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "4500 Steiner Ranch Boulevard",
@@ -2177,7 +2443,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi142",
+   "id": "poi158",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2192,7 +2458,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi143",
+   "id": "poi159",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2207,7 +2473,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi144",
+   "id": "poi160",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2222,7 +2488,7 @@
    "note": "access: yes; source: OpenStreetMap"
   },
   {
-   "id": "poi145",
+   "id": "poi161",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2237,7 +2503,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi146",
+   "id": "poi162",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2252,7 +2518,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi147",
+   "id": "poi163",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2267,7 +2533,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi148",
+   "id": "poi164",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2282,7 +2548,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi149",
+   "id": "poi165",
    "brand": "ChargePoint",
    "name": "OBE POWER CASATA AUSTIN",
    "address": "",
@@ -2297,7 +2563,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi150",
+   "id": "poi166",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2312,7 +2578,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi151",
+   "id": "poi167",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2327,7 +2593,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi152",
+   "id": "poi168",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2342,7 +2608,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi153",
+   "id": "poi169",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2357,7 +2623,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi154",
+   "id": "poi170",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2372,7 +2638,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi155",
+   "id": "poi171",
    "brand": "ChargePoint",
    "name": "GAINESRANCH GAINES 1",
    "address": "",
@@ -2387,7 +2653,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi156",
+   "id": "poi172",
    "brand": "ChargePoint",
    "name": "City View Station 2",
    "address": "",
@@ -2402,7 +2668,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi157",
+   "id": "poi173",
    "brand": "ChargePoint",
    "name": "ENDEAVOR REG VILL WESTLAKE 1",
    "address": "",
@@ -2417,7 +2683,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi158",
+   "id": "poi174",
    "brand": "ChargePoint",
    "name": "ENDEAVOR REG VILL WESTLAKE 2",
    "address": "",
@@ -2432,7 +2698,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi159",
+   "id": "poi175",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -2447,7 +2713,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi160",
+   "id": "poi176",
    "brand": "ChargePoint",
    "name": "PIE AE PUBDITTMAR1",
    "address": "",
@@ -2462,7 +2728,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi161",
+   "id": "poi177",
    "brand": "ChargePoint",
    "name": "PIE AE PUBDITTMAR2",
    "address": "",
@@ -2477,7 +2743,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi162",
+   "id": "poi178",
    "brand": "ChargePoint",
    "name": "LADERA BEND GATED GARAGE 2",
    "address": "",
@@ -2492,7 +2758,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi163",
+   "id": "poi179",
    "brand": "ChargePoint",
    "name": "NALLE WOODS STATION #1",
    "address": "",
@@ -2507,7 +2773,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi164",
+   "id": "poi180",
    "brand": "ChargePoint",
    "name": "LADERA BEND GATED GARAGE GW",
    "address": "",
@@ -2522,7 +2788,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi165",
+   "id": "poi181",
    "brand": "ChargePoint",
    "name": "LADERA BEND BUILDING 1",
    "address": "",
@@ -2537,7 +2803,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi166",
+   "id": "poi182",
    "brand": "ChargePoint",
    "name": "PENNYBACKER AQUILA BRDG PT1",
    "address": "",
@@ -2552,7 +2818,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi167",
+   "id": "poi183",
    "brand": "ChargePoint",
    "name": "THE PARKGARAGE GARAGE P2 L2",
    "address": "",
@@ -2567,7 +2833,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi168",
+   "id": "poi184",
    "brand": "ChargePoint",
    "name": "PIE AE PUBHARCON L2",
    "address": "",
@@ -2582,7 +2848,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi169",
+   "id": "poi185",
    "brand": "ChargePoint",
    "name": "THE PARKGARAGE GARAGE P1 L2",
    "address": "",
@@ -2597,7 +2863,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi170",
+   "id": "poi186",
    "brand": "ChargePoint",
    "name": "THE GROVE MAIN STATION 1",
    "address": "",
@@ -2612,7 +2878,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi171",
+   "id": "poi187",
    "brand": "ChargePoint",
    "name": "BEE CAVE RD AUSTIN EYE",
    "address": "",
@@ -2627,7 +2893,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi172",
+   "id": "poi188",
    "brand": "ChargePoint",
    "name": "MIRA VISTA STATION 1",
    "address": "",
@@ -2642,7 +2908,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi173",
+   "id": "poi189",
    "brand": "ChargePoint",
    "name": "ONIONCREEK OC1",
    "address": "",
@@ -2657,7 +2923,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi174",
+   "id": "poi190",
    "brand": "ChargePoint",
    "name": "PIE AE PUB LOCKHART 1",
    "address": "",
@@ -2672,7 +2938,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi175",
+   "id": "poi191",
    "brand": "ChargePoint",
    "name": "WEINSTEIN WHITESTONE 1",
    "address": "",
@@ -2687,7 +2953,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi176",
+   "id": "poi192",
    "brand": "ChargePoint",
    "name": "PIE AE PUBACCSOAUSTIN2",
    "address": "",
@@ -2702,7 +2968,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi177",
+   "id": "poi193",
    "brand": "ChargePoint",
    "name": "PIE AE PUBACCSOAUSTIN1",
    "address": "",
@@ -2717,7 +2983,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi178",
+   "id": "poi194",
    "brand": "ChargePoint",
    "name": "Central Market",
    "address": "",
@@ -2732,7 +2998,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi179",
+   "id": "poi195",
    "brand": "ChargePoint",
    "name": "LADERA BEND BUILDING 3",
    "address": "",
@@ -2747,7 +3013,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi180",
+   "id": "poi196",
    "brand": "ChargePoint",
    "name": "WEINSTEIN ANDERSON 1",
    "address": "",
@@ -2762,7 +3028,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi181",
+   "id": "poi197",
    "brand": "ChargePoint",
    "name": "TERRA TERRA2",
    "address": "",
@@ -2777,7 +3043,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi182",
+   "id": "poi198",
    "brand": "ChargePoint",
    "name": "GARAGE 1 GARAGE ONE",
    "address": "",
@@ -2792,7 +3058,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi183",
+   "id": "poi199",
    "brand": "ChargePoint",
    "name": "TERRA TERRA1",
    "address": "",
@@ -2807,7 +3073,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi184",
+   "id": "poi200",
    "brand": "ChargePoint",
    "name": "WEINSTEIN 3 FIVE",
    "address": "",
@@ -2822,7 +3088,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi185",
+   "id": "poi201",
    "brand": "ChargePoint",
    "name": "THE CLARK THE CLARK 2",
    "address": "",
@@ -2837,7 +3103,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi186",
+   "id": "poi202",
    "brand": "ChargePoint",
    "name": "THE CLARK THE CLARK 1",
    "address": "",
@@ -2852,7 +3118,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi187",
+   "id": "poi203",
    "brand": "ChargePoint",
    "name": "SEWELL JLRNA DEMO LINE",
    "address": "",
@@ -2867,7 +3133,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi188",
+   "id": "poi204",
    "brand": "ChargePoint",
    "name": "RPP GARAGE GARAGE GW",
    "address": "",
@@ -2882,7 +3148,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi189",
+   "id": "poi205",
    "brand": "ChargePoint",
    "name": "RPP GARAGE GARAGE 2",
    "address": "",
@@ -2897,7 +3163,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi190",
+   "id": "poi206",
    "brand": "ChargePoint",
    "name": "PIE AE PUBGABLESPRESS 2",
    "address": "",
@@ -2912,7 +3178,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi191",
+   "id": "poi207",
    "brand": "ChargePoint",
    "name": "PIE AE PUBGABLESPRESS 1",
    "address": "",
@@ -2927,7 +3193,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi192",
+   "id": "poi208",
    "brand": "ChargePoint",
    "name": "PIE AE PUBGABLES 5TH 2",
    "address": "",
@@ -2942,7 +3208,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi193",
+   "id": "poi209",
    "brand": "ChargePoint",
    "name": "PIE AE PUBGABLES 5TH 1",
    "address": "",
@@ -2957,7 +3223,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi194",
+   "id": "poi210",
    "brand": "ChargePoint",
    "name": "PIE AE PUB CAMP MABRY 2",
    "address": "",
@@ -2972,7 +3238,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi195",
+   "id": "poi211",
    "brand": "ChargePoint",
    "name": "PIE AE PUB CAMP MABRY 1",
    "address": "",
@@ -2987,7 +3253,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi196",
+   "id": "poi212",
    "brand": "ChargePoint",
    "name": "PIE AE HOWSONBRCHLIBR 2",
    "address": "",
@@ -3002,7 +3268,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi197",
+   "id": "poi213",
    "brand": "ChargePoint",
    "name": "PIE AE HOWSONBRCHLIBR 1",
    "address": "",
@@ -3017,7 +3283,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi198",
+   "id": "poi214",
    "brand": "ChargePoint",
    "name": "COA TWIN OAKS #1",
    "address": "",
@@ -3032,7 +3298,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi199",
+   "id": "poi215",
    "brand": "ChargePoint",
    "name": "COA FLEET PIE TOOMEY #1",
    "address": "",
@@ -3047,7 +3313,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi200",
+   "id": "poi216",
    "brand": "ChargePoint",
    "name": "WHOLE FOODS MKT LAMAR ST-1",
    "address": "",
@@ -3062,7 +3328,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi201",
+   "id": "poi217",
    "brand": "ChargePoint",
    "name": "RPP GARAGE ISLAND GW",
    "address": "",
@@ -3077,7 +3343,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi202",
+   "id": "poi218",
    "brand": "ChargePoint",
    "name": "RPP GARAGE ISLAND 2",
    "address": "",
@@ -3092,7 +3358,7 @@
    "note": "access: yes; 1 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi203",
+   "id": "poi219",
    "brand": "ChargePoint",
    "name": "RIDGE OFFICE THE RIDGE GW",
    "address": "",
@@ -3107,7 +3373,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi204",
+   "id": "poi220",
    "brand": "ChargePoint",
    "name": "PARK PLAZA STATION #2",
    "address": "",
@@ -3122,7 +3388,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi205",
+   "id": "poi221",
    "brand": "ChargePoint",
    "name": "PARK PLAZA STATION1",
    "address": "",
@@ -3137,7 +3403,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi206",
+   "id": "poi222",
    "brand": "ChargePoint",
    "name": "7700 PARMER 7700 PARMER 3",
    "address": "",
@@ -3152,7 +3418,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi207",
+   "id": "poi223",
    "brand": "ChargePoint",
    "name": "7700 PARMER 7700 PARMER 2",
    "address": "",
@@ -3167,7 +3433,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi208",
+   "id": "poi224",
    "brand": "ChargePoint",
    "name": "835 CHARGER STATION1",
    "address": "",
@@ -3182,7 +3448,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi209",
+   "id": "poi225",
    "brand": "ChargePoint",
    "name": "PIE AE TLC STATI0N 2",
    "address": "",
@@ -3197,7 +3463,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi210",
+   "id": "poi226",
    "brand": "ChargePoint",
    "name": "PIE AE TLC STATION 1",
    "address": "",
@@ -3212,7 +3478,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi211",
+   "id": "poi227",
    "brand": "ChargePoint",
    "name": "ST. ED'S GARAGE STATION1",
    "address": "",
@@ -3227,7 +3493,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi212",
+   "id": "poi228",
    "brand": "ChargePoint",
    "name": "PIE AE MILWOOD LIB 2",
    "address": "",
@@ -3242,7 +3508,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi213",
+   "id": "poi229",
    "brand": "ChargePoint",
    "name": "PIE AE MILWOOD LIB 1",
    "address": "",
@@ -3257,7 +3523,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi214",
+   "id": "poi230",
    "brand": "ChargePoint",
    "name": "TR DOMAINorth 11 STATION 1",
    "address": "",
@@ -3272,7 +3538,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi215",
+   "id": "poi231",
    "brand": "ChargePoint",
    "name": "TR DOMAIN 11 STATION 2",
    "address": "",
@@ -3287,7 +3553,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi216",
+   "id": "poi232",
    "brand": "ChargePoint",
    "name": "GALLERY DOMAIN GALLERY DOMAIN",
    "address": "",
@@ -3302,7 +3568,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi217",
+   "id": "poi233",
    "brand": "ChargePoint",
    "name": "PIE AE PUBAMLI1",
    "address": "",
@@ -3317,7 +3583,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi218",
+   "id": "poi234",
    "brand": "ChargePoint",
    "name": "PIE AE AFS DC1",
    "address": "",
@@ -3332,7 +3598,7 @@
    "note": "access: yes; 1 ports; DC fast; source: OpenStreetMap"
   },
   {
-   "id": "poi219",
+   "id": "poi235",
    "brand": "ChargePoint",
    "name": "PIE AE AFS DC2",
    "address": "",
@@ -3347,7 +3613,7 @@
    "note": "access: yes; 1 ports; DC fast; source: OpenStreetMap"
   },
   {
-   "id": "poi220",
+   "id": "poi236",
    "brand": "ChargePoint",
    "name": "PIE AE PUB UTPICKLE 2",
    "address": "",
@@ -3362,7 +3628,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi221",
+   "id": "poi237",
    "brand": "ChargePoint",
    "name": "PIE AE PUB UTPICKLE 1",
    "address": "",
@@ -3377,7 +3643,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi222",
+   "id": "poi238",
    "brand": "ChargePoint",
    "name": "BURNET FLATS BURNET FLATS G1",
    "address": "",
@@ -3392,7 +3658,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi223",
+   "id": "poi239",
    "brand": "ChargePoint",
    "name": "WHITLEY MAIN PIEM WHITLEY",
    "address": "",
@@ -3407,7 +3673,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi224",
+   "id": "poi240",
    "brand": "ChargePoint",
    "name": "AISD Performing Arts Center",
    "address": "",
@@ -3422,7 +3688,7 @@
    "note": "access: yes; 5 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi225",
+   "id": "poi241",
    "brand": "ChargePoint",
    "name": "INTBIO EV CHGR INTBIO EV CHGR 1",
    "address": "",
@@ -3437,7 +3703,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi226",
+   "id": "poi242",
    "brand": "ChargePoint",
    "name": "INTBIO EV CHGR INTBIO EV CHGR 2",
    "address": "",
@@ -3452,7 +3718,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi227",
+   "id": "poi243",
    "brand": "ChargePoint",
    "name": "515 CONGRESS 515 CONGRESS P9",
    "address": "",
@@ -3467,7 +3733,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi228",
+   "id": "poi244",
    "brand": "ChargePoint",
    "name": "BRANDYWINE AUST COLORADO 2",
    "address": "",
@@ -3482,7 +3748,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi229",
+   "id": "poi245",
    "brand": "ChargePoint",
    "name": "BRANDYWINE AUST COLORADO 1",
    "address": "",
@@ -3497,7 +3763,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi230",
+   "id": "poi246",
    "brand": "ChargePoint",
    "name": "ORACLE ATX23 EXEC GARAGE E2",
    "address": "",
@@ -3512,7 +3778,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi231",
+   "id": "poi247",
    "brand": "ChargePoint",
    "name": "PIE AE SMART CHARGE 2",
    "address": "",
@@ -3527,7 +3793,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi232",
+   "id": "poi248",
    "brand": "ChargePoint",
    "name": "PIE AE SMART CHARGE 1",
    "address": "",
@@ -3542,7 +3808,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi233",
+   "id": "poi249",
    "brand": "ChargePoint",
    "name": "PIE AE PUB PEARSON CTR1",
    "address": "",
@@ -3557,7 +3823,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi234",
+   "id": "poi250",
    "brand": "ChargePoint",
    "name": "PARK&ZOOM VALET #2",
    "address": "",
@@ -3572,7 +3838,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi235",
+   "id": "poi251",
    "brand": "ChargePoint",
    "name": "NORTHSIDE RED GARAGE #3",
    "address": "",
@@ -3587,7 +3853,7 @@
    "note": "2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi236",
+   "id": "poi252",
    "brand": "ChargePoint",
    "name": "NORTHSIDE RED GARAGE #4",
    "address": "",
@@ -3602,7 +3868,7 @@
    "note": "2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi237",
+   "id": "poi253",
    "brand": "ChargePoint",
    "name": "PARKING LEVEL 1 GATEWAY 1 MAIN",
    "address": "",
@@ -3617,7 +3883,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi238",
+   "id": "poi254",
    "brand": "ChargePoint",
    "name": "LUCENT STATIONorth 2",
    "address": "",
@@ -3632,7 +3898,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi239",
+   "id": "poi255",
    "brand": "ChargePoint",
    "name": "LUCENT STATIONorth 1",
    "address": "",
@@ -3647,7 +3913,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi240",
+   "id": "poi256",
    "brand": "ChargePoint",
    "name": "PARMER AUSTIN STATION",
    "address": "",
@@ -3662,7 +3928,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi241",
+   "id": "poi257",
    "brand": "ChargePoint",
    "name": "PARMER AUSTIN STATION",
    "address": "",
@@ -3677,7 +3943,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi242",
+   "id": "poi258",
    "brand": "ChargePoint",
    "name": "PIE AE PUBACCSVSCTRST 1",
    "address": "",
@@ -3692,7 +3958,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi243",
+   "id": "poi259",
    "brand": "ChargePoint",
    "name": "PIE AE PUBACCSVSCTRST 2",
    "address": "",
@@ -3707,7 +3973,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi244",
+   "id": "poi260",
    "brand": "ChargePoint",
    "name": "BEXLEY TECH RIDGE CLUBHOUSE",
    "address": "",
@@ -3722,7 +3988,7 @@
    "note": "access: yes; 1 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi245",
+   "id": "poi261",
    "brand": "ChargePoint",
    "name": "P1 EV STATION",
    "address": "",
@@ -3737,7 +4003,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi246",
+   "id": "poi262",
    "brand": "ChargePoint",
    "name": "CREEKSIDE CREEKSIDE1",
    "address": "",
@@ -3752,7 +4018,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi247",
+   "id": "poi263",
    "brand": "ChargePoint",
    "name": "ROSCOE PROPERTI THE CONNECTION",
    "address": "",
@@ -3767,7 +4033,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi248",
+   "id": "poi264",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -3782,7 +4048,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi249",
+   "id": "poi265",
    "brand": "ChargePoint",
    "name": "PARMER AUSTIN STATION PIC 3",
    "address": "",
@@ -3797,7 +4063,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi250",
+   "id": "poi266",
    "brand": "ChargePoint",
    "name": "PARMER AUSTIN STATION PIC 4",
    "address": "",
@@ -3812,7 +4078,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi251",
+   "id": "poi267",
    "brand": "ChargePoint",
    "name": "SLEEP INN 1",
    "address": "",
@@ -3827,7 +4093,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi252",
+   "id": "poi268",
    "brand": "ChargePoint",
    "name": "HABITAT SUITES SINGLE PORT",
    "address": "",
@@ -3842,7 +4108,7 @@
    "note": "access: yes; 1 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi253",
+   "id": "poi269",
    "brand": "ChargePoint",
    "name": "HABITAT SUITES DUAL PORT",
    "address": "",
@@ -3857,7 +4123,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi254",
+   "id": "poi270",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -3872,7 +4138,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi255",
+   "id": "poi271",
    "brand": "ChargePoint",
    "name": "ENDEAVOR REG 901 E 6TH St 3",
    "address": "",
@@ -3887,7 +4153,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi256",
+   "id": "poi272",
    "brand": "ChargePoint",
    "name": "PIE AE ANIMAL SERVICE2",
    "address": "",
@@ -3902,7 +4168,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi257",
+   "id": "poi273",
    "brand": "ChargePoint",
    "name": "PIE AE ANIMAL SERVICE1",
    "address": "",
@@ -3917,7 +4183,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi258",
+   "id": "poi274",
    "brand": "ChargePoint",
    "name": "PIE AE PUBDENNYSNORTH1",
    "address": "",
@@ -3932,7 +4198,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi259",
+   "id": "poi275",
    "brand": "ChargePoint",
    "name": "PIE AE PUBDENNYSNORTH2",
    "address": "",
@@ -3947,7 +4213,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi260",
+   "id": "poi276",
    "brand": "ChargePoint",
    "name": "COA LOT J NW",
    "address": "",
@@ -3962,7 +4228,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi261",
+   "id": "poi277",
    "brand": "ChargePoint",
    "name": "COA LOT J SW",
    "address": "",
@@ -3977,7 +4243,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi262",
+   "id": "poi278",
    "brand": "ChargePoint",
    "name": "PIE AE PUBACCRIVERSID1",
    "address": "",
@@ -3992,7 +4258,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi263",
+   "id": "poi279",
    "brand": "ChargePoint",
    "name": "PIE AE PUBACCRIVERSID2",
    "address": "",
@@ -4007,7 +4273,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi264",
+   "id": "poi280",
    "brand": "ChargePoint",
    "name": "PIE AE VILLATGRACYFARM",
    "address": "",
@@ -4022,7 +4288,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi265",
+   "id": "poi281",
    "brand": "ChargePoint",
    "name": "AVIATIONorth AUS CMF 2",
    "address": "",
@@ -4037,7 +4303,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi266",
+   "id": "poi282",
    "brand": "ChargePoint",
    "name": "AVIATIONorth AUS CMF 1",
    "address": "",
@@ -4052,7 +4318,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi267",
+   "id": "poi283",
    "brand": "ChargePoint",
    "name": "AVIATIONorth AUSWAREHOUSE 1",
    "address": "",
@@ -4067,7 +4333,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi268",
+   "id": "poi284",
    "brand": "ChargePoint",
    "name": "AVIATIONorth AUSWAREHOUSE 2",
    "address": "",
@@ -4082,7 +4348,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi269",
+   "id": "poi285",
    "brand": "ChargePoint",
    "name": "DCMC GARAGE 1 STATION",
    "address": "",
@@ -4097,7 +4363,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi270",
+   "id": "poi286",
    "brand": "ChargePoint",
    "name": "PIE AE PUBACCHIGHLAND 1",
    "address": "",
@@ -4112,7 +4378,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi271",
+   "id": "poi287",
    "brand": "ChargePoint",
    "name": "PIE AE PUBACCHIGHLAND 2",
    "address": "",
@@ -4127,7 +4393,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi272",
+   "id": "poi288",
    "brand": "ChargePoint",
    "name": "AUSTIN HQ MCKINNEY FALLS",
    "address": "",
@@ -4142,7 +4408,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi273",
+   "id": "poi289",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4157,7 +4423,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi274",
+   "id": "poi290",
    "brand": "ChargePoint",
    "name": "WOTL SMART CHAR WINDSORONLAKE 1",
    "address": "",
@@ -4172,7 +4438,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi275",
+   "id": "poi291",
    "brand": "ChargePoint",
    "name": "COA DOA CONRAC1",
    "address": "",
@@ -4187,7 +4453,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi276",
+   "id": "poi292",
    "brand": "ChargePoint",
    "name": "COA DOA CONRAC2",
    "address": "",
@@ -4202,7 +4468,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi277",
+   "id": "poi293",
    "brand": "ChargePoint",
    "name": "PIE AE PUBLIFEWORKSST1",
    "address": "",
@@ -4217,7 +4483,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi278",
+   "id": "poi294",
    "brand": "ChargePoint",
    "name": "NATIONAL INSTRU 23&24",
    "address": "",
@@ -4232,7 +4498,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi279",
+   "id": "poi295",
    "brand": "ChargePoint",
    "name": "NATIONAL INSTRU 19&20",
    "address": "",
@@ -4247,7 +4513,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi280",
+   "id": "poi296",
    "brand": "ChargePoint",
    "name": "NATIONAL INSTRU 7&8",
    "address": "",
@@ -4262,7 +4528,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi281",
+   "id": "poi297",
    "brand": "ChargePoint",
    "name": "PIE AE PUB UT ANTONIO 2",
    "address": "",
@@ -4277,7 +4543,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi282",
+   "id": "poi298",
    "brand": "ChargePoint",
    "name": "PIE AE PUB UT ANTONIO 1",
    "address": "",
@@ -4292,7 +4558,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi283",
+   "id": "poi299",
    "brand": "ChargePoint",
    "name": "120 ENTRANCE ACH MAIN",
    "address": "",
@@ -4307,7 +4573,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi284",
+   "id": "poi300",
    "brand": "ChargePoint",
    "name": "TARGET CORP STATION 2",
    "address": "",
@@ -4322,7 +4588,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi285",
+   "id": "poi301",
    "brand": "ChargePoint",
    "name": "TARGET CORP STATION 1",
    "address": "",
@@ -4337,7 +4603,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi286",
+   "id": "poi302",
    "brand": "ChargePoint",
    "name": "1500 ROYAL ELEMENT AUSTIN",
    "address": "",
@@ -4352,7 +4618,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi287",
+   "id": "poi303",
    "brand": "ChargePoint",
    "name": "CHEVY MAIN AUTONATION MAIN",
    "address": "",
@@ -4367,7 +4633,7 @@
    "note": "access: customers; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi288",
+   "id": "poi304",
    "brand": "ChargePoint",
    "name": "BUILDING 7 EVCS STATION1",
    "address": "",
@@ -4382,7 +4648,7 @@
    "note": "access: permit; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi289",
+   "id": "poi305",
    "brand": "ChargePoint",
    "name": "70 RAINEY DC250 DC250",
    "address": "",
@@ -4397,7 +4663,7 @@
    "note": "access: yes; 1 ports; DC fast; source: OpenStreetMap"
   },
   {
-   "id": "poi290",
+   "id": "poi306",
    "brand": "ChargePoint",
    "name": "1023HOLDING LLC SPRINGDALE GEN",
    "address": "",
@@ -4412,7 +4678,7 @@
    "note": "access: yes; 1 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi291",
+   "id": "poi307",
    "brand": "ChargePoint",
    "name": "AUSTIN HQ STATION 1",
    "address": "",
@@ -4427,7 +4693,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi292",
+   "id": "poi308",
    "brand": "ChargePoint",
    "name": "ACCAE RIO GRANDE SUR 2",
    "address": "",
@@ -4442,7 +4708,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi293",
+   "id": "poi309",
    "brand": "ChargePoint",
    "name": "PIE AE PUB ACC EVIEW 2",
    "address": "",
@@ -4457,7 +4723,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi294",
+   "id": "poi310",
    "brand": "ChargePoint",
    "name": "PIE AE PUB ACC EVIEW 1",
    "address": "",
@@ -4472,7 +4738,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi295",
+   "id": "poi311",
    "brand": "ChargePoint",
    "name": "16 OAKVILLE APTS",
    "address": "",
@@ -4487,7 +4753,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi296",
+   "id": "poi312",
    "brand": "ChargePoint",
    "name": "PIE AE PUBPEARSONH LN1",
    "address": "",
@@ -4502,7 +4768,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi297",
+   "id": "poi313",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4517,7 +4783,7 @@
    "note": "access: yes; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi298",
+   "id": "poi314",
    "brand": "ChargePoint",
    "name": "PIE AE TRAVIS CO DC 1",
    "address": "",
@@ -4532,7 +4798,7 @@
    "note": "access: yes; 1 ports; DC fast; source: OpenStreetMap"
   },
   {
-   "id": "poi299",
+   "id": "poi315",
    "brand": "ChargePoint",
    "name": "PIE AE TRAVIS CO L2",
    "address": "",
@@ -4547,7 +4813,7 @@
    "note": "access: yes; 1 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi300",
+   "id": "poi316",
    "brand": "ChargePoint",
    "name": "INDEED TOWER B3 CORE S 2",
    "address": "",
@@ -4562,7 +4828,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi301",
+   "id": "poi317",
    "brand": "ChargePoint",
    "name": "REPUBLICSQUARE GABLES REPUB 1",
    "address": "",
@@ -4577,7 +4843,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi302",
+   "id": "poi318",
    "brand": "ChargePoint",
    "name": "PIE AE CITY HALL STAT 1",
    "address": "",
@@ -4592,7 +4858,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi303",
+   "id": "poi319",
    "brand": "ChargePoint",
    "name": "PIE AE CITY HALL STAT 2",
    "address": "",
@@ -4607,7 +4873,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi304",
+   "id": "poi320",
    "brand": "ChargePoint",
    "name": "ACCAE RIO GRANDE SUR 1",
    "address": "",
@@ -4622,7 +4888,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi305",
+   "id": "poi321",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4637,7 +4903,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi306",
+   "id": "poi322",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4652,7 +4918,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi307",
+   "id": "poi323",
    "brand": "ChargePoint",
    "name": "PIE AE PUBSTDAVIDSST 1",
    "address": "",
@@ -4667,7 +4933,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi308",
+   "id": "poi324",
    "brand": "ChargePoint",
    "name": "PIE AE PUBSTDAVIDSST 2",
    "address": "",
@@ -4682,7 +4948,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi309",
+   "id": "poi325",
    "brand": "ChargePoint",
    "name": "LEVITON TRIANGLE AVE",
    "address": "",
@@ -4697,7 +4963,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi310",
+   "id": "poi326",
    "brand": "ChargePoint",
    "name": "FOLIO FOLIO 1",
    "address": "",
@@ -4712,7 +4978,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi311",
+   "id": "poi327",
    "brand": "ChargePoint",
    "name": "ROSCOE PROPERTIES CURRENT MAIN",
    "address": "",
@@ -4727,7 +4993,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi312",
+   "id": "poi328",
    "brand": "ChargePoint",
    "name": "PIE AE PUBHILL.CGAL1",
    "address": "12901 Hill Country Boulevard",
@@ -4742,7 +5008,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi313",
+   "id": "poi329",
    "brand": "ChargePoint",
    "name": "PIE AE PUBHILL.CGAL2",
    "address": "12701 Hill Country Boulevard",
@@ -4757,7 +5023,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi314",
+   "id": "poi330",
    "brand": "ChargePoint",
    "name": "WHOLE FOODS MKT BEE CAVE St1",
    "address": "12601 Hill Country Boulevard",
@@ -4772,7 +5038,7 @@
    "note": "access: yes; 2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi315",
+   "id": "poi331",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4787,7 +5053,7 @@
    "note": "source: OpenStreetMap"
   },
   {
-   "id": "poi316",
+   "id": "poi332",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4802,7 +5068,7 @@
    "note": "access: yes; 12 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi317",
+   "id": "poi333",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4817,7 +5083,7 @@
    "note": "access: permissive; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi318",
+   "id": "poi334",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4832,7 +5098,7 @@
    "note": "2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi319",
+   "id": "poi335",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4847,7 +5113,7 @@
    "note": "2 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi320",
+   "id": "poi336",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4862,7 +5128,7 @@
    "note": "access: yes; 28 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi321",
+   "id": "poi337",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4877,7 +5143,7 @@
    "note": "access: yes; 18 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi322",
+   "id": "poi338",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4892,7 +5158,7 @@
    "note": "access: yes; 24 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi323",
+   "id": "poi339",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4907,7 +5173,7 @@
    "note": "access: yes; 20 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi324",
+   "id": "poi340",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4922,7 +5188,7 @@
    "note": "access: customers; 16 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi325",
+   "id": "poi341",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4937,7 +5203,7 @@
    "note": "access: yes; 13 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi326",
+   "id": "poi342",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4952,7 +5218,7 @@
    "note": "access: yes; 14 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi327",
+   "id": "poi343",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4967,7 +5233,7 @@
    "note": "access: yes; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi328",
+   "id": "poi344",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4982,7 +5248,7 @@
    "note": "access: yes; 12 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi329",
+   "id": "poi345",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -4997,7 +5263,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi330",
+   "id": "poi346",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5012,7 +5278,7 @@
    "note": "access: permissive; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi331",
+   "id": "poi347",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5027,7 +5293,7 @@
    "note": "access: yes; 10 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi332",
+   "id": "poi348",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5042,7 +5308,7 @@
    "note": "access: yes; 10 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi333",
+   "id": "poi349",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5057,7 +5323,7 @@
    "note": "access: yes; 10 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi334",
+   "id": "poi350",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5072,7 +5338,7 @@
    "note": "access: permissive; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi335",
+   "id": "poi351",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5087,7 +5353,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi336",
+   "id": "poi352",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5102,7 +5368,7 @@
    "note": "access: yes; 4 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi337",
+   "id": "poi353",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5117,7 +5383,7 @@
    "note": "access: yes; 4 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi338",
+   "id": "poi354",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5132,7 +5398,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi339",
+   "id": "poi355",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5147,7 +5413,7 @@
    "note": "access: yes; 4 ports; DC fast; source: OpenStreetMap"
   },
   {
-   "id": "poi340",
+   "id": "poi356",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5162,7 +5428,7 @@
    "note": "access: yes; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi341",
+   "id": "poi357",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5177,7 +5443,7 @@
    "note": "3 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi342",
+   "id": "poi358",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5192,7 +5458,7 @@
    "note": "access: yes; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi343",
+   "id": "poi359",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5207,7 +5473,7 @@
    "note": "access: yes; 3 ports; DC fast; source: OpenStreetMap"
   },
   {
-   "id": "poi344",
+   "id": "poi360",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5222,7 +5488,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi345",
+   "id": "poi361",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5237,7 +5503,7 @@
    "note": "access: yes; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi346",
+   "id": "poi362",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5252,7 +5518,7 @@
    "note": "access: yes; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi347",
+   "id": "poi363",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5267,7 +5533,7 @@
    "note": "access: yes; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi348",
+   "id": "poi364",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5282,7 +5548,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi349",
+   "id": "poi365",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5297,7 +5563,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi350",
+   "id": "poi366",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5312,7 +5578,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi351",
+   "id": "poi367",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5327,7 +5593,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi352",
+   "id": "poi368",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5342,7 +5608,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi353",
+   "id": "poi369",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5357,7 +5623,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi354",
+   "id": "poi370",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5372,7 +5638,7 @@
    "note": "access: yes; 3 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi355",
+   "id": "poi371",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5387,7 +5653,7 @@
    "note": "access: yes; 4 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi356",
+   "id": "poi372",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5402,7 +5668,7 @@
    "note": "access: yes; 6 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi357",
+   "id": "poi373",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",
@@ -5417,7 +5683,7 @@
    "note": "access: yes; 4 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi358",
+   "id": "poi374",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "900 Electric Drive",
@@ -5432,7 +5698,7 @@
    "note": "access: yes; 8 ports; source: OpenStreetMap"
   },
   {
-   "id": "poi359",
+   "id": "poi375",
    "brand": "ChargePoint",
    "name": "ChargePoint",
    "address": "",

@@ -14,6 +14,7 @@ current **1 bed / 1 bath** rent from each community's own website, shown on `map
 **Sonnet subagents** handle repetitive, scripted work. Their definitions live in `.claude/agents/`:
 - `full-checker` (preferred): one visit per property collects whatever it is missing (price and/or costs). Packets come from `python3 scripts/make_packets.py --split N`, which covers new properties and retries anything incomplete. Give each agent the text of `data/todo/full_promptN.md`.
 - `price-checker`: works through one packet of property websites and appends JSON lines to `data/checks/`. Give it the text of `data/todo/promptN.md`.
+- `rating-checker`: looks up Google Maps ratings for one packet (see "Google ratings").
 - `listing-refresher`: re-runs the apartmentratings.com scrape with the saved script and imports it.
 - Use `model: sonnet` for these, and plain `Explore`/`general-purpose` with `model: sonnet` or `haiku` for simple lookups such as "find the official website of X".
 - Rough sizing: about 15 properties per price-checker, at most 4–5 in parallel. They all share one browser and each opens its own tab.
@@ -58,12 +59,13 @@ The work address is personal, so it is never in the shared data. This repo is pu
 - Sonnet can run this; it's mechanical. Changing the method is an Opus or user decision.
 - Before publishing, check that nothing private is tracked: `git ls-files | grep -E "commute_config.json|commute.json|commute.local.js"` must print nothing.
 
-## H-E-B and gyms (see docs/POI_PLAN.md)
+## Grocers, gyms and EV chargers (see docs/POI_PLAN.md)
 
-- `scripts/pois.py --baseline` pulls H-E-B and the major gym brands (the list is at the top of the script) from OpenStreetMap.
+- `scripts/pois.py --baseline` pulls the grocers (H-E-B, Trader Joe's, Whole Foods Market, Costco) and the major gym brands (the list is at the top of the script) from OpenStreetMap. `--baseline --brands "A,B"` re-pulls only those brands and keeps the other rows.
+- `scripts/pois.py --packet "Brand,Brand" --tag NAME` writes a `poi-checker` packet (`data/todo/poi_NAME_*`); to add a brand, add it to `BRANDS` (and `GROCERY` / `SOURCES` for grocers), pull its baseline, make a packet, run an agent, then merge.
 - `poi-checker` Sonnet agents verify them against each brand's official locator. Their packets are `data/todo/poiN_prompt.md`, and their output goes to `data/pois/checks/*.jsonl`.
 - `scripts/pois.py` merges everything into `data/sources/pois.json`. `--review` lists hidden and unverified rows.
-- `build.py` adds `nearby` to each apartment: straight-line miles to the nearest location of each brand.
+- `build.py` adds `nearby` to each apartment: straight-line miles to the nearest location of each brand. The map groups brands by `group` (grocery / gym / ev) from `pois.json`.
 - Rules: the official locator wins. A "not-on-locator" row is hidden only when the agent's source was complete; a partial source keeps it visible as unverified (osm-only). Pharmacy-only H-E-B sites are hidden. Missing coordinates are geocoded with Nominatim and cached.
 
 ## EV chargers (ChargePoint)
@@ -71,6 +73,13 @@ The work address is personal, so it is never in the shared data. This repo is pu
 - `python3 scripts/chargers.py` pulls ChargePoint stations from OpenStreetMap, retrying across Overpass mirrors. It writes `data/sources/chargers.json`, and `pois.py` merges them as the brand "ChargePoint".
 - Private chargers are hidden. "On-site / next door" means within 0.1 mi.
 - The more complete source is the DOE AFDC API, which has port counts, pricing and hours. It was unreachable from this machine (developer.nrel.gov was blocked on 2026-11-28). If it becomes reachable, save its JSON and run `python3 scripts/chargers.py --afdc FILE`. The query URL is in the script header.
+
+## Google ratings (no API, no key)
+
+- `rating-checker` Sonnet agents open each community on Google Maps in the browser pane and record the star rating, review count and place URL (never review text). Prompt template: `prompts/rating_check_agent.md`; packets: `python3 scripts/ratings.py --split N` -> `data/todo/ratings_promptN.md`; output: `data/ratings/checks/<date>_agentN.jsonl` (append-only).
+- `python3 scripts/ratings.py` merges to `data/sources/google_ratings.json` (newest check per id; a failed re-check never overwrites a good rating; only "exact"/"probable" matches with a 1-5 rating and a count are kept). `--review` flags ambiguous/unrated rows, tiny review counts, and Google-vs-ApartmentRatings gaps of 1.5+ stars. `build.py` attaches it as `google`; the map shows it and filters/sorts on it.
+- If Google shows a CAPTCHA or "unusual traffic", the agent stops and the user decides; never solve it. Keep volume low (about 10 s between lookups). Refresh about every 90 days (`--split` skips fresh ones).
+- Caveat: Google's terms restrict automated collection and storing of their content. This is low-volume, public-page, rating+count only, and kept in its own file (`data/sources/google_ratings.json`, `data/ratings/`) so it can be removed in one step. Revisit before wider publicity.
 
 ## Monthly cost model
 
@@ -112,4 +121,5 @@ To bring in properties that aren't on ApartmentRatings, extend `build.py` (new i
 - Filters: "A's and above" = `/top-rated/` (epIQ 80+), "B's and above" = `/highly-rated/` (epIQ 60+). Grade cut-offs (inferred from the grades the site shows): A+ 95, A 85, A- 80, B+ 75, B 65, B- 60. The listing-refresher should scrape `/highly-rated/`.
 - The listing site's 1x1 prices come from the same property feeds and are usually close, but they can be off by 15% or more (e.g. Arboretum Oaks). The website price wins.
 - Some listed websites only redirect to rentcafe.com's homepage. The community's RentCafe page (`rentcafe.com/apartments/tx/austin/<slug>/default.aspx`) is a reliable substitute.
+- The listing site sometimes gives a placeholder pin (for example the downtown centre) instead of the real address. Fix those in `data/sources/location_overrides.json` (`{id: {lat, lng, note}}`), never in `apartmentratings.json`, which a refresh overwrites. `build.py` and `commute.py` apply it via `scripts/overrides.py`. Then re-route the fixed ones with `python3 scripts/commute.py --ids id1,id2`. After a listing refresh, compare each place's Google Maps coordinates (the `@lat,lng` in the rating check URLs) with its pin and add any that are over a mile off.
 - Very low prices (under $700) are usually income-restricted units. Leave them out of min and mention them in note.

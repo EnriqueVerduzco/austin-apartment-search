@@ -2,6 +2,8 @@
 """H-E-B and major-gym locations for the map (see docs/POI_PLAN.md).
 
   python3 scripts/pois.py --baseline   # re-pull the OpenStreetMap baseline (data/pois/osm_baseline.json)
+  python3 scripts/pois.py --baseline --brands "Trader Joe's,Costco"   # pull only these brands; other brands' rows are kept
+  python3 scripts/pois.py --packet "Trader Joe's,Costco" --tag grocers # write an agent packet + prompt to data/todo/
   python3 scripts/pois.py              # merge baseline + agent checks -> data/sources/pois.json
   python3 scripts/pois.py --review     # brand counts and suspicious rows
 
@@ -20,6 +22,9 @@ BBOX = (30.064, -98.074, 30.544, -97.527)  # S, W, N, E: apartments + ~4 mi marg
 # brand -> (regex on OSM brand/name, map colour, short label)
 BRANDS = {
     "H-E-B": (r"^h-?e-?b\b|central market", "#dc2626", "HEB"),
+    "Trader Joe's": (r"trader joe", "#991b1b", "TJ"),
+    "Whole Foods Market": (r"whole foods", "#047857", "WF"),
+    "Costco": (r"costco", "#0284c7", "Co"),
     "Crunch Fitness": (r"crunch", "#7c3aed", "Cr"),
     "Planet Fitness": (r"planet fitness", "#a21caf", "PF"),
     "LA Fitness": (r"\bla fitness|esporta", "#1d4ed8", "LA"),
@@ -32,6 +37,19 @@ BRANDS = {
     "ChargePoint": (r"chargepoint", "#16a34a", "⚡"),  # EV chargers: added from data/sources/chargers.json (scripts/chargers.py)
 }
 
+GROCERY = ["H-E-B", "Trader Joe's", "Whole Foods Market", "Costco"]  # shown under "Grocery" on the map
+# Official store locators, used in agent packets (--packet).
+SOURCES = {
+    "H-E-B": "heb.com store locator (heb.com/store-locations), centralmarket.com/stores",
+    "Trader Joe's": "traderjoes.com/home/store-locator (store pages list address, hours and coordinates)",
+    "Whole Foods Market": "wholefoodsmarket.com/stores (state: Texas), plus each store's own page",
+    "Costco": "costco.com/warehouse-locations (warehouses only; ignore gas stations, tire centers and business centers as separate rows)",
+}
+
+
+def group(brand):
+    return "grocery" if brand in GROCERY else "ev" if brand == "ChargePoint" else "gym"
+
 
 def http_json(url, data=None):
     req = urllib.request.Request(url, data=data, headers={"User-Agent": UA})
@@ -39,29 +57,57 @@ def http_json(url, data=None):
         return json.load(r)
 
 
-def baseline():
+def baseline(only=None):
+    """Pull OSM locations. With `only` (list of brand names) just those brands are re-pulled; others' rows are kept."""
     s, w, n, e = BBOX
-    q = f"""[out:json][timeout:90];(
-      nwr["shop"="supermarket"]["brand"~"H-E-B|Central Market",i]({s},{w},{n},{e});
-      nwr["shop"="supermarket"]["name"~"^H-?E-?B|Central Market",i]({s},{w},{n},{e});
-      nwr["leisure"="fitness_centre"]({s},{w},{n},{e});
-      nwr["leisure"="sports_centre"]["name"~"YMCA",i]({s},{w},{n},{e}););out center tags;"""
+    want = set(only) if only else set(BRANDS)
+    parts = []
+    if "H-E-B" in want:
+        parts.append(f'''nwr["shop"="supermarket"]["brand"~"H-E-B|Central Market",i]({s},{w},{n},{e});
+      nwr["shop"="supermarket"]["name"~"^H-?E-?B|Central Market",i]({s},{w},{n},{e});''')
+    shops = "supermarket|wholesale|grocery|department_store|convenience"
+    gro = [b for b in want if b in ("Trader Joe's", "Whole Foods Market", "Costco")]
+    if gro:
+        rx = "|".join(BRANDS[b][0] for b in gro)
+        parts.append(f'''nwr["shop"~"{shops}"]["brand"~"{rx}",i]({s},{w},{n},{e});
+      nwr["shop"~"{shops}"]["name"~"{rx}",i]({s},{w},{n},{e});''')
+    if want & {b for b in BRANDS if group(b) == "gym"}:
+        parts.append(f'''nwr["leisure"="fitness_centre"]({s},{w},{n},{e});
+      nwr["leisure"="sports_centre"]["name"~"YMCA",i]({s},{w},{n},{e});''')
+    q = "[out:json][timeout:90];(" + "\n".join(parts) + ");out center tags;"
     res = http_json("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode())
     out = []
     for el in res["elements"]:
         t = el["tags"]; nm = t.get("brand") or t.get("name") or ""
         lat = el.get("lat") or el.get("center", {}).get("lat"); lon = el.get("lon") or el.get("center", {}).get("lon")
         for b, (rx, _, _) in BRANDS.items():
-            if re.search(rx, nm, re.I) or re.search(rx, t.get("name", ""), re.I):
+            if b in want and (re.search(rx, nm, re.I) or re.search(rx, t.get("name", ""), re.I)):
                 out.append({"brand": b, "name": t.get("name", nm),
                             "address": " ".join(filter(None, [t.get("addr:housenumber"), t.get("addr:street")])),
                             "city": t.get("addr:city", ""), "zip": t.get("addr:postcode", ""),
                             "lat": round(lat, 6), "lng": round(lon, 6), "osm": f"{el['type']}/{el['id']}",
                             "variant": "Central Market" if "central market" in nm.lower() else ("H-E-B plus!" if "plus" in nm.lower() else None)})
                 break
-    (P / "osm_baseline.json").write_text(json.dumps({"source": "OpenStreetMap Overpass", "fetchedAt": time.strftime("%Y-%m-%d"),
-                                                     "bbox": BBOX, "brands": list(BRANDS), "pois": out}, indent=1))
-    print(f"baseline: {len(out)} locations")
+    bf = P / "osm_baseline.json"
+    if only and bf.exists():
+        old = json.loads(bf.read_text())
+        out = [r for r in old["pois"] if r["brand"] not in want] + out
+    bf.write_text(json.dumps({"source": "OpenStreetMap Overpass", "fetchedAt": time.strftime("%Y-%m-%d"),
+                              "bbox": BBOX, "brands": list(BRANDS), "pois": out}, indent=1))
+    print(f"baseline: {len(out)} locations ({', '.join(f'{b} {sum(1 for r in out if r['brand'] == b)}' for b in BRANDS if b in want)})")
+
+
+def packet(brands, tag):
+    """Write data/todo/poi_<tag>_baseline.json + poi_<tag>_prompt.md for one poi-checker agent."""
+    base = json.loads((P / "osm_baseline.json").read_text())["pois"]
+    d = ROOT / "data/todo"; d.mkdir(exist_ok=True)
+    bf, pf = d / f"poi_{tag}_baseline.json", d / f"poi_{tag}_prompt.md"
+    bf.write_text(json.dumps([r for r in base if r["brand"] in brands], indent=1))
+    out = P / "checks" / f"{time.strftime('%Y-%m-%d')}_poi_{tag}.jsonl"
+    tmpl = (ROOT / "prompts/poi_check_agent.md").read_text()
+    pf.write_text(tmpl.replace("{{BRANDS}}", ", ".join(brands)).replace("{{BASELINE_FILE}}", str(bf))
+                  .replace("{{OUT_FILE}}", str(out)).replace("{{SOURCES}}", "; ".join(SOURCES.get(b, "the brand's official site") for b in brands)))
+    print(f"packet {tag}: {sum(1 for r in base if r['brand'] in brands)} baseline rows -> {pf.relative_to(ROOT)}; output {out.relative_to(ROOT)}")
 
 
 def geocode(addr, cache):
@@ -135,7 +181,7 @@ def merge():
         r["id"] = f"poi{i}"
     cache_f.write_text(json.dumps(cache, indent=1))
     keep = ("id", "brand", "name", "address", "city", "zip", "lat", "lng", "status", "variant", "open24h", "url", "note")
-    data = {"brands": {b: {"color": c, "label": l} for b, (_, c, l) in BRANDS.items()},
+    data = {"brands": {b: {"color": c, "label": l, "group": group(b)} for b, (_, c, l) in BRANDS.items()},
             "pois": [{k: r.get(k) for k in keep} for r in final], "hidden": len(hidden)}
     (ROOT / "data/sources/pois.json").write_text(json.dumps(data, indent=1))
     return data, hidden
@@ -155,9 +201,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--baseline", action="store_true")
     ap.add_argument("--review", action="store_true")
+    ap.add_argument("--brands", help="with --baseline: comma-separated brands to re-pull (others kept)")
+    ap.add_argument("--packet", help="comma-separated brands: write an agent packet for them and exit")
+    ap.add_argument("--tag", default="packet")
     a = ap.parse_args()
+    if a.packet:
+        packet([b.strip() for b in a.packet.split(",")], a.tag)
+        return
     if a.baseline:
-        baseline()
+        baseline([b.strip() for b in a.brands.split(",")] if a.brands else None)
     data, hidden = merge()
     from collections import Counter
     cnt = Counter((p["brand"], p["status"]) for p in data["pois"])

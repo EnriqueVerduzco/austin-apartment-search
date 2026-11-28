@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
 <title>Austin apartment search · 1 bed / 1 bath</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <style>
   :root {
     --bg:#f7f7f5; --panel:#fff; --ink:#1c1917; --ink2:#44403c; --mute:#78716c; --line:#e7e5e4; --soft:#f5f5f4;
@@ -19,14 +21,37 @@
   .small { font-size:12px; }
   .tiny { font-size:11px; }
 
-  #app { display:grid; grid-template-columns:300px 1fr; height:100vh; }
+  #app { display:grid; grid-template-columns:320px 1fr; height:100vh; height:100dvh; }
 
   /* ---------- sidebar ---------- */
   aside { background:var(--panel); border-right:1px solid var(--line); overflow:auto; min-height:0; }
   .brand { padding:16px 16px 12px; border-bottom:1px solid var(--line); }
   .brand h1 { font-size:16px; margin:0; }
   .brand p { margin:2px 0 0; font-size:12px; color:var(--mute); }
-  .group { padding:12px 16px; border-bottom:1px solid var(--line); display:grid; gap:10px; }
+  details.group { border-bottom:1px solid var(--line); }
+  details.group > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:12px 16px; }
+  details.group > summary::-webkit-details-marker { display:none; }
+  details.group > summary::after { content:'▾'; margin-left:auto; color:var(--mute); transition:transform .15s; }
+  details.group:not([open]) > summary::after { transform:rotate(-90deg); }
+  details.group > .gbody { display:grid; gap:10px; padding:0 16px 14px; }
+  .badge { display:none; background:var(--accent); color:#fff; border-radius:999px; font-size:11px; font-weight:700; padding:0 7px; min-width:18px; line-height:18px; text-align:center; }
+  .badge.on { display:inline-block; }
+  .brand input { margin-top:10px; }
+  .resultline { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:12px; color:var(--ink2); }
+  .linkbtn { background:none; border:0; color:var(--accent); font:inherit; font-size:12px; font-weight:600; cursor:pointer; padding:4px 0; }
+  button.primary { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 14px; font:inherit; font-weight:700; cursor:pointer; }
+  .sheet-head, .sheet-foot, #topbar { display:none; }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .chip:focus-visible, .seg button:focus-visible { outline-offset:0; }
+  .empty { padding:28px 20px; text-align:center; color:var(--ink2); }
+  .empty p { margin:6px 0 14px; color:var(--mute); }
+  td.notes { max-width:260px; }
+  table.apts td:first-child { min-width:220px; }
+  #zoomhint { position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:600; background:rgba(28,25,23,.85); color:#fff; font-size:12px; padding:5px 12px; border-radius:999px; display:none; pointer-events:none; white-space:nowrap; }
+  .cluster { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-width:46px; padding:4px 9px; background:var(--accent); color:#fff; border-radius:14px; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.4); transform:translate(-50%,-50%); line-height:1.15; cursor:pointer; }
+  .cluster b { font-size:14px; } .cluster small { font-size:10px; font-weight:600; opacity:.92; white-space:nowrap; }
+  .pin.mini { font-size:10px; padding:1px 4px; border-width:1.5px; }
+  .leaflet-popup-close-button { width:36px !important; height:36px !important; font-size:24px !important; line-height:34px !important; padding:0 !important; text-align:center !important; z-index:3; }
   .group h2 { margin:0; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); font-weight:700; }
   label.f { display:grid; gap:4px; font-size:12px; color:var(--ink2); }
   .row { display:flex; gap:8px; align-items:center; }
@@ -50,7 +75,7 @@
   #map { flex:1; min-height:220px; }
   .legend { position:absolute; z-index:500; left:10px; bottom:10px; background:rgba(255,255,255,.95); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:11px; display:flex; gap:10px; align-items:center; box-shadow:0 1px 3px rgba(0,0,0,.1); }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
-  #mapwrap { position:relative; flex:1; display:flex; min-height:0; }
+  #mapwrap { position:relative; z-index:0; flex:1; display:flex; min-height:0; }
   #mapwrap #map { flex:1; }
 
   #drawer { background:var(--panel); border-top:1px solid var(--line); display:flex; flex-direction:column; height:42vh; min-height:0; transition:height .2s; }
@@ -112,133 +137,197 @@
   .pop details summary { cursor:pointer; color:var(--accent); font-size:12px; font-weight:600; }
 
   @media (max-width: 860px) {
-    #app { grid-template-columns:1fr; grid-template-rows:auto 1fr; height:auto; }
-    aside { max-height:50vh; }
-    main { height:100vh; }
-    .wide { display:none; }
-    .leaflet-popup-content { width:290px !important; }
+    html, body { overflow:hidden; overscroll-behavior:none; }
+    body.noscroll { overflow:hidden; }
+    input, select { font-size:16px; padding:10px 10px; }
+    .chip { padding:8px 13px; font-size:13px; }
+    .seg button { padding:11px 4px; font-size:13px; }
+    label.f { font-size:13px; }
+    #app { display:block; height:100vh; height:100dvh; }
+    main { height:100%; position:relative; }
+    #topbar { display:flex; gap:8px; padding:8px 8px 8px 10px; padding-top:calc(8px + env(safe-area-inset-top)); background:var(--panel); border-bottom:1px solid var(--line); flex:none; align-items:center; }
+    #topbar input { flex:1; padding:9px 12px; }
+    #topbar button { white-space:nowrap; display:flex; gap:6px; align-items:center; padding:10px 14px; }
+    #topbar .badge { background:#fff; color:var(--accent); }
+    /* filters become a full-screen sheet */
+    aside { position:fixed; inset:0; z-index:2000; border:0; transform:translateY(100%); visibility:hidden; transition:transform .25s, visibility 0s .25s; overscroll-behavior:contain; }
+    aside.open { transform:none; visibility:visible; transition:transform .25s; }
+    .sheet-head { display:flex; position:sticky; top:0; z-index:5; background:var(--panel); align-items:center; justify-content:space-between; padding:12px 16px; padding-top:calc(12px + env(safe-area-inset-top)); border-bottom:1px solid var(--line); font-size:16px; }
+    .sheet-head .x { border:0; background:var(--soft); width:36px; height:36px; border-radius:50%; font-size:22px; line-height:1; cursor:pointer; }
+    .sheet-foot { display:flex; gap:10px; position:sticky; bottom:0; z-index:5; background:var(--panel); padding:10px 16px; padding-bottom:calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
+    .sheet-foot button { flex:1; padding:13px; font-size:15px; }
+    .brand #q { display:none; }
+    .brand h1 { font-size:15px; }
+    details.group > summary { padding:14px 16px; }
+    /* list becomes a bottom sheet of cards */
+    #drawer { position:absolute; left:0; right:0; bottom:0; height:62%; z-index:900; border-radius:14px 14px 0 0; box-shadow:0 -2px 14px rgba(0,0,0,.18); padding-bottom:env(safe-area-inset-bottom); }
+    #drawer.collapsed { height:calc(54px + env(safe-area-inset-bottom)); }
+    #dhead { padding:10px 12px; min-height:54px; position:relative; }
+    #dhead::before { content:''; position:absolute; top:5px; left:50%; width:36px; height:4px; margin-left:-18px; border-radius:2px; background:var(--line); }
+    #dhead { gap:8px; flex-wrap:nowrap; }
+    #dhead .count { white-space:nowrap; font-size:14px; }
+    #dhead label { flex:1; min-width:0; display:flex; align-items:center; gap:6px; }
+    #dhead select { font-size:14px; padding:7px 8px; flex:1; min-width:0; width:auto; }
+    #toggle { padding:8px 12px; font-size:13px; flex:none; white-space:nowrap; }
+    .legend { bottom:calc(66px + env(safe-area-inset-bottom)); left:8px; font-size:10px; padding:5px 8px; gap:7px; flex-wrap:wrap; max-width:calc(100% - 70px); }
+    .leaflet-popup-content { width:min(340px, 86vw) !important; }
+    table.apts, table.apts tbody { display:block; }
+    table.apts thead { display:none; }
+    table.apts tr.item { display:grid; grid-template-columns:1fr auto; gap:3px 12px; padding:12px; border-bottom:1px solid var(--line); }
+    table.apts tr.item.sel { background:#f0fdfa; }
+    table.apts td { display:block; padding:0; border:0; background:none !important; }
+    table.apts td.r { text-align:left; }
+    table.apts td:nth-child(2) { grid-column:2; grid-row:1; text-align:right !important; }
+    table.apts td:nth-child(n+5) { grid-column:1 / -1; }
+    table.apts td.wide { display:none; }
+    td.near { white-space:normal; display:flex !important; flex-wrap:wrap; gap:2px 12px; }
+    td.notes { max-width:none; }
+    .btnlink { padding:9px 14px; font-size:13px; }
   }
 </style>
 </head>
 <body>
 <div id="app">
-  <aside>
+  <aside id="filters" aria-label="Filters">
+    <div class="sheet-head"><strong>Filters</strong><button class="x" id="closeFilters" aria-label="Close filters">×</button></div>
     <div class="brand">
       <h1>Austin apartment search</h1>
-      <p>1 bed / 1 bath · rated B- or better · <span id="asof"></span></p>
+      <p>1 bed / 1 bath · rated B- or better · Updated <span id="asof"></span></p>
+      <input id="q" type="search" placeholder="Search name, address or ZIP" aria-label="Search by name, address or ZIP">
+      <div class="resultline"><span><b id="n2"></b></span><button class="linkbtn" id="reset" type="button">Reset</button></div>
     </div>
 
-    <div class="group">
-      <h2>Budget</h2>
-      <label class="f">Compare by
-        <div class="seg" id="basis">
-          <button data-v="total" class="on" title="Effective rent + required fees + parking + estimated utilities">Total / mo</button>
-          <button data-v="effective" title="Rent after move-in specials">Eff. rent</button>
-          <button data-v="base" title="Advertised base rent">Base rent</button>
-        </div>
-      </label>
-      <label class="f"><span id="budgetLabel">Max total per month</span>
-        <div class="row"><input id="pmin" type="number" step="50" placeholder="Min $"><input id="pmax" type="number" step="50" placeholder="Max $"></div>
-      </label>
-      <div class="chips">
-        <span class="chip" id="onlySpecial">Has a special</span>
-        <span class="chip" id="onlyComplete">Cost fully known</span>
-      </div>
-    </div>
-
-    <div class="group" id="commuteGroup">
-      <h2>Commute to work</h2>
-      <label class="f">Max morning drive (8–9 AM, no tolls)
-        <select id="maxCommute"><option value="0">Any</option><option value="15">15 min</option><option value="20">20 min</option><option value="25">25 min</option><option value="30">30 min</option><option value="40">40 min</option></select>
-      </label>
-    </div>
-
-    <div class="group">
-      <h2>Rating</h2>
-      <label class="f">Minimum ApartmentRatings grade
-        <div class="seg" id="minGrade">
-          <button data-v="" class="on">Any</button><button data-v="B">B</button><button data-v="B+">B+</button>
-          <button data-v="A-">A-</button><button data-v="A">A</button><button data-v="A+">A+</button>
-        </div>
-      </label>
-      <label class="f">Only these grades <span class="tiny mute">(optional, overrides minimum)</span>
-        <div class="chips" id="grades"></div>
-      </label>
-      <div class="row">
-        <label class="f">Min resident stars
-          <select id="stars"><option value="0">Any</option><option>3.5</option><option>4</option><option>4.3</option><option>4.5</option></select>
-        </label>
-        <label class="f">Min reviews
-          <select id="minReviews"><option value="0">Any</option><option>25</option><option>50</option><option>100</option><option>250</option></select>
-        </label>
-      </div>
-    </div>
-
-    <div class="group" id="nearGroup">
-      <h2>Nearby</h2>
-      <div class="chips">
-        <span class="chip on" id="showHeb">Show H-E-B</span>
-        <span class="chip on" id="showGyms">Show gyms</span>
-        <span class="chip" id="showEv">Show ChargePoint ⚡</span>
-      </div>
-      <label class="f">My gyms <span class="tiny mute">(pins, distance column and filter use these)</span>
-        <div class="chips" id="gymBrands"></div>
-      </label>
-      <div class="row">
-        <label class="f">H-E-B within
-          <select id="hebWithin"><option value="0">Any</option><option value="1">1 mi</option><option value="2">2 mi</option><option value="3">3 mi</option></select>
-        </label>
-        <label class="f">My gym within
-          <select id="gymWithin"><option value="0">Any</option><option value="1">1 mi</option><option value="2">2 mi</option><option value="3">3 mi</option><option value="5">5 mi</option></select>
-        </label>
-      </div>
-      <label class="f" id="evFilter">ChargePoint charger within
-        <select id="evWithin"><option value="0">Any</option><option value="0.1">On-site / next door</option><option value="0.5">0.5 mi</option><option value="1">1 mi</option><option value="2">2 mi</option></select>
-      </label>
-      <div class="tiny mute">Distances are straight-line miles.</div>
-    </div>
-
-    <div class="group">
-      <h2>Home</h2>
-      <label class="f">Search name, address or ZIP
-        <input id="q" type="search" placeholder="e.g. Domain, 78753">
-      </label>
-      <label class="f">Must have
-        <div class="chips" id="amen"></div>
-      </label>
-      <details class="more">
-        <summary>More filters</summary>
-        <div>
-          <label class="f">Min sq ft <input id="sqft" type="number" step="50" placeholder="Any"></label>
-          <div class="chips">
-            <span class="chip" id="onlyVerified">Rent verified on website</span>
-            <span class="chip on" id="hideAge">Hide 55+ &amp; student housing</span>
-            <span class="chip on" id="hideNoPrice">Hide no-price listings</span>
+    <details class="group" open data-g="budget">
+      <summary><h2>Budget</h2><span class="badge"></span></summary>
+      <div class="gbody">
+        <label class="f">Compare prices by
+          <div class="seg" id="basis">
+            <button data-v="total" class="on" title="Rent after specials, plus required fees, parking and estimated utilities">Monthly total</button>
+            <button data-v="effective" title="Rent after move-in specials">After specials</button>
+            <button data-v="base" title="The advertised rent">Base rent</button>
           </div>
+        </label>
+        <label class="f"><span id="budgetLabel">Max monthly total</span>
+          <div class="row"><input id="pmin" type="number" inputmode="numeric" step="50" placeholder="Min $"><input id="pmax" type="number" inputmode="numeric" step="50" placeholder="Max $"></div>
+        </label>
+        <div class="chips">
+          <span class="chip" id="onlySpecial">Move-in special</span>
+          <span class="chip" id="onlyComplete">All costs known</span>
         </div>
-      </details>
-      <a href="#" id="reset" class="small">Reset all filters</a>
-    </div>
+      </div>
+    </details>
+
+    <details class="group" open id="commuteGroup" data-g="commute">
+      <summary><h2>Commute</h2><span class="badge"></span></summary>
+      <div class="gbody">
+        <label class="f">Max drive to work (8–9 AM, no tolls)
+          <select id="maxCommute"><option value="0">Any</option><option value="15">15 min</option><option value="20">20 min</option><option value="25">25 min</option><option value="30">30 min</option><option value="40">40 min</option></select>
+        </label>
+      </div>
+    </details>
+
+    <details class="group" data-g="rating">
+      <summary><h2>Ratings</h2><span class="badge"></span></summary>
+      <div class="gbody">
+        <label class="f">Min grade (ApartmentRatings)
+          <div class="seg" id="minGrade">
+            <button data-v="" class="on">Any</button><button data-v="B">B</button><button data-v="B+">B+</button>
+            <button data-v="A-">A-</button><button data-v="A">A</button><button data-v="A+">A+</button>
+          </div>
+        </label>
+        <div class="row">
+          <label class="f">Min resident rating
+            <select id="stars"><option value="0">Any</option><option>3.5</option><option>4</option><option>4.3</option><option>4.5</option></select>
+          </label>
+          <label class="f">Min resident reviews
+            <select id="minReviews"><option value="0">Any</option><option>25</option><option>50</option><option>100</option><option>250</option></select>
+          </label>
+        </div>
+        <div class="row" id="gRow">
+          <label class="f">Min Google rating
+            <select id="gstars"><option value="0">Any</option><option>3.5</option><option>4</option><option>4.3</option><option>4.5</option></select>
+          </label>
+          <label class="f">Min Google reviews
+            <select id="gReviews"><option value="0">Any</option><option>25</option><option>50</option><option>100</option><option>250</option></select>
+          </label>
+        </div>
+        <details class="more">
+          <summary>Only certain grades</summary>
+          <div><div class="tiny mute">Used instead of the minimum grade.</div><div class="chips" id="grades"></div></div>
+        </details>
+      </div>
+    </details>
+
+    <details class="group" id="nearGroup" data-g="near">
+      <summary><h2>Nearby</h2><span class="badge"></span></summary>
+      <div class="gbody">
+        <div class="chips">
+          <span class="chip on" id="showGroc">Grocers on map</span>
+          <span class="chip on" id="showGyms">Gyms on map</span>
+          <span class="chip" id="showEv">EV chargers ⚡</span>
+        </div>
+        <label class="f">Grocers <span class="tiny mute">(tap to include or skip)</span>
+          <div class="chips" id="grocBrands"></div>
+        </label>
+        <label class="f">Gyms <span class="tiny mute">(tap to include or skip)</span>
+          <div class="chips" id="gymBrands"></div>
+        </label>
+        <div class="row">
+          <label class="f">Grocery within
+            <select id="grocWithin"><option value="0">Any</option><option value="1">1 mi</option><option value="2">2 mi</option><option value="3">3 mi</option></select>
+          </label>
+          <label class="f">Gym within
+            <select id="gymWithin"><option value="0">Any</option><option value="1">1 mi</option><option value="2">2 mi</option><option value="3">3 mi</option><option value="5">5 mi</option></select>
+          </label>
+        </div>
+        <label class="f" id="evFilter">EV charger within
+          <select id="evWithin"><option value="0">Any</option><option value="0.1">On-site</option><option value="0.5">0.5 mi</option><option value="1">1 mi</option><option value="2">2 mi</option></select>
+        </label>
+        <div class="tiny mute">Straight-line distances. Zoom in to see store and gym pins.</div>
+      </div>
+    </details>
+
+    <details class="group" data-g="home">
+      <summary><h2>More filters</h2><span class="badge"></span></summary>
+      <div class="gbody">
+        <label class="f">Must have
+          <div class="chips" id="amen"></div>
+        </label>
+        <label class="f">Min sq ft <input id="sqft" type="number" inputmode="numeric" step="50" placeholder="Any"></label>
+        <div class="chips">
+          <span class="chip" id="onlyVerified">Price checked on property site</span>
+          <span class="chip on" id="hideAge">Hide 55+ and student housing</span>
+          <span class="chip on" id="hideNoPrice">Hide listings with no price</span>
+        </div>
+      </div>
+    </details>
 
     <div class="foot" id="assumptions"></div>
+    <div class="sheet-foot"><button class="primary" id="applyFilters" type="button">Show apartments</button></div>
   </aside>
 
   <main>
+    <div id="topbar">
+      <button class="primary" id="openFilters" type="button" aria-controls="filters">☰ Filters <span class="badge" id="fbadge"></span></button>
+      <input id="q2" type="search" placeholder="Search name, address, ZIP" aria-label="Search by name, address or ZIP">
+    </div>
     <div id="mapwrap">
       <div id="map"></div>
+      <div id="zoomhint">Zoom in to see stores and gyms</div>
       <div class="legend" id="legend"></div>
     </div>
     <section id="drawer">
       <div id="dhead">
-        <span class="count" id="n"></span>
+        <span class="count" id="n" role="status" aria-live="polite"></span>
         <label class="small mute">Sort
           <select id="sort">
             <option value="cost">Cheapest</option>
             <option value="commute">Shortest commute</option>
-            <option value="value">Best value (cost + commute)</option>
-            <option value="heb">Closest H-E-B</option>
-            <option value="gym">Closest of my gyms</option>
-            <option value="grade">Highest rated</option>
+            <option value="value">Best value (cost and commute)</option>
+            <option value="groc">Closest grocery</option>
+            <option value="gym">Closest gym</option>
+            <option value="grade">Top rated</option>
+            <option value="google">Top Google rating</option>
             <option value="size">Largest</option>
             <option value="name">Name A–Z</option>
           </select>
@@ -251,6 +340,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="apartments.js"></script>
 <!-- Optional, private, git-ignored: your work location + commute estimates (written by scripts/build.py). Absent on the public site. -->
 <script src="commute.local.js" onerror="void 0"></script>
@@ -259,13 +349,19 @@ const A = window.APARTMENTS, DEST = window.COMMUTE_DEST || null, CC = window.COS
 const COMMUTE = window.COMMUTE || {};
 A.forEach(a => { a.commute = COMMUTE[a.id] || null; });
 const PD = window.POIS || { brands: {}, pois: [] };
-const NON_GYM = ['H-E-B', 'ChargePoint'];
-const GYM_BRANDS = Object.keys(PD.brands).filter(b => !NON_GYM.includes(b) && PD.pois.some(p => p.brand === b));
+const grp = b => PD.brands[b]?.group || (b === 'H-E-B' ? 'grocery' : b === 'ChargePoint' ? 'ev' : 'gym');
+const GYM_BRANDS = Object.keys(PD.brands).filter(b => grp(b) === 'gym' && PD.pois.some(p => p.brand === b));
+const GROC_BRANDS = Object.keys(PD.brands).filter(b => grp(b) === 'grocery' && PD.pois.some(p => p.brand === b));
 const HAS_EV = PD.pois.some(p => p.brand === 'ChargePoint');
 const ev = a => a.nearby?.['ChargePoint'] || null;
 const evText = n => n == null ? '' : n.mi <= 0.1 ? 'on-site / next door' : n.mi + ' mi';
 const myGyms = new Set(GYM_BRANDS);
-const heb = a => a.nearby?.['H-E-B'] || null;
+const myGrocers = new Set(GROC_BRANDS);
+const groc = a => { let best = null; for (const b of myGrocers) { const n = a.nearby?.[b]; if (n && (!best || n.mi < best.mi)) best = { ...n, brand: b }; } return best; };
+const fmtN = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n);
+// Sort score: the rating pulled toward 4.0 when there are few reviews, so 4.8 from 17 reviews doesn't beat 4.7 from 400
+const gScore = a => a.google ? (a.google.count * a.google.rating + 25 * 4) / (a.google.count + 25) : 0;
+const gTag = a => a.google ? ` · ${a.google.url ? `<a href="${a.google.url}" target="_blank" rel="noopener" title="Rating on Google Maps">` : '<span>'}${a.google.rating}★ Google (${fmtN(a.google.count)})${a.google.url ? '</a>' : '</span>'}` : '';
 const myGym = a => { let best = null; for (const b of myGyms) { const n = a.nearby?.[b]; if (n && (!best || n.mi < best.mi)) best = { ...n, brand: b }; } return best; };
 const $ = id => document.getElementById(id);
 const money = n => n == null ? '—' : '$' + Math.round(n).toLocaleString();
@@ -282,10 +378,10 @@ const commuteClass = m => m == null ? '' : m <= 20 ? 'c-good' : m <= 30 ? 'c-ok'
 const commuteColor = m => m == null ? '#a8a29e' : m <= 20 ? 'var(--good)' : m <= 30 ? 'var(--ok)' : 'var(--bad)';
 const hasSpecial = a => C(a).effectiveRent != null && a.price != null && C(a).effectiveRent < a.price;
 const restrictTags = a => [a.restriction?.age, a.restriction?.student ? 'Student housing' : null, a.restriction?.income === 'all' ? 'Income-restricted' : a.restriction?.income === 'some' ? 'Some income-restricted units' : null].filter(Boolean);
-const BASIS_LABEL = { total:'Max total per month', effective:'Max effective rent', base:'Max base rent' };
+const BASIS_LABEL = { total:'Max monthly total', effective:'Max rent after specials', base:'Max base rent' };
 
 // ---------- sidebar setup ----------
-$('asof').textContent = 'data ' + (A[0]?.sources[0]?.checkedAt || '');
+{ const d = A[0]?.sources[0]?.checkedAt; $('asof').textContent = d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
 for (const [k, v] of Object.entries(AMEN)) chip($('amen'), v, () => toggle(state.amen, k));
 for (const g of ['A+', 'A', 'A-', 'B+', 'B', 'B-']) chip($('grades'), g, () => toggle(state.grades, g));
 const GRADE_ORDER = ['B-', 'B', 'B+', 'A-', 'A', 'A+'];
@@ -311,38 +407,61 @@ for (const b of GYM_BRANDS) {
   c.onclick = () => { myGyms.has(b) ? myGyms.delete(b) : myGyms.add(b); c.classList.toggle('on', myGyms.has(b)); drawPois(); render(); };
   $('gymBrands').appendChild(c);
 }
-for (const k of ['showHeb', 'showGyms', 'showEv']) $(k).onclick = e => { state[k] = !state[k]; e.currentTarget.classList.toggle('on', state[k]); drawPois(); };
-state.showHeb = true; state.showGyms = true; state.showEv = false;
+for (const b of GROC_BRANDS) {
+  const c = document.createElement('span'); c.className = 'chip on';
+  c.innerHTML = `<span class="sw" style="background:${PD.brands[b].color}"></span>${b}`;
+  c.onclick = () => { myGrocers.has(b) ? myGrocers.delete(b) : myGrocers.add(b); c.classList.toggle('on', myGrocers.has(b)); drawPois(); render(); };
+  $('grocBrands').appendChild(c);
+}
+for (const k of ['showGroc', 'showGyms', 'showEv']) $(k).onclick = e => { state[k] = !state[k]; e.currentTarget.classList.toggle('on', state[k]); drawPois(); };
+state.showGroc = true; state.showGyms = true; state.showEv = false;
 if (!HAS_EV) { $('showEv').style.display = 'none'; $('evFilter').style.display = 'none'; }
 if (!PD.pois.length) $('nearGroup').style.display = 'none';
-['q', 'pmin', 'pmax', 'stars', 'minReviews', 'sqft', 'sort', 'maxCommute', 'hebWithin', 'gymWithin', 'evWithin'].forEach(id => $(id).addEventListener('input', render));
+if (!A.some(a => a.google)) $('gRow').style.display = 'none';
+['q', 'pmin', 'pmax', 'stars', 'minReviews', 'sqft', 'sort', 'maxCommute', 'grocWithin', 'gymWithin', 'evWithin', 'gstars', 'gReviews'].forEach(id => $(id).addEventListener('input', render));
 $('reset').onclick = e => { e.preventDefault(); try { localStorage.removeItem('listCollapsed'); } catch (_) {} location.reload(); };
+$('q2').addEventListener('input', () => { $('q').value = $('q2').value; render(); });
+$('q').addEventListener('input', () => { $('q2').value = $('q').value; });
 if (!DEST) $('commuteGroup').style.display = 'none';
 const U = Object.values(CC.utilities || {});
-$('assumptions').innerHTML = `<b>How "Total / mo" is built</b><br>Rent after specials (spread over the lease) + required monthly fees + parking for ${CC.cars} cars + estimated utilities (${U.map(u => `${u.label.split(' (')[0].toLowerCase()} $${u.amount}`).join(', ')}; an estimate is dropped when the property bills that item as a fee). Commutes are no-toll drive estimates with typical Austin rush-hour traffic.`;
+$('assumptions').innerHTML = `<b>How the monthly total works</b><br>Rent after move-in specials + required fees + parking for ${CC.cars} cars + estimated utilities (${U.map(u => `${u.label.split(' (')[0].toLowerCase()} $${u.amount}`).join(', ')}). A utility is left out when the property already charges for it.${DEST ? ' Drive times are estimates for a typical weekday, with no tolls.' : ''}`;
 
 // ---------- map ----------
-const map = L.map('map', { zoomControl: true }).setView([30.36, -97.72], 11);
+const isMobile = () => matchMedia('(max-width:860px)').matches;
+const map = L.map('map', { zoomControl: true });
+map.fitBounds(L.latLngBounds(A.map(a => [a.lat, a.lng])), { padding: [28, 28] });
+map.attributionControl.setPosition(isMobile() ? 'topright' : 'bottomright');
+// zoom-dependent detail: full prices / store pins only when zoomed in enough to be readable
+const zmode = () => { const z = map.getZoom(), t = isMobile() ? 13 : 12; return { full: z >= t, poi: z >= t }; };
+let lastMode = zmode(), lastR = [], openId = null, redrawing = false;
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
 const poiLayer = L.layerGroup().addTo(map);
-const layer = L.layerGroup().addTo(map);  // apartments drawn above stores/gyms
+// apartments drawn above stores/gyms; nearby homes group into one badge (count + lowest price) until zoomed in
+const layer = (L.markerClusterGroup ? L.markerClusterGroup({
+  showCoverageOnHover: false, maxClusterRadius: 52, disableClusteringAtZoom: 14,
+  iconCreateFunction: c => { const ms = c.getAllChildMarkers(), ps = ms.map(x => x.options.price).filter(x => x != null), lo = ps.length ? Math.min(...ps) : null;
+    return L.divIcon({ className: '', html: `<span class="cluster"><b>${ms.length}</b><small>${lo != null ? 'from $' + (lo / 1000).toFixed(1) + 'k' : 'homes'}</small></span>` }); }
+}) : L.layerGroup()).addTo(map);
 const poiMarkers = {};
+function updateHint() { $('zoomhint').style.display = !zmode().poi && (state.showGroc || state.showGyms || state.showEv) ? 'block' : 'none'; }
 function drawPois() {
   poiLayer.clearLayers();
+  updateHint();
+  if (!zmode().poi) return;
   for (const p of PD.pois) {
-    const isHeb = p.brand === 'H-E-B', isEv = p.brand === 'ChargePoint';
-    if (isEv ? !state.showEv : isHeb ? !state.showHeb : (!state.showGyms || !myGyms.has(p.brand))) continue;
+    const g = grp(p.brand), isEv = g === 'ev';
+    if (isEv ? !state.showEv : g === 'grocery' ? (!state.showGroc || !myGrocers.has(p.brand)) : (!state.showGyms || !myGyms.has(p.brand))) continue;
     const br = PD.brands[p.brand], unv = p.status === 'osm-only' || (isEv && p.source === 'OpenStreetMap');
     const m = L.marker([p.lat, p.lng], { zIndexOffset: -500, icon: L.divIcon({ className: '', html: `<span class="poi ${unv ? 'unverified' : ''}" style="background:${br.color}" title="${p.name}">${br.label}</span>` }) });
     m.bindPopup(`<div class="pop"><div class="hd"><h3>${p.variant || p.brand}</h3><div class="small">${p.name}</div><div class="small mute">${[p.address, p.city, p.zip].filter(Boolean).join(', ')}</div>
-      <div class="tiny" style="margin-top:4px">${isEv ? `<span class="tag est">${p.note || 'ChargePoint'}</span>` : unv ? '<span class="tag est">from OpenStreetMap, not verified on the official locator</span>' : '<span class="tag" style="background:var(--accent-soft);color:var(--accent)">verified on official locator</span>'}${p.open24h ? ' <span class="tag est">24 h</span>' : ''}${/coming soon|opening soon/i.test(p.note || '') ? ' <span class="tag special">coming soon</span>' : ''}</div>
-      ${p.url ? `<div style="margin-top:6px"><a class="btnlink" href="${p.url}" target="_blank" rel="noopener">Location page ↗</a></div>` : ''}</div></div>`, { maxWidth: 300 });
+      <div class="tiny" style="margin-top:4px">${isEv ? `<span class="tag est">${['ChargePoint', (p.note || '').match(/(\d+) ports?/)?.[0], /DC fast/.test(p.note || '') ? 'DC fast' : ''].filter(Boolean).join(' · ')}</span>` : unv ? '<span class="tag est">Not confirmed on the store\'s website</span>' : '<span class="tag" style="background:var(--accent-soft);color:var(--accent)">Confirmed on the store\'s website</span>'}${p.open24h ? ' <span class="tag est">Open 24 hours</span>' : ''}${/coming soon|opening soon/i.test(p.note || '') ? ' <span class="tag special">Opening soon</span>' : ''}</div>
+      ${p.url ? `<div style="margin-top:6px"><a class="btnlink" href="${p.url}" target="_blank" rel="noopener">Store page ↗</a></div>` : ''}</div></div>`, { maxWidth: 300 });
     m.addTo(poiLayer); poiMarkers[p.id] = m;
   }
 }
 if (DEST) L.marker([DEST.lat, DEST.lng], { zIndexOffset: 1000, icon: L.divIcon({ className: '', html: `<span class="pin work">★ ${DEST.label}</span>` }) })
   .bindPopup(`<div class="pop"><div class="hd"><h3>${DEST.label}</h3><div class="mute small">${DEST.address}</div></div></div>`).addTo(map);
-$('legend').innerHTML = DEST ? `<b>Pin outline = AM commute</b><span><i style="background:var(--good)"></i>≤ 20 min</span><span><i style="background:var(--ok)"></i>21–30</span><span><i style="background:var(--bad)"></i>&gt; 30</span>` : '';
+$('legend').innerHTML = DEST ? `<b>Outline = morning drive</b><span><i style="background:var(--good)"></i>≤ 20 min</span><span><i style="background:var(--ok)"></i>21–30</span><span><i style="background:var(--bad)"></i>&gt; 30</span>` : '';
 if (!DEST) $('legend').style.display = 'none';
 
 // ---------- filter + sort ----------
@@ -361,11 +480,13 @@ function filtered() {
     if (state.grades.size) { if (!state.grades.has(a.grade)) return false; }
     else if (state.minGrade && GRADE_ORDER.indexOf(a.grade) < GRADE_ORDER.indexOf(state.minGrade)) return false;
     if ((a.reviews || 0) < (+$('minReviews').value || 0)) return false;
+    const gs = +$('gstars').value || 0, gr = +$('gReviews').value || 0;
+    if ((gs || gr) && !(a.google && a.google.rating >= gs && a.google.count >= gr)) return false;
     if (a.stars < stars) return false;
     if (sqft && !(sqftOf(a) >= sqft)) return false;
     if (maxC && !(am(a) != null && am(a) <= maxC)) return false;
-    const hw = +$('hebWithin').value, gw = +$('gymWithin').value;
-    if (hw && !(heb(a) && heb(a).mi <= hw)) return false;
+    const hw = +$('grocWithin').value, gw = +$('gymWithin').value;
+    if (hw && !(groc(a) && groc(a).mi <= hw)) return false;
     if (gw && !(myGym(a) && myGym(a).mi <= gw)) return false;
     const ew = +$('evWithin').value;
     if (ew && !(ev(a) && ev(a).mi <= ew)) return false;
@@ -376,9 +497,10 @@ function filtered() {
   // "Best value": monthly cost plus commute time valued at $20/hour, ~21 workdays, both directions.
   const value = a => amount(a) == null || am(a) == null ? null : amount(a) + (am(a) + (pm(a) ?? am(a))) / 60 * 20 * 21;
   r.sort(s === 'commute' ? (x, y) => inf(am(x)) - inf(am(y))
-       : s === 'heb' ? (x, y) => inf(heb(x)?.mi) - inf(heb(y)?.mi)
+       : s === 'groc' ? (x, y) => inf(groc(x)?.mi) - inf(groc(y)?.mi)
        : s === 'gym' ? (x, y) => inf(myGym(x)?.mi) - inf(myGym(y)?.mi)
        : s === 'value' ? (x, y) => inf(value(x)) - inf(value(y))
+       : s === 'google' ? (x, y) => gScore(y) - gScore(x)
        : s === 'grade' ? (x, y) => y.epiq - x.epiq
        : s === 'size' ? (x, y) => (sqftOf(y) || 0) - (sqftOf(x) || 0)
        : s === 'name' ? (x, y) => x.name.localeCompare(y.name)
@@ -398,89 +520,124 @@ function popup(a) {
     <div class="hd">
       <h3>${a.name}</h3>
       <div class="small mute">${a.address} · ${a.zip}</div>
-      <div class="small" style="margin-top:4px"><span class="grade ${a.grade[0] === 'B' ? 'b' : ''}">${a.grade}</span>${a.stars}★ · ${a.reviews} reviews${sqftOf(a) ? ` · ${sqftOf(a)}${one?.sqftMax && one.sqftMax !== sqftOf(a) ? '–' + one.sqftMax : ''} sq ft` : ''}</div>
+      <div class="small" style="margin-top:4px"><span class="grade ${a.grade[0] === 'B' ? 'b' : ''}">${a.grade}</span>${a.stars}★ · ${a.reviews} reviews${gTag(a)}${sqftOf(a) ? ` · ${sqftOf(a)}${one?.sqftMax && one.sqftMax !== sqftOf(a) ? '–' + one.sqftMax : ''} sq ft` : ''}</div>
+      ${a.google?.match === 'probable' ? `<div class="tiny mute">Google lists this as "${a.google.googleName || a.name}"</div>` : ''}
       ${tags ? `<div>${tags}</div>` : ''}
-      <div style="margin-top:8px">${a.website ? `<a class="btnlink primary" href="${a.website}" target="_blank" rel="noopener">Website ↗</a>` : ''}${a.floorPlansUrl && a.floorPlansUrl !== a.website ? `<a class="btnlink" href="${a.floorPlansUrl}" target="_blank" rel="noopener">Floor plans ↗</a>` : ''}${a.phone ? `<a class="btnlink" href="tel:${a.phone}">${a.phone.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3')}</a>` : ''}</div>
+      <div style="margin-top:8px">${a.website ? `<a class="btnlink primary" href="${a.website}" target="_blank" rel="noopener">Website ↗</a>` : ''}${a.floorPlansUrl && a.floorPlansUrl !== a.website ? `<a class="btnlink" href="${a.floorPlansUrl}" target="_blank" rel="noopener">Floor plans ↗</a>` : ''}<a class="btnlink" href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lng}" target="_blank" rel="noopener">Directions ↗</a>${a.phone ? `<a class="btnlink" href="tel:${a.phone}">${a.phone.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3')}</a>` : ''}</div>
     </div>
-    ${a.price == null ? `<div class="sec"><b>No 1 bed / 1 bath price available.</b>${a.verified?.note ? `<div class="small mute">${a.verified.note}</div>` : ''}</div>` : `
+    ${a.price == null ? `<div class="sec"><b>No 1 bed / 1 bath price listed.</b>${a.verified?.note ? `<div class="small mute">${a.verified.note}</div>` : ''}</div>` : `
     <div class="sec">
       <h4>Monthly cost (estimate)</h4>
       <table class="bd">
         ${row('Base rent', money(a.price) + (one?.max && one.max !== a.price ? `<span class="mute small"> – ${money(one.max)}</span>` : ''))}
-        ${hasSpecial(a) ? row(`Special: ${spLine}${c.specialApplies === 'maybe' ? ' <span class="tag est">select units</span>' : ''}`, '−' + money(a.price - c.effectiveRent), 'sub') : ''}
-        ${hasSpecial(a) ? row('<b>Effective rent</b>', `<b>${money(c.effectiveRent)}</b>`) : ''}
-        ${c.rentIncludesFees ? row('Required fees', 'incl. in rent', 'sub') : row('Required fees', c.feesKnown ? money(c.feesTotal) : '<span class="mute">unknown</span>')}
+        ${hasSpecial(a) ? row(`Special: ${spLine}${c.specialApplies === 'maybe' ? ' <span class="tag est">some units</span>' : ''}`, '−' + money(a.price - c.effectiveRent), 'sub') : ''}
+        ${hasSpecial(a) ? row('<b>Rent after special</b>', `<b>${money(c.effectiveRent)}</b>`) : ''}
+        ${c.rentIncludesFees ? row('Required fees', 'included in rent', 'sub') : row('Required fees', c.feesKnown ? money(c.feesTotal) : '<span class="mute">unknown</span>')}
         ${fees}
         ${row(`Parking (${CC.cars} cars)`, c.parking == null ? '<span class="mute">unknown</span>' : c.parking === 0 ? 'free' : money(c.parking))}
-        ${row('Utilities (est.)', money(c.utilitiesTotal))}
+        ${row('Utilities (estimate)', money(c.utilitiesTotal))}
         ${utils}
-        ${row('Total / month', money(c.total) + ((c.incomplete || []).length ? ' <span class="tag est">+ ?</span>' : ''), 'tot')}
+        ${row('Total per month', money(c.total) + ((c.incomplete || []).length ? ' <span class="tag est">incomplete</span>' : ''), 'tot')}
       </table>
-      ${(c.incomplete || []).length ? `<div class="tiny mute" style="margin-top:4px">Not included because unknown: ${c.incomplete.join(', ')}.</div>` : ''}
+      ${(c.incomplete || []).length ? `<div class="tiny mute" style="margin-top:4px">Not counted (unknown): ${c.incomplete.join(', ')}.</div>` : ''}
       ${c.parkingOptions ? `<div class="tiny mute">Parking: ${c.parkingOptions}</div>` : ''}
     </div>`}
     ${a.commute ? `<div class="sec">
-      <h4>Commute · no tolls · ${a.commute.miles} mi</h4>
-      <div><span class="dot" style="background:${commuteColor(am(a))}"></span><b>${am(a)} min</b> to work 8–9 AM <span class="mute small">(${a.commute.am.low}–${a.commute.am.high})</span></div>
-      <div><span class="dot" style="background:${commuteColor(pm(a))}"></span><b>${pm(a)} min</b> home 3–4 PM <span class="mute small">(${a.commute.pm.low}–${a.commute.pm.high})</span></div>
+      <h4>Drive to work · ${a.commute.miles} mi · no tolls</h4>
+      <div><span class="dot" style="background:${commuteColor(am(a))}"></span><b>${am(a)} min</b> to work, 8–9 AM <span class="mute small">(${a.commute.am.low}–${a.commute.am.high} min)</span></div>
+      <div><span class="dot" style="background:${commuteColor(pm(a))}"></span><b>${pm(a)} min</b> home, 3–4 PM <span class="mute small">(${a.commute.pm.low}–${a.commute.pm.high} min)</span></div>
     </div>` : ''}
-    ${a.nearby && Object.keys(a.nearby).length ? `<div class="sec"><h4>Nearby · straight-line</h4>
-      ${heb(a) ? `<div class="small"><span class="dot" style="background:${PD.brands['H-E-B']?.color}"></span><b>${heb(a).mi} mi</b> to H-E-B <span class="mute">${heb(a).name !== 'H-E-B' ? '(' + heb(a).name + ')' : ''}</span></div>` : ''}
+    ${a.nearby && Object.keys(a.nearby).length ? `<div class="sec"><h4>Nearby (straight-line miles)</h4>
+      ${GROC_BRANDS.filter(b => a.nearby[b] && a.nearby[b].mi <= 10).sort((x, y) => a.nearby[x].mi - a.nearby[y].mi).map(b => `<div class="small"><span class="dot" style="background:${PD.brands[b].color}"></span><b>${a.nearby[b].mi} mi</b> to ${b}${b === 'H-E-B' && a.nearby[b].name !== 'H-E-B' ? ` <span class="mute">(${a.nearby[b].name})</span>` : ''}${myGrocers.has(b) ? '' : ' <span class="mute tiny">(not selected)</span>'}</div>`).join('') || '<div class="small mute">No grocery store within 10 mi</div>'}
       ${HAS_EV && ev(a) ? `<div class="small"><span class="dot" style="background:${PD.brands.ChargePoint.color}"></span><b>${evText(ev(a))}</b> ChargePoint charger</div>` : ''}
-      ${Object.entries(a.nearby).filter(([b, v]) => !NON_GYM.includes(b) && v.mi <= 5).sort((x, y) => x[1].mi - y[1].mi)
-          .map(([b, v]) => `<div class="small"><span class="dot" style="background:${PD.brands[b]?.color}"></span><b>${v.mi} mi</b> to ${b}${myGyms.has(b) ? '' : ' <span class="mute tiny">(not in my gyms)</span>'}</div>`).join('') || '<div class="small mute">No major gym within 5 mi</div>'}
+      ${Object.entries(a.nearby).filter(([b, v]) => grp(b) === 'gym' && v.mi <= 5).sort((x, y) => x[1].mi - y[1].mi)
+          .map(([b, v]) => `<div class="small"><span class="dot" style="background:${PD.brands[b]?.color}"></span><b>${v.mi} mi</b> to ${b}${myGyms.has(b) ? '' : ' <span class="mute tiny">(not selected)</span>'}</div>`).join('') || '<div class="small mute">No major gym within 5 mi</div>'}
     </div>` : ''}
     ${sp?.text || a.specials.length ? `<div class="sec"><h4>Special</h4><div class="small">${sp?.text || a.specials[0]}</div>${sp?.conditions ? `<div class="tiny mute">${sp.conditions}${sp.expires ? ' · until ' + sp.expires : ''}${sp.leaseMonthsAssumed ? ' · spread over ' + sp.leaseMonthsAssumed + '-mo lease' : ''}</div>` : ''}</div>` : ''}
     <div class="sec"><details><summary>More details</summary>
       <div class="small" style="margin-top:6px">
-        ${a.verified?.note ? `<p style="margin:0 0 6px"><b>Pricing note:</b> ${a.verified.note}</p>` : ''}
+        ${a.verified?.note ? `<p style="margin:0 0 6px"><b>Price note:</b> ${a.verified.note}</p>` : ''}
         ${a.restriction?.note ? `<p style="margin:0 0 6px"><b>Restriction:</b> ${a.restriction.note}</p>` : ''}
-        <p style="margin:0 0 6px"><b>All units:</b> ${a.bedsMin === 0 ? 'Studio' : a.bedsMin}–${a.bedsMax} bd · ${money(a.listedRange[0])}–${money(a.listedRange[1])}</p>
-        <p style="margin:0 0 6px"><b>Rating:</b> epIQ ${a.epiq}${a.management ? ' · managed by ' + a.management : ''}</p>
-        <p style="margin:0"><a href="${a.sources[0].url}" target="_blank" rel="noopener">ApartmentRatings page ↗</a>${c.url ? ` · <a href="${c.url}" target="_blank" rel="noopener">Fees source ↗</a>` : ''}</p>
+        <p style="margin:0 0 6px"><b>All sizes:</b> ${a.bedsMin === 0 ? 'Studio' : a.bedsMin}–${a.bedsMax} bd · ${money(a.listedRange[0])}–${money(a.listedRange[1])}</p>
+        <p style="margin:0 0 6px"><b>ApartmentRatings score:</b> ${a.epiq}${a.management ? ' · managed by ' + a.management : ''}</p>
+        <p style="margin:0"><a href="${a.sources[0].url}" target="_blank" rel="noopener">ApartmentRatings page ↗</a>${c.url ? ` · <a href="${c.url}" target="_blank" rel="noopener">Fee details ↗</a>` : ''}</p>
       </div></details></div>
   </div>`;
 }
 
 // ---------- render ----------
 const markers = {};
-function render() {
-  const r = filtered();
-  $('n').textContent = `${r.length} of ${A.length} apartments`;
+// Open a home's popup, but only if its pin is actually on the map (it can be hidden inside a cluster)
+const showPopup = id => { const m = markers[id]; if (m && m._map) m.openPopup(); };
+function drawPins(r, keepPopup) {
+  redrawing = true;
   layer.clearLayers();
-  const mh = Math.max(220, Math.round(map.getSize().y * 0.62));
+  const mh = Math.max(220, Math.round(map.getSize().y * (isMobile() ? 0.55 : 0.62))), full = zmode().full;
+  const pinText = (a, v) => v == null ? a.grade : full ? money(v) : '$' + (v / 1000).toFixed(1) + 'k';
   for (const a of r) {
     const v = amount(a);
-    const m = L.marker([a.lat, a.lng], { icon: L.divIcon({ className: '', html: `<span class="pin ${v == null ? 'noprice' : ''} ${commuteClass(am(a))} ${state.sel === a.id ? 'sel' : ''}">${v != null ? money(v) : a.grade}</span>` }) });
-    m.bindPopup(() => popup(a), { maxWidth: 360, minWidth: 280, maxHeight: mh, autoPanPadding: [24, 24] });
+    const m = L.marker([a.lat, a.lng], { price: v, icon: L.divIcon({ className: '', html: `<span class="pin ${v == null ? 'noprice' : ''} ${full ? '' : 'mini'} ${commuteClass(am(a))} ${state.sel === a.id ? 'sel' : ''}">${pinText(a, v)}</span>` }) });
+    m.bindPopup(() => popup(a), { maxWidth: 360, minWidth: 260, maxHeight: mh, autoPanPaddingTopLeft: [12, 12], autoPanPaddingBottomRight: [12, isMobile() ? 72 : 24] });
     m.on('click', () => select(a.id, false));
+    m.on('popupopen', () => { openId = a.id; });
+    m.on('popupclose', () => { if (!redrawing && openId === a.id) openId = null; });
     m.addTo(layer); markers[a.id] = m;
   }
-  const basisHead = { total: 'Total / mo', effective: 'Eff. rent', base: 'Base rent' }[state.basis];
+  redrawing = false;
+  if (keepPopup && openId) showPopup(openId);
+}
+
+function activeFilters() {
+  const v = id => +$(id).value || 0, n = xs => xs.filter(Boolean).length;
+  const g = { budget: n([$('pmin').value, $('pmax').value, state.onlySpecial, state.onlyComplete]),
+    commute: n([v('maxCommute')]),
+    rating: n([state.minGrade, state.grades.size, v('stars'), v('minReviews'), v('gstars'), v('gReviews')]),
+    near: n([v('grocWithin'), v('gymWithin'), v('evWithin')]),
+    home: n([state.amen.size, v('sqft'), state.onlyVerified, !state.hideAge, !state.hideNoPrice]) };
+  const total = Object.values(g).reduce((x, y) => x + y, 0) + ($('q').value.trim() ? 1 : 0);
+  document.querySelectorAll('details.group[data-g]').forEach(d => { const b = d.querySelector('.badge'), c = g[d.dataset.g] || 0; b.textContent = c; b.classList.toggle('on', c > 0); });
+  $('fbadge').textContent = total; $('fbadge').classList.toggle('on', total > 0);
+  $('reset').style.visibility = total ? 'visible' : 'hidden';
+}
+
+function render() {
+  const r = filtered();
+  lastR = r;
+  const txt = `${r.length} of ${A.length} apartments`;
+  $('n').textContent = isMobile() ? `${r.length} of ${A.length}` : txt; $('n2').textContent = txt;
+  $('applyFilters').textContent = r.length ? `Show ${r.length} apartments` : 'No matches';
+  activeFilters();
+  drawPins(r);
+  if (!r.length) {
+    $('list').innerHTML = '<div class="empty"><b>No apartments match.</b><p>Try removing a filter or raising your budget.</p><button class="primary" id="clear2" type="button">Reset filters</button></div>';
+    $('clear2').onclick = () => $('reset').click();
+    return;
+  }
+  const basisHead = { total: 'Monthly total', effective: 'After specials', base: 'Base rent' }[state.basis];
   $('list').innerHTML = `<table class="apts"><thead><tr>
       <th data-sort="name">Apartment</th>
       <th class="r" data-sort="cost">${basisHead}</th>
-      <th class="r wide">Rent → after special</th>
+      <th class="r wide">Rent after special</th>
       <th class="r wide">Fees + parking</th>
       <th class="r" data-sort="commute">Commute</th>
-      <th class="wide" data-sort="heb">Nearby</th>
+      <th class="wide" data-sort="groc">Nearby</th>
       <th class="r wide" data-sort="size">Size</th>
       <th class="wide">Notes</th>
-      <th>Links</th></tr></thead><tbody>` +
+      <th>Website</th></tr></thead><tbody>` +
     r.map(a => {
       const c = C(a), v = amount(a), inc = (c.incomplete || []).length;
       const fp = a.price == null ? '—' : [c.rentIncludesFees ? 'incl.' : c.feesKnown ? money(c.feesTotal) : '?', c.parking == null ? '?' : money(c.parking)].join(' + ');
       const tags = [hasSpecial(a) ? `<span class="tag special">${(c.special?.text || a.specials[0] || 'Special').slice(0, 48)}${(c.special?.text || '').length > 48 ? '…' : ''}</span>` : '',
                     ...restrictTags(a).map(t => `<span class="tag restrict">${t}</span>`)].join('');
       return `<tr class="item ${state.sel === a.id ? 'sel' : ''}" data-id="${a.id}">
-        <td><div class="aname"><span class="grade ${a.grade[0] === 'B' ? 'b' : ''}">${a.grade}</span>${a.name}</div><div class="small mute">${a.address} · ${a.zip} · ${a.stars}★</div></td>
-        <td class="r"><div class="big num">${money(v)}</div>${state.basis === 'total' && v != null ? `<div class="tiny mute">${inc ? 'excl. ' + c.incomplete.join(', ') : 'all-in est.'}</div>` : ''}</td>
-        <td class="r wide num">${a.price == null ? '—' : hasSpecial(a) ? `<span class="strike">${money(a.price)}</span> ${money(c.effectiveRent)}` : money(a.price)}${a.priceSource && a.priceSource !== 'website' ? '<div class="tiny mute">listing price</div>' : ''}</td>
+        <td><div class="aname"><span class="grade ${a.grade[0] === 'B' ? 'b' : ''}">${a.grade}</span>${a.name}</div><div class="small mute">${a.address} · ${a.zip} · ${a.stars}★${gTag(a)}</div></td>
+        <td class="r"><div class="big num">${money(v)}</div>${state.basis === 'total' && v != null ? `<div class="tiny mute">${inc ? 'missing: ' + c.incomplete.join(', ') : 'estimate'}</div>` : ''}</td>
+        <td class="r wide num">${a.price == null ? '—' : hasSpecial(a) ? `<span class="strike">${money(a.price)}</span> ${money(c.effectiveRent)}` : money(a.price)}${a.priceSource && a.priceSource !== 'website' ? '<div class="tiny mute">price from listing site</div>' : ''}</td>
         <td class="r wide num">${fp}</td>
         <td class="r num">${am(a) != null ? `<span class="dot" style="background:${commuteColor(am(a))}"></span><b>${am(a)}</b> / ${pm(a)} min<div class="tiny mute">${a.commute.miles} mi</div>` : '—'}</td>
-        <td class="wide near">${heb(a) ? `<div><span class="dot" style="background:${PD.brands['H-E-B']?.color}"></span>H-E-B <b>${heb(a).mi}</b> mi</div>` : ''}${myGym(a) ? `<div><span class="dot" style="background:${PD.brands[myGym(a).brand]?.color}"></span>${myGym(a).brand} <b>${myGym(a).mi}</b> mi</div>` : ''}${HAS_EV && ev(a) ? `<div><span class="dot" style="background:${PD.brands.ChargePoint.color}"></span>ChargePoint <b>${evText(ev(a))}</b></div>` : ''}</td>
+        <td class="near">${groc(a) ? `<div><span class="dot" style="background:${PD.brands[groc(a).brand]?.color}"></span>${groc(a).brand} <b>${groc(a).mi}</b> mi</div>` : ''}${myGym(a) ? `<div><span class="dot" style="background:${PD.brands[myGym(a).brand]?.color}"></span>${myGym(a).brand} <b>${myGym(a).mi}</b> mi</div>` : ''}${HAS_EV && ev(a) ? `<div><span class="dot" style="background:${PD.brands.ChargePoint.color}"></span>ChargePoint <b>${evText(ev(a))}</b></div>` : ''}</td>
         <td class="r wide num">${sqftOf(a) ? sqftOf(a) + ' ft²' : '—'}</td>
-        <td class="wide" style="max-width:260px">${tags}</td>
+        <td class="notes">${tags}</td>
         <td>${a.website ? `<a class="btnlink" href="${a.website}" target="_blank" rel="noopener">Website ↗</a>` : ''}</td>
       </tr>`;
     }).join('') + `</tbody></table>`;
@@ -494,21 +651,41 @@ function select(id, fly) {
   document.querySelectorAll('tr.item').forEach(el => el.classList.toggle('sel', el.dataset.id === id));
   const row = document.querySelector(`tr.item[data-id="${id}"]`);
   if (!fly && row) { const list = $('list'); list.scrollTop = row.offsetTop - list.querySelector('thead').offsetHeight - 8; }
-  const m = markers[id]; if (!m) return;
-  if (fly) map.setView(m.getLatLng(), Math.max(map.getZoom(), 14));
-  m.openPopup();
+  if (!markers[id]) return;
+  if (fly && isMobile()) setCollapsed(true);
+  if (fly) { openId = id; map.setView(markers[id].getLatLng(), Math.max(map.getZoom(), 14), { animate: false }); }
+  showPopup(id);  // looked up fresh: zooming in can redraw (and replace) the pins
 }
 
 // ---------- collapsible list ----------
 function setCollapsed(c) {
   $('drawer').classList.toggle('collapsed', c);
-  $('toggle').textContent = c ? '▴ Show list' : '▾ Hide list';
+  $('toggle').textContent = c ? (isMobile() ? '▴ List' : '▴ Show list') : (isMobile() ? '▾ Hide' : '▾ Hide list');
   $('toggle').setAttribute('aria-expanded', String(!c));
-  try { localStorage.setItem('listCollapsed', c ? '1' : '0'); } catch (_) {}
+  if (!isMobile()) { try { localStorage.setItem('listCollapsed', c ? '1' : '0'); } catch (_) {} }
   setTimeout(() => map.invalidateSize(), 220);
 }
 $('toggle').onclick = () => setCollapsed(!$('drawer').classList.contains('collapsed'));
-setCollapsed((() => { try { return localStorage.getItem('listCollapsed') === '1'; } catch (_) { return false; } })());
+setCollapsed(isMobile() || (() => { try { return localStorage.getItem('listCollapsed') === '1'; } catch (_) { return false; } })());
+$('n').onclick = () => { if (isMobile()) setCollapsed(!$('drawer').classList.contains('collapsed')); };
+
+// ---------- filter sheet (phones) + keyboard-accessible chips ----------
+const openSheet = o => { $('filters').classList.toggle('open', o); document.body.classList.toggle('noscroll', o); if (o) $('filters').scrollTop = 0; };
+$('openFilters').onclick = () => openSheet(true);
+$('closeFilters').onclick = $('applyFilters').onclick = () => openSheet(false);
+addEventListener('keydown', e => { if (e.key === 'Escape') openSheet(false); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('chip')) { e.preventDefault(); e.target.click(); } });
+document.querySelectorAll('.chip').forEach(c => { c.tabIndex = 0; c.setAttribute('role', 'button'); });
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList?.contains('chip')) { n.tabIndex = 0; n.setAttribute('role', 'button'); } })))
+  .observe(document.getElementById('filters'), { childList: true, subtree: true });
+
+// ---------- zoom + viewport changes ----------
+map.on('zoomend', () => { const m = zmode(); if (m.full !== lastMode.full) drawPins(lastR, true); if (m.poi !== lastMode.poi) drawPois(); lastMode = m; });
+matchMedia('(max-width:860px)').addEventListener('change', () => {
+  openSheet(false); setCollapsed(isMobile());
+  map.attributionControl.setPosition(isMobile() ? 'topright' : 'bottomright');
+  lastMode = zmode(); drawPois(); drawPins(lastR, true); setTimeout(() => map.invalidateSize(), 250);
+});
 drawPois();
 render();
 </script>

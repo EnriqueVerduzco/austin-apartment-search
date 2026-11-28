@@ -76,6 +76,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--rescale", action="store_true")
+    ap.add_argument("--ids", help="comma-separated property ids to re-route (for example after a location correction)")
     ap.add_argument("--address", help="set your destination (work) address; saved to the private data/commute_config.json")
     ap.add_argument("--label", help="name shown on the map for the destination (default: Work)")
     a = ap.parse_args()
@@ -105,7 +106,10 @@ def main():
         if data.get("destination") != [round(dest[0], 5), round(dest[1], 5)]:
             rows = {}  # destination changed: everything must be re-routed
         props = json.loads((ROOT / "data/sources/apartmentratings.json").read_text())["properties"]
-        homes = [p for p in props if a.all or p["id"] not in rows]
+        import overrides
+        overrides.apply(props)  # use corrected coordinates where the scraped ones are wrong
+        again = set((a.ids or "").split(","))
+        homes = [p for p in props if a.all or p["id"] not in rows or p["id"] in again]
         if homes:
             print(f"routing {len(homes)} properties...")
             am = table(dest, homes, cfg["windows"]["am"]["direction"], cfg.get("avoidTolls", True))

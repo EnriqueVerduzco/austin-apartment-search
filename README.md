@@ -1,6 +1,6 @@
 # Austin Apartment Search
 
-An interactive map of Austin, TX apartment communities rated B- or better on apartmentratings.com, with the current 1 bed / 1 bath rent from each community's own website, estimated monthly cost (specials, required fees, parking, utilities), and distance to the nearest H-E-B, gyms and EV chargers.
+An interactive map of Austin, TX apartment communities rated B- or better on apartmentratings.com, with the current 1 bed / 1 bath rent from each community's own website, estimated monthly cost (specials, required fees, parking, utilities), Google Maps rating and review count, and distance to the nearest grocers (H-E-B, Trader Joe's, Whole Foods, Costco), gyms and EV chargers.
 
 **Live map:** published with GitHub Pages from this repo (the root `index.html` redirects to `map/`). To publish your own copy: Settings → Pages → deploy from branch `main`, folder `/ (root)`.
 
@@ -42,6 +42,7 @@ How to refresh or extend the data, and which steps go to Opus or Sonnet agents: 
 | `scripts/browser/*.js` | Saved in-browser scrapers (ApartmentRatings list, floor-plan finder, 1x1 extractor) |
 | `scripts/import_apartmentratings.py` | Imports a fresh ApartmentRatings scrape and archives the old one |
 | `scripts/commute.py`, `data/commute_config.example.json` | Optional, local-only: estimated weekday commute to your workplace (8–9 AM) and back (3–4 PM) |
+| `scripts/ratings.py`, `data/ratings/` | Google Maps rating + review count per community (collected in the browser, no API key) |
 | `prompts/price_check_agent.md` | Prompt template for price-check agents |
 | `.claude/agents/` | Sonnet subagent definitions: `price-checker`, `listing-refresher` |
 

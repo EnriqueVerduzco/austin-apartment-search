@@ -4,7 +4,7 @@ Goal: show every H-E-B and every major-gym location near the 191 apartments, and
 
 ## Scope
 
-- **Grocery:** H-E-B, including H-E-B plus! and Central Market (which H-E-B owns).
+- **Grocery:** H-E-B, including H-E-B plus! and Central Market (which H-E-B owns), plus Trader Joe's, Whole Foods Market and Costco (warehouses only). Added 2026-11-28 with `poi-checker` agents grocersA (Trader Joe's, Costco) and grocersB (Whole Foods); sources are in `SOURCES` in `scripts/pois.py`.
 - **Major gyms (full-service membership chains):** Crunch Fitness, Planet Fitness, LA Fitness (including Esporta), Gold's Gym, Life Time, 24 Hour Fitness, Anytime Fitness, Fitness Connection and the YMCA of Austin.
 - **Area:** the box around every apartment plus about 4 miles of margin. That's latitude 30.064–30.544 and longitude −98.074 to −97.527, which covers Austin, Pflugerville, Round Rock (south), Cedar Park, Leander (south), Lakeway, Bee Cave, Buda and Manor.
 - **Out of scope:** boutique studios (yoga, barre, Orangetheory, F45, CrossFit) and apartment-complex gyms. They can be added later as more brands in the same format.

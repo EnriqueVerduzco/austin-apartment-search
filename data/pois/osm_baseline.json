@@ -9,6 +9,9 @@
  ],
  "brands": [
   "H-E-B",
+  "Trader Joe's",
+  "Whole Foods Market",
+  "Costco",
   "Crunch Fitness",
   "Planet Fitness",
   "LA Fitness",
@@ -17,7 +20,8 @@
   "24 Hour Fitness",
   "Anytime Fitness",
   "Fitness Connection",
-  "YMCA"
+  "YMCA",
+  "ChargePoint"
  ],
  "pois": [
   {
@@ -986,6 +990,160 @@
    "lat": 30.344787,
    "lng": -97.968273,
    "osm": "relation/14641539",
+   "variant": null
+  },
+  {
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market",
+   "address": "9607 Research Boulevard",
+   "city": "Austin",
+   "zip": "78759",
+   "lat": 30.389143,
+   "lng": -97.741531,
+   "osm": "node/537495439",
+   "variant": null
+  },
+  {
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market",
+   "address": "4301 West William Cannon Drive",
+   "city": "Austin",
+   "zip": "78749",
+   "lat": 30.220187,
+   "lng": -97.841595,
+   "osm": "node/3027557421",
+   "variant": null
+  },
+  {
+   "brand": "Trader Joe's",
+   "name": "Trader Joe's",
+   "address": "9722 Great Hills Trail",
+   "city": "Austin",
+   "zip": "78759",
+   "lat": 30.395413,
+   "lng": -97.75191,
+   "osm": "node/3112822233",
+   "variant": null
+  },
+  {
+   "brand": "Trader Joe's",
+   "name": "Trader Joe's",
+   "address": "211 Walter Seaholm Drive",
+   "city": "Austin",
+   "zip": "78701",
+   "lat": 30.267696,
+   "lng": -97.752664,
+   "osm": "node/3810482243",
+   "variant": null
+  },
+  {
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market",
+   "address": "901 East 5th Street",
+   "city": "Austin",
+   "zip": "78702",
+   "lat": 30.264413,
+   "lng": -97.734144,
+   "osm": "node/8369055426",
+   "variant": null
+  },
+  {
+   "brand": "Costco",
+   "name": "Costco",
+   "address": "10401 Research Boulevard",
+   "city": "Austin",
+   "zip": "78759",
+   "lat": 30.396777,
+   "lng": -97.743604,
+   "osm": "way/72878805",
+   "variant": null
+  },
+  {
+   "brand": "Costco",
+   "name": "Costco",
+   "address": "4601 183A Toll Road",
+   "city": "Cedar Park",
+   "zip": "78613",
+   "lat": 30.527659,
+   "lng": -97.819632,
+   "osm": "way/344620443",
+   "variant": null
+  },
+  {
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market",
+   "address": "525 North Lamar Boulevard",
+   "city": "Austin",
+   "zip": "78703",
+   "lat": 30.270586,
+   "lng": -97.753281,
+   "osm": "way/382559649",
+   "variant": null
+  },
+  {
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market",
+   "address": "12601 Hill Country Boulevard",
+   "city": "Bee Cave",
+   "zip": "78738",
+   "lat": 30.307516,
+   "lng": -97.937708,
+   "osm": "way/383020847",
+   "variant": null
+  },
+  {
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market",
+   "address": "11920 Domain Drive",
+   "city": "Austin",
+   "zip": "78758",
+   "lat": 30.406357,
+   "lng": -97.719972,
+   "osm": "way/383198584",
+   "variant": null
+  },
+  {
+   "brand": "Costco",
+   "name": "Costco",
+   "address": "4301 W William Cannon Drive",
+   "city": "Austin",
+   "zip": "78749",
+   "lat": 30.218804,
+   "lng": -97.84302,
+   "osm": "way/383772811",
+   "variant": null
+  },
+  {
+   "brand": "Trader Joe's",
+   "name": "Trader Joe's",
+   "address": "2805 Bee Caves Road",
+   "city": "Austin",
+   "zip": "78746",
+   "lat": 30.270113,
+   "lng": -97.789871,
+   "osm": "way/456713555",
+   "variant": null
+  },
+  {
+   "brand": "Whole Foods Market",
+   "name": "Whole Foods Market",
+   "address": "5001 183A Toll Road",
+   "city": "Cedar Park",
+   "zip": "78613",
+   "lat": 30.535855,
+   "lng": -97.817707,
+   "osm": "way/555259415",
+   "variant": null
+  },
+  {
+   "brand": "Costco",
+   "name": "Costco",
+   "address": "1901 Kelly Lane",
+   "city": "Pflugerville",
+   "zip": "78660",
+   "lat": 30.469896,
+   "lng": -97.591545,
+   "osm": "way/894125493",
    "variant": null
   }
  ]

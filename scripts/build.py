@@ -65,6 +65,10 @@ def main():
     import merge_checks
     merge_checks.main()
     ar = json.loads((SRC / "apartmentratings.json").read_text())
+    import overrides
+    fixed = overrides.apply(ar["properties"])  # hand-checked corrections for wrong scraped coordinates
+    if fixed:
+        print(f"{fixed} property locations corrected from data/sources/location_overrides.json")
     scraped_at = ar["scrapedAt"]
     out = {}
     for p in ar["properties"]:
@@ -130,6 +134,13 @@ def main():
     cm = SRC / "commute.json"
     commute = json.loads(cm.read_text()) if cm.exists() else {"properties": {}}
 
+    # Google Maps rating + review count (scripts/ratings.py -> data/sources/google_ratings.json); None if not found.
+    gr = SRC / "google_ratings.json"
+    google = json.loads(gr.read_text()) if gr.exists() else {}
+    for a in out.values():
+        g = google.get(a["id"])
+        a["google"] = {k: g[k] for k in ("rating", "count", "url", "match", "googleName", "checkedAt") if k in g} if g else None
+
     rs = SRC / "restrictions.json"
     restrictions = json.loads(rs.read_text()) if rs.exists() else {}
     for a in out.values():
@@ -180,14 +191,15 @@ def main():
     import csv
     with open(ROOT / "data" / "apartments.csv", "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["name", "grade", "epiq", "stars", "reviews", "address", "zip", "1bd1ba_from", "1bd1ba_to",
+        w.writerow(["name", "grade", "epiq", "stars", "reviews", "google_rating", "google_reviews", "address", "zip", "1bd1ba_from", "1bd1ba_to",
                     "price_source", "sqft_min", "sqft_max", "age_restricted", "income_restricted",
                     "price_note", "effective_rent", "required_fees", "parking_2_cars", "utilities_est",
                     "total_monthly", "total_incomplete", "nearest_heb_mi", "nearest_major_gym", "special", "website", "floor_plans_url",
                     "apartmentratings_url", "phone", "lat", "lng"])
         for a in rows:
             one = a["verified"] if a["priceSource"] == "website" else a["oneBedOneBath"] or {}
-            w.writerow([a["name"], a["grade"], a["epiq"], a["stars"], a["reviews"], a["address"], a["zip"],
+            w.writerow([a["name"], a["grade"], a["epiq"], a["stars"], a["reviews"],
+                        (a["google"] or {}).get("rating", ""), (a["google"] or {}).get("count", ""), a["address"], a["zip"],
                         a["price"] or "", one.get("max") or "", a["priceSource"] or "",
                         one.get("sqftMin") or "", one.get("sqftMax") or "",
                         a["restriction"].get("age", ""), a["restriction"].get("income", ""),
