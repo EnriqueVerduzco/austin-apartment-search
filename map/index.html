@@ -60,7 +60,7 @@
   .btnlink.save-btn.on { background:#fef3c7; border-color:#fcd34d; }
   .pin.saved { background:#b45309; }
   .note-line { color:var(--ink2); font-style:italic; margin-top:2px; }
-  .note-box { width:100%; margin-top:8px; font:inherit; font-size:13px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  .note-box { width:100%; margin-top:0; font:inherit; font-size:13px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; resize:vertical; }
   .conf { display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:999px; white-space:nowrap; }
   .conf.c0 { background:#dcfce7; color:#166534; } .conf.c1 { background:#e0e7ff; color:#3730a3; } .conf.c2 { background:#fef3c7; color:#92400e; }
   #banner { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 12px; background:#eef2ff; border-bottom:1px solid #c7d2fe; font-size:13px; flex:none; }
@@ -77,7 +77,7 @@
   table.cmp thead th { position:sticky; top:0; background:#fff; z-index:2; font-weight:700; }
   table.cmp td:first-child, table.cmp th:first-child { position:sticky; left:0; background:#fff; z-index:1; color:var(--mute); font-size:12px; font-weight:600; min-width:110px; }
   table.cmp td.best { background:#f0fdf4; font-weight:750; color:#166534; }
-  #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:rgba(28,25,23,.92); color:#fff; padding:9px 16px; border-radius:999px; font-size:13px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:3500; }
+  #toast { position:fixed; left:50%; bottom:28px; width:max-content; max-width:calc(100vw - 32px); text-align:center; transform:translateX(-50%) translateY(20px); background:rgba(28,25,23,.92); color:#fff; padding:9px 16px; border-radius:999px; font-size:13px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:3500; }
   #toast.show { opacity:1; transform:translateX(-50%); }
   .cluster { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-width:46px; padding:4px 9px; background:var(--accent); color:#fff; border-radius:14px; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.4); transform:translate(-50%,-50%); line-height:1.15; cursor:pointer; }
   .cluster b { font-size:14px; } .cluster small { font-size:10px; font-weight:600; opacity:.92; white-space:nowrap; }
@@ -155,7 +155,7 @@
   /* ---------- popup ---------- */
   .leaflet-popup-content { margin:0; width:340px !important; max-height:min(62vh, 560px); overflow-y:auto; overscroll-behavior:contain; font-size:13px; }
   .leaflet-popup-content-wrapper { border-radius:12px; padding:0; overflow:hidden; }
-  .pop .hd { padding:14px 16px 10px; border-bottom:1px solid var(--line); position:sticky; top:0; background:#fff; z-index:1; }
+  .pop .hd { padding:14px 16px 10px; border-bottom:1px solid var(--line); background:#fff; }
   .pop h3 { margin:0 0 2px; font-size:16px; }
   .pop .sec { padding:10px 16px; border-bottom:1px solid var(--line); }
   .pop .sec:last-child { border-bottom:0; }
@@ -583,8 +583,8 @@ function popup(a) {
       ${a.google?.match === 'probable' ? `<div class="tiny mute">Google lists this as "${a.google.googleName || a.name}"</div>` : ''}
       <div>${confPill(a)} ${tags}</div>
       <div style="margin-top:8px"><button class="btnlink save-btn ${saved.has(a.id) ? 'on' : ''}" data-id="${a.id}" type="button" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? '★ Saved' : '☆ Save'}</button>${a.website ? `<a class="btnlink primary" href="${a.website}" target="_blank" rel="noopener">Website ↗</a>` : ''}${a.floorPlansUrl && a.floorPlansUrl !== a.website ? `<a class="btnlink" href="${a.floorPlansUrl}" target="_blank" rel="noopener">Floor plans ↗</a>` : ''}<a class="btnlink" href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lng}" target="_blank" rel="noopener">Directions ↗</a>${a.phone ? `<a class="btnlink" href="tel:${a.phone}">${a.phone.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3')}</a>` : ''}</div>
-      <div class="note-wrap" data-id="${a.id}" ${saved.has(a.id) ? '' : 'hidden'}><textarea class="note-box" data-id="${a.id}" rows="2" maxlength="500" placeholder="Your note (stays on this device)">${esc(SL.notes[a.id] || '')}</textarea></div>
     </div>
+    <div class="sec note-wrap" data-id="${a.id}" ${saved.has(a.id) ? '' : 'hidden'}><h4>My note</h4><textarea class="note-box" data-id="${a.id}" rows="2" maxlength="500" placeholder="Your note (stays on this device)">${esc(SL.notes[a.id] || '')}</textarea></div>
     ${sureSection(a)}
     ${a.price == null ? `<div class="sec"><b>No 1 bed / 1 bath price listed.</b>${a.verified?.note ? `<div class="small mute">${a.verified.note}</div>` : ''}</div>` : `
     <div class="sec">
@@ -660,7 +660,7 @@ const showPopup = id => { const m = markers[id]; if (m && m._map) m.openPopup();
 function drawPins(r, keepPopup) {
   redrawing = true;
   layer.clearLayers();
-  const mh = Math.max(220, Math.round(map.getSize().y * (isMobile() ? 0.55 : 0.62))), full = zmode().full;
+  const mh = Math.max(220, Math.round(map.getSize().y * (isMobile() ? 0.55 : 0.8))), full = zmode().full;
   for (const a of r) {
     const v = amount(a);
     const m = L.marker([a.lat, a.lng], { price: v, icon: pinIcon(a, full) });
@@ -854,11 +854,35 @@ function applyHash() {
   $('grades').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', state.grades.has(c.dataset.k)));
   $('amen').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', state.amen.has(c.dataset.k)));
   if (p.has('only')) { const ids = new Set(p.get('only').split(',').filter(id => A.some(a => a.id === id))); if (ids.size) state.onlyIds = ids; }
+  const v = (p.get('v') || '').split(',').map(Number);
+  if (v.length === 3 && v.every(Number.isFinite) && v[2] >= 8 && v[2] <= 19) map.setView([v[0], v[1]], v[2], { animate: false });
+  const sel = p.get('sel'); if (sel && A.some(a => a.id === sel)) pendingSel = sel;
+}
+let pendingSel = null;
+// Copy text to the clipboard. The modern API needs permission and a focused page; the textarea fallback works from any click.
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+  try {
+    const t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy'); t.remove();
+    if (ok) return true;
+  } catch (_) {}
+  return false;
+}
+// The link keeps your filters, and also the map view and the open apartment, so it is useful even with no filters set.
+function shareUrl() {
+  const p = new URLSearchParams(hashString()), c = map.getCenter();
+  p.set('v', `${c.lat.toFixed(4)},${c.lng.toFixed(4)},${map.getZoom()}`);
+  if (openId && markers[openId]) p.set('sel', openId);
+  return location.href.split('#')[0] + '#' + p.toString();
 }
 $('shareBtn').onclick = async () => {
-  syncHash();
-  try { await navigator.clipboard.writeText(location.href); toast(state.savedOnly ? 'Link to your shortlist copied (notes are not shared)' : 'Link copied'); }
-  catch (_) { prompt('Copy this link:', location.href); }
+  const url = shareUrl(), btn = $('shareBtn'), label = btn.textContent;
+  const ok = await copyText(url);
+  if (ok) { btn.textContent = 'Copied ✓'; setTimeout(() => { btn.textContent = label; }, 1800); toast(state.savedOnly ? 'Link to your shortlist copied (notes are not shared)' : `Link copied: ${lastR.length} apartments`); }
+  else { toast('Could not copy automatically - select the link and copy it'); prompt('Copy this link:', url); }
 };
 
 // ---------- compare ----------
@@ -922,6 +946,7 @@ document.querySelectorAll('details.group[data-g]').forEach(d => { /* open sectio
 drawPois();
 render();
 document.querySelectorAll('details.group[data-g]').forEach(d => { if (+d.querySelector('.badge').textContent > 0) d.open = true; });
+if (pendingSel) { const id = pendingSel; pendingSel = null; if (markers[id]) { openId = id; select(id, true); } }
 </script>
 </body>
 </html>
