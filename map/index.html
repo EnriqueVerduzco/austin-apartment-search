@@ -41,7 +41,10 @@
   .resultline { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:12px; color:var(--ink2); }
   .linkbtn { background:none; border:0; color:var(--accent); font:inherit; font-size:12px; font-weight:600; cursor:pointer; padding:4px 0; }
   button.primary { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 14px; font:inherit; font-weight:700; cursor:pointer; }
-  .sheet-head, .sheet-foot, #topbar { display:none; }
+  .sheet-head, .sheet-foot { display:none; }
+  #topbar { display:flex; gap:8px; padding:8px 10px; background:var(--panel); border-bottom:1px solid var(--line); flex:none; align-items:center; }
+  #topbar input { flex:1; max-width:440px; }
+  #openFilters { display:none; }
   :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .chip:focus-visible, .seg button:focus-visible { outline-offset:0; }
   .empty { padding:28px 20px; text-align:center; color:var(--ink2); }
@@ -51,8 +54,8 @@
   button.chip { font:inherit; line-height:inherit; }
   .toolrow { display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap; }
   .toolrow .linkbtn { padding:4px 0; }
-  .chip.on#savedChip, #savedBtn.on { background:#b45309; border-color:#b45309; color:#fff; }
-  #savedBtn { background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:9px 12px; font:inherit; font-weight:700; cursor:pointer; display:none; }
+  #savedBtn.on { background:#b45309; border-color:#b45309; color:#fff; }
+  #savedBtn { background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:9px 12px; font:inherit; font-weight:700; cursor:pointer; }
   .star { border:0; background:none; cursor:pointer; font-size:20px; line-height:1; padding:0 4px; color:#8a837d; min-width:32px; }
   .star.on, .btnlink.save-btn.on { color:#b45309; }
   .btnlink.save-btn { cursor:pointer; font-family:inherit; }
@@ -123,7 +126,6 @@
   #activebar { display:flex; align-items:center; gap:8px; padding:6px 12px; border-bottom:1px solid var(--line); flex:none; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
   #activebar::-webkit-scrollbar { display:none; }
   #fchips { display:flex; gap:6px; align-items:center; }
-  #inView { flex:none; }
   .fchip { border:1px solid #99f6e4; background:var(--accent-soft); color:#115e59; border-radius:999px; padding:4px 8px 4px 11px; font:inherit; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; flex:none; }
   .fchip::after { content:' ✕'; font-size:10px; opacity:.7; }
   .fchip:hover { background:#99f6e4; }
@@ -135,6 +137,20 @@
   .c-top { display:grid; grid-template-columns:auto 1fr auto; gap:0 6px; align-items:start; }
   .c-title { min-width:0; }
   .c-price { text-align:right; }
+  .c-line { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; font-size:13px; color:var(--ink2); }
+  .c-line .grade { margin-right:-6px; }
+  .warn { color:var(--warn); font-weight:600; }
+  .drow { display:flex; justify-content:space-between; gap:12px; }
+  .menu { display:inline-block; }
+  .menu > summary { cursor:pointer; list-style:none; color:var(--accent); font-size:12px; font-weight:600; padding:4px 0; }
+  .menu > summary::-webkit-details-marker { display:none; }
+  .menu-body { display:grid; justify-items:start; gap:0; margin-top:2px; padding:4px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .gbody.nested { padding:0; gap:0; }
+  .gbody.nested > details.group:last-child { border-bottom:0; }
+  .gbody.nested > details.group > summary { padding-left:24px; }
+  .gbody.nested > details.group > .gbody { padding-left:24px; }
+  #areaBtn { position:absolute; top:46px; left:50%; transform:translateX(-50%); z-index:650; background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:8px 16px; font:inherit; font-weight:700; font-size:13px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  .legend .seg { display:inline-flex; } .legend .seg button { padding:2px 8px; font-size:11px; }
   .c-rates { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--ink2); align-items:center; }
   .c-rates .lbl { color:var(--mute); }
   .c-rates .grade { margin-right:4px; }
@@ -221,16 +237,15 @@
     .sheet-head .x { border:0; background:var(--soft); width:36px; height:36px; border-radius:50%; font-size:22px; line-height:1; cursor:pointer; }
     .sheet-foot { display:flex; gap:10px; position:sticky; bottom:0; z-index:5; background:var(--panel); padding:10px 16px; padding-bottom:calc(10px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
     .sheet-foot button { flex:1; padding:13px; font-size:15px; }
-    .brand #q { display:none; }
     .brand h1 { font-size:15px; }
     details.group > summary { padding:14px 16px; }
     /* list becomes a bottom sheet of cards */
     #drawer { position:absolute; left:0; right:0; bottom:0; height:55%; z-index:900; border-radius:14px 14px 0 0; box-shadow:0 -2px 14px rgba(0,0,0,.18); padding-bottom:env(safe-area-inset-bottom); }
-    #drawer[data-snap=peek] { height:calc(54px + 46px + 150px + env(safe-area-inset-bottom)); }
+    #drawer[data-snap=peek] { height:calc(54px + 170px + env(safe-area-inset-bottom)); }
     #drawer[data-snap=half] { height:55%; }
     #drawer[data-snap=full] { height:90%; }
     #drawer.collapsed { height:calc(54px + env(safe-area-inset-bottom)); }
-    body[data-snap=peek] .legend { bottom:calc(264px + env(safe-area-inset-bottom)); }
+    body[data-snap=peek] .legend { bottom:calc(236px + env(safe-area-inset-bottom)); }
     body[data-snap=half] .legend, body[data-snap=full] .legend { display:none; }
     #dhead { padding:10px 12px; min-height:54px; position:relative; }
     #dhead::before { content:''; position:absolute; top:5px; left:50%; width:36px; height:4px; margin-left:-18px; border-radius:2px; background:var(--line); }
@@ -257,28 +272,23 @@
     <div class="brand">
       <h1>Austin apartment search</h1>
       <p>1 bed / 1 bath · rated B- or better · Updated <span id="asof"></span></p>
-      <input id="q" type="search" placeholder="Search name, address or ZIP" aria-label="Search by name, address or ZIP">
-      <div class="resultline"><span><b id="n2"></b></span><button class="linkbtn" id="reset" type="button">Reset</button></div>
-      <div class="toolrow"><button class="chip" id="savedChip" type="button">★ Saved <span id="savedN">0</span></button><button class="linkbtn" id="cmpBtn" type="button" hidden>Compare</button><button class="linkbtn" id="shareBtn" type="button">Copy link</button><button class="linkbtn" id="exportBtn" type="button" hidden>Copy shortlist</button></div>
+      <div class="resultline"><button class="linkbtn" id="reset" type="button">Reset all filters</button></div>
+      <div class="toolrow"><button class="linkbtn" id="shareBtn" type="button">Copy link</button>
+        <details class="menu" id="slMenu" hidden><summary>★ Shortlist ▾</summary>
+          <div class="menu-body"><button class="linkbtn" id="cmpBtn" type="button" hidden>Compare saved</button><button class="linkbtn" id="exportBtn" type="button">Copy as text</button></div>
+        </details></div>
     </div>
 
     <details class="group" open data-g="budget">
       <summary><h2>Budget</h2><span class="badge"></span></summary>
       <div class="gbody">
-        <label class="f">Compare prices by
-          <div class="seg" id="basis">
-            <button data-v="total" class="on" title="Rent after specials, plus required fees, parking and estimated utilities">Monthly total</button>
-            <button data-v="effective" title="Rent after move-in specials">After specials</button>
-            <button data-v="base" title="The advertised rent">Base rent</button>
-          </div>
-        </label>
-        <label class="f"><span id="budgetLabel">Max monthly total</span>
+        <label class="f"><span id="budgetLabel">Max monthly cost <span class="tiny mute">(rent, fees, parking, utilities)</span></span>
           <div class="row"><input id="pmin" type="number" inputmode="numeric" step="50" placeholder="Min $"><input id="pmax" type="number" inputmode="numeric" step="50" placeholder="Max $"></div>
           <input id="pmaxRange" type="range" min="600" max="3500" step="50" aria-label="Maximum price slider"><span class="rangeout" id="pmaxOut"></span>
         </label>
         <div class="chips">
-          <span class="chip" id="onlySpecial">Move-in special</span>
-          <span class="chip" id="onlyComplete">All costs known</span>
+          <span class="chip" id="onlySpecial">Has a move-in deal</span>
+          <span class="chip" id="onlyComplete">Costs fully known</span>
         </div>
         <details class="more info"><summary>How the monthly total works</summary><div class="tiny" id="assumptions"></div></details>
       </div>
@@ -294,6 +304,9 @@
       </div>
     </details>
 
+    <details class="group" data-g="more">
+    <summary><h2>More filters</h2><span class="badge"></span></summary>
+    <div class="gbody nested">
     <details class="group" data-g="rating">
       <summary><h2>Ratings</h2><span class="badge"></span></summary>
       <div class="gbody">
@@ -356,32 +369,34 @@
     </details>
 
     <details class="group" data-g="home">
-      <summary><h2>More filters</h2><span class="badge"></span></summary>
+      <summary><h2>Home &amp; listing</h2><span class="badge"></span></summary>
       <div class="gbody">
         <label class="f">Must have
           <div class="chips" id="amen"></div>
         </label>
         <label class="f">Min sq ft <input id="sqft" type="number" inputmode="numeric" step="50" placeholder="Any"></label>
         <div class="chips">
-          <span class="chip" id="onlyVerified">Price checked on property site</span>
-          <span class="chip on" id="hideAge">Hide 55+ and student housing</span>
-          <span class="chip on" id="hideNoPrice">Hide listings with no price</span>
+          <span class="chip" id="onlyVerified">Verified prices only</span>
+          <span class="chip on" id="hideAge">Hide senior &amp; student housing</span>
+          <span class="chip on" id="hideNoPrice">Hide listings without a price</span>
         </div>
       </div>
     </details>
 
+    </div></details>
     <div class="sheet-foot"><button class="primary" id="applyFilters" type="button">Show apartments</button></div>
   </aside>
 
   <main>
     <div id="topbar">
       <button class="primary" id="openFilters" type="button" aria-controls="filters">☰ Filters <span class="badge" id="fbadge"></span></button>
-      <input id="q2" type="search" placeholder="Search apartments" aria-label="Search by name, address or ZIP">
-      <button id="savedBtn" type="button" aria-label="Show only saved apartments">★ <span id="savedN2">0</span></button>
+      <input id="q" type="search" placeholder="Search apartments" aria-label="Search by name, address or ZIP">
+      <button id="savedBtn" type="button" aria-label="Show only saved apartments" title="Show only my saved apartments">★ <span id="savedN2">0</span></button>
     </div>
     <div id="banner" hidden><span id="bannerText"></span><span><button class="linkbtn" id="bannerSave" type="button">Save all</button><button class="linkbtn" id="bannerClear" type="button">Show all</button></span></div>
     <div id="mapwrap">
       <div id="map"></div>
+      <button id="areaBtn" type="button" hidden>Search this area</button>
       <div id="zoomhint">Zoom in to see stores and gyms</div>
       <div class="legend" id="legend"></div>
     </div>
@@ -405,7 +420,7 @@
         <button id="cmpHead" type="button" hidden>Compare</button>
         <button id="toggle" aria-expanded="true">▾ Hide list</button>
       </div>
-      <div id="activebar"><button class="chip" id="inView" type="button" aria-pressed="false" title="Only list apartments inside the current map view">▣ Only in map view</button><span id="fchips"></span></div>
+      <div id="activebar" hidden><span id="fchips"></span></div>
       <div id="list" aria-busy="true"><div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div></div>
     </section>
   </main>
@@ -448,7 +463,7 @@ const myGym = a => { let best = null; for (const b of myGyms) { const n = a.near
 const $ = id => document.getElementById(id);
 const money = n => n == null ? '—' : '$' + Math.round(n).toLocaleString();
 const AMEN = { 'pet-friendly':'Pets', 'washer-dryer':'In-unit W/D', 'pool':'Pool', 'gym':'Gym', 'garage':'Garage', 'controlled-access':'Gated', 'balcony':'Balcony', 'hardwood-floors':'Hardwood' };
-const state = { basis:'total', grades:new Set(), amen:new Set(), onlySpecial:false, onlyComplete:false, onlyVerified:false, hideAge:true, hideNoPrice:true, sel:null, savedOnly:false, onlyIds:null, inView:false, pinFill:'price' };
+const state = { basis:'total', pinBy:'price', grades:new Set(), amen:new Set(), onlySpecial:false, onlyComplete:false, onlyVerified:false, hideAge:true, hideNoPrice:true, sel:null, savedOnly:false, onlyIds:null, inView:false };
 
 // ---------- shortlist (saved in this browser only) ----------
 const esc = x => String(x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -469,7 +484,6 @@ const commuteClass = m => m == null ? '' : m <= 20 ? 'c-good' : m <= 30 ? 'c-ok'
 const commuteColor = m => m == null ? '#a8a29e' : m <= 20 ? 'var(--good)' : m <= 30 ? 'var(--ok)' : 'var(--bad)';
 const hasSpecial = a => C(a).effectiveRent != null && a.price != null && C(a).effectiveRent < a.price;
 const restrictTags = a => [a.restriction?.age, a.restriction?.student ? 'Student housing' : null, a.restriction?.income === 'all' ? 'Income-restricted' : a.restriction?.income === 'some' ? 'Some income-restricted units' : null].filter(Boolean);
-const BASIS_LABEL = { total:'Max monthly total', effective:'Max rent after specials', base:'Max base rent' };
 
 // ---------- sidebar setup ----------
 { const d = A[0]?.sources[0]?.checkedAt; $('asof').textContent = d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
@@ -482,14 +496,8 @@ document.querySelectorAll('#minGrade button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#minGrade button').forEach(x => x.classList.toggle('on', x === b));
   render();
 });
-for (const k of ['onlySpecial', 'onlyComplete', 'onlyVerified', 'hideAge', 'hideNoPrice', 'inView'])
+for (const k of ['onlySpecial', 'onlyComplete', 'onlyVerified', 'hideAge', 'hideNoPrice'])
   $(k).onclick = e => { state[k] = !state[k]; e.currentTarget.classList.toggle('on', state[k]); render(); };
-document.querySelectorAll('#basis button').forEach(b => b.onclick = () => {
-  state.basis = b.dataset.v;
-  document.querySelectorAll('#basis button').forEach(x => x.classList.toggle('on', x === b));
-  $('budgetLabel').textContent = BASIS_LABEL[state.basis];
-  render();
-});
 function chip(parent, text, fn, key) { const c = document.createElement('span'); c.className = 'chip'; c.textContent = text; if (key !== undefined) c.dataset.k = key; c.onclick = () => { fn(); c.classList.toggle('on'); render(); }; parent.appendChild(c); }
 function toggle(set, v) { set.has(v) ? set.delete(v) : set.add(v); }
 for (const b of GYM_BRANDS) {
@@ -511,8 +519,6 @@ if (!PD.pois.length) $('nearGroup').style.display = 'none';
 if (!A.some(a => a.google)) $('gRow').style.display = 'none';
 ['q', 'pmin', 'pmax', 'stars', 'minReviews', 'sqft', 'sort', 'maxCommute', 'grocWithin', 'gymWithin', 'evWithin', 'gstars', 'gReviews'].forEach(id => $(id).addEventListener('input', render));
 $('reset').onclick = e => { e.preventDefault(); try { localStorage.removeItem('listCollapsed'); } catch (_) {} history.replaceState(null, '', location.pathname + location.search); location.reload(); };
-$('q2').addEventListener('input', () => { $('q').value = $('q2').value; render(); });
-$('q').addEventListener('input', () => { $('q2').value = $('q').value; });
 if (!DEST) $('commuteGroup').style.display = 'none';
 const U = Object.values(CC.utilities || {});
 $('assumptions').innerHTML = `Rent after move-in specials + required fees + parking for ${CC.cars} cars + estimated utilities (${U.map(u => `${u.label.split(' (')[0].toLowerCase()} $${u.amount}`).join(', ')}). A utility is left out when the property already charges for it.${DEST ? ' Drive times are estimates for a typical weekday, with no tolls.' : ''}`;
@@ -688,8 +694,8 @@ function sureSection(a) {
 
 const pinIcon = (a, full = zmode().full) => {
   const v = amount(a), sv = saved.has(a.id), t = v == null ? a.grade : full ? money(v) : '$' + (v / 1000).toFixed(1) + 'k';
-  const f = state.pinFill === 'price' && v != null && BAND.lo != null ? BAND_COL[v <= BAND.lo ? 0 : v <= BAND.hi ? 1 : 2] : '';
-  return L.divIcon({ className: '', html: `<span class="pin ${v == null ? 'noprice' : ''} ${full ? '' : 'mini'} ${commuteClass(am(a))} ${state.sel === a.id ? 'sel' : ''} ${sv ? 'saved' : ''}" ${f ? `style="--pf:${f}"` : ''}>${sv ? '★ ' : ''}${t}</span>` });
+  const f = state.pinBy === 'commute' ? (am(a) != null ? commuteColor(am(a)) : '') : v != null && BAND.lo != null ? BAND_COL[v <= BAND.lo ? 0 : v <= BAND.hi ? 1 : 2] : '';
+  return L.divIcon({ className: '', html: `<span class="pin ${v == null ? 'noprice' : ''} ${full ? '' : 'mini'} ${state.sel === a.id ? 'sel' : ''} ${sv ? 'saved' : ''}" ${f ? `style="--pf:${f}"` : ''}>${sv ? '★ ' : ''}${t}</span>` });
 };
 const showPopup = id => { const m = markers[id]; if (m && m._map) m.openPopup(); };
 function drawPins(r, keepPopup) {
@@ -718,10 +724,11 @@ function activeFilters() {
     rating: n([state.minGrade, state.grades.size, v('stars'), v('minReviews'), v('gstars'), v('gReviews')]),
     near: n([v('grocWithin'), v('gymWithin'), v('evWithin')]),
     home: n([state.amen.size, v('sqft'), state.onlyVerified, !state.hideAge, !state.hideNoPrice]) };
-  const total = Object.values(g).reduce((x, y) => x + y, 0) + ($('q').value.trim() ? 1 : 0);
+  g.more = g.rating + g.near + g.home;
+  const total = (g.budget + g.commute + g.more) + ($('q').value.trim() ? 1 : 0);
   document.querySelectorAll('details.group[data-g]').forEach(d => { const b = d.querySelector('.badge'), c = g[d.dataset.g] || 0; b.textContent = c; b.classList.toggle('on', c > 0); });
   $('fbadge').textContent = total; $('fbadge').classList.toggle('on', total > 0);
-  $('reset').style.visibility = total ? 'visible' : 'hidden';
+  $('reset').closest('.resultline').hidden = !total;
 }
 
 // Cards, active-filter chips, legend, map<->list linking
@@ -732,14 +739,18 @@ function computeBands(r) {
   BAND = v.length >= 6 ? { lo: v[Math.floor(v.length / 3)], hi: v[Math.floor(v.length * 2 / 3)] } : { lo: null, hi: null };
   if (BAND.lo === BAND.hi) BAND = { lo: null, hi: null };
 }
+let legendOpen = !isMobile();
 function drawLegend() {
-  const rows = [], on = state.pinFill === 'price' && BAND.lo != null;
-  if (DEST) rows.push(`<span class="lg"><b>Outline = morning drive</b><span><i style="background:var(--good)"></i>≤ 20 min</span><span><i style="background:var(--ok)"></i>21–30</span><span><i style="background:var(--bad)"></i>&gt; 30</span></span>`);
-  rows.push(`<span class="lg"><button class="linkbtn" id="fillBtn" type="button" aria-pressed="${state.pinFill === 'price'}" title="Tint each pin by how its price ranks among the apartments shown">${state.pinFill === 'price' ? 'Fill = price' : 'Tint pins by price'}</button>${on ? `<span><i style="background:${BAND_COL[0]}"></i>≤ ${money(BAND.lo)}</span><span><i style="background:${BAND_COL[1]}"></i>≤ ${money(BAND.hi)}</span><span><i style="background:${BAND_COL[2]}"></i>higher</span>` : ''}</span>`);
-  $('legend').innerHTML = rows.join('');
+  const by = state.pinBy, key = by === 'commute'
+    ? `<span><i style="background:var(--good)"></i>≤ 20 min</span><span><i style="background:var(--ok)"></i>21–30</span><span><i style="background:var(--bad)"></i>&gt; 30</span>`
+    : BAND.lo != null ? `<span><i style="background:${BAND_COL[0]}"></i>≤ ${money(BAND.lo)}</span><span><i style="background:${BAND_COL[1]}"></i>≤ ${money(BAND.hi)}</span><span><i style="background:${BAND_COL[2]}"></i>higher</span>` : '';
+  $('legend').innerHTML = `<button class="linkbtn" id="lgToggle" type="button" aria-expanded="${legendOpen}">Pin colors ${legendOpen ? '▾' : '▸'}</button>` + (legendOpen ? `<div class="lg">${DEST ? `<span class="seg" id="pinBy"><button type="button" data-v="price" class="${by === 'price' ? 'on' : ''}">Price</button><button type="button" data-v="commute" class="${by === 'commute' ? 'on' : ''}">Commute</button></span>` : '<b>Price</b>'}${key}</div>` : '');
 }
 L.DomEvent.disableClickPropagation($('legend'));
-$('legend').addEventListener('click', e => { if (e.target.closest('#fillBtn')) { state.pinFill = state.pinFill === 'price' ? 'plain' : 'price'; render(true); } });
+$('legend').addEventListener('click', e => {
+  if (e.target.closest('#lgToggle')) { legendOpen = !legendOpen; drawLegend(); return; }
+  const b = e.target.closest('#pinBy button'); if (b) { state.pinBy = b.dataset.v; render(true); }
+});
 
 // Sliders mirror the number / select controls so the URL hash and filters keep one source of truth
 function syncControls() {
@@ -755,13 +766,13 @@ function chipItems() {
   const out = [], v = id => $(id).value, add = (label, clear) => out.push({ label, clear });
   const sel0 = id => () => { $(id).value = '0'; };
   const flag = (k, off) => () => { state[k] = off; $(k).classList.toggle('on', off); };
-  const bl = { total: 'total', effective: 'after specials', base: 'base rent' }[state.basis];
+  const bl = 'a month';
   const q = $('q').value.trim();
-  if (q) add(`“${q.slice(0, 24)}”`, () => { $('q').value = ''; $('q2').value = ''; });
+  if (q) add(`“${q.slice(0, 24)}”`, () => { $('q').value = ''; });
   const pmin = +v('pmin') || 0, pmax = +v('pmax') || 0;
   if (pmin || pmax) add(pmin && pmax ? `${money(pmin)}–${money(pmax)} ${bl}` : pmax ? `≤ ${money(pmax)} ${bl}` : `≥ ${money(pmin)} ${bl}`, () => { $('pmin').value = ''; $('pmax').value = ''; });
-  if (state.onlySpecial) add('Move-in special', flag('onlySpecial', false));
-  if (state.onlyComplete) add('All costs known', flag('onlyComplete', false));
+  if (state.onlySpecial) add('Has a move-in deal', flag('onlySpecial', false));
+  if (state.onlyComplete) add('Costs fully known', flag('onlyComplete', false));
   if (+v('maxCommute')) add(`≤ ${v('maxCommute')} min drive`, sel0('maxCommute'));
   if (state.grades.size) add(`Grades ${[...state.grades].join(', ')}`, () => { state.grades.clear(); document.querySelectorAll('#grades .chip').forEach(c => c.classList.remove('on')); });
   else if (state.minGrade) add(`Grade ${state.minGrade}+`, () => { state.minGrade = ''; document.querySelectorAll('#minGrade button').forEach(x => x.classList.toggle('on', x.dataset.v === '')); });
@@ -774,9 +785,10 @@ function chipItems() {
   if (+v('evWithin')) add(+v('evWithin') <= 0.1 ? 'EV charger on-site' : `EV charger ≤ ${v('evWithin')} mi`, sel0('evWithin'));
   if (+v('sqft')) add(`≥ ${v('sqft')} sq ft`, () => { $('sqft').value = ''; });
   for (const k of state.amen) add(AMEN[k] || k, () => { state.amen.delete(k); document.querySelectorAll(`#amen .chip[data-k="${k}"]`).forEach(c => c.classList.remove('on')); });
-  if (state.onlyVerified) add('Price checked on site', flag('onlyVerified', false));
-  if (!state.hideAge) add('Including 55+ / student', flag('hideAge', true));
+  if (state.onlyVerified) add('Verified prices only', flag('onlyVerified', false));
+  if (!state.hideAge) add('Including senior / student', flag('hideAge', true));
   if (!state.hideNoPrice) add('Including unpriced', flag('hideNoPrice', true));
+  if (state.inView) add('Map area only', () => { state.inView = false; });
   if (state.savedOnly) add('Saved only', () => { state.savedOnly = false; });
   return out;
 }
@@ -785,7 +797,8 @@ const chipsHtml = items => items.map((c, i) => `<button class="fchip" type="butt
 function drawChips() {
   lastChips = chipItems();
   $('fchips').innerHTML = chipsHtml(lastChips) + (lastChips.length > 1 ? '<button class="linkbtn fclear" type="button" id="clearAll">Clear all</button>' : '');
-  $('inView').classList.toggle('on', state.inView); $('inView').setAttribute('aria-pressed', state.inView);
+  $('activebar').hidden = !lastChips.length;
+  if (state.inView) $('areaBtn').hidden = true;
 }
 document.addEventListener('click', e => {
   if (e.target.closest('#clearAll')) { $('reset').click(); return; }
@@ -793,34 +806,34 @@ document.addEventListener('click', e => {
   const it = lastChips[+b.dataset.i]; if (it) { it.clear(); render(); }
 });
 
-// ---------- cards ----------
-const confIcon = a => { const lv = sure(a).level, [t, , tip] = CONF[lv]; const label = t.replace(/^\S+\s/, ''); return `<span class="conf-ic c${lv}" role="img" aria-label="${label}" title="${label}: ${tip}">${['✓', '◐', '!'][lv]}</span>`; };
+// ---------- cards: five things up front, the rest under "Details" ----------
 function cardHtml(a) {
-  const c = C(a), v = amount(a), inc = (c.incomplete || []).length;
+  const c = C(a), v = amount(a), inc = (c.incomplete || []).length, lv = sure(a).level;
   const fp = a.price == null ? '—' : [c.rentIncludesFees ? 'incl.' : c.feesKnown ? money(c.feesTotal) : '?', c.parking == null ? '?' : money(c.parking)].join(' + ');
-  const tags = [hasSpecial(a) ? `<span class="tag special">${esc((c.special?.text || a.specials[0] || 'Special').slice(0, 48))}${(c.special?.text || '').length > 48 ? '…' : ''}</span>` : '',
+  const tags = [hasSpecial(a) ? `<span class="tag special">${esc((c.special?.text || a.specials[0] || 'Special').slice(0, 40))}${(c.special?.text || '').length > 40 ? '…' : ''}</span>` : '',
                 ...restrictTags(a).map(t => `<span class="tag restrict">${t}</span>`)].join('');
-  const sub = state.basis === 'total' ? (v != null ? (inc ? 'missing: ' + c.incomplete.join(', ') : 'per month · estimate') : '') : ({ effective: 'after specials', base: 'base rent' }[state.basis]);
+  const cue = lv === 2 ? `<span class="conf c2" title="${esc(sure(a).items.filter(i => !i.ok).map(i => i.t).join('. '))}">! Call to confirm</span>` : '';
   const near = [groc(a) && `<div><span class="dot" style="background:${PD.brands[groc(a).brand]?.color}"></span>${groc(a).brand} <b>${groc(a).mi}</b> mi</div>`,
     myGym(a) && `<div><span class="dot" style="background:${PD.brands[myGym(a).brand]?.color}"></span>${myGym(a).brand} <b>${myGym(a).mi}</b> mi</div>`,
     HAS_EV && ev(a) && `<div><span class="dot" style="background:${PD.brands.ChargePoint.color}"></span>ChargePoint <b>${evText(ev(a))}</b></div>`].filter(Boolean).join('');
-  const rate = `<span class="grade ${a.grade[0] === 'B' ? 'b' : ''}" title="Grade on ApartmentRatings (score ${a.epiq})">${a.grade}</span><span class="lbl">ApartmentRatings</span>`;
+  const rating = a.google ? `Google ${a.google.rating}★ (${fmtN(a.google.count)})` : `Residents ${a.stars}★ (${a.reviews})`;
+  const row = (k, val) => `<div class="drow"><span class="mute">${k}</span><span class="num">${val}</span></div>`;
   return `<article class="card item ${state.sel === a.id ? 'sel' : ''}" data-id="${a.id}" tabindex="0" aria-label="${esc(a.name)}, ${v != null ? money(v) + ' per month' : 'no price'}. Press Enter to show on map">
     <div class="c-top">
       <button class="star ${saved.has(a.id) ? 'on' : ''}" data-id="${a.id}" type="button" title="Save to shortlist" aria-pressed="${saved.has(a.id)}" aria-label="Save ${esc(a.name)}">${saved.has(a.id) ? '★' : '☆'}</button>
       <div class="c-title"><div class="aname">${a.name}</div><div class="small mute">${a.address} · ${a.zip}</div></div>
-      <div class="c-price"><div class="big num">${money(v)}</div><div class="tiny mute">${confIcon(a)}${sub}</div></div>
+      <div class="c-price"><div class="big num">${money(v)}</div><div class="tiny mute">${v == null ? 'no price listed' : 'per month'}</div>${inc && v != null ? `<div class="tiny warn">+ ${c.incomplete.join(', ')} unknown</div>` : ''}</div>
     </div>
-    <div class="c-rates"><span>${rate}</span><span><span class="lbl">Residents</span> ${a.stars}★ <span class="lbl">(${a.reviews})</span></span>${a.google ? `<span>${a.google.url ? `<a href="${a.google.url}" target="_blank" rel="noopener" title="Rating on Google Maps"><span class="lbl">Google</span> ${a.google.rating}★ (${fmtN(a.google.count)})</a>` : `<span class="lbl">Google</span> ${a.google.rating}★ (${fmtN(a.google.count)})`}</span>` : ''}</div>
-    <div class="c-metrics">
-      <div><span class="k">Drive to work</span><span class="v num">${am(a) != null ? `<span class="dot" style="background:${commuteColor(am(a))}"></span>${am(a)} / ${pm(a)} min` : '—'}</span></div>
-      <div><span class="k">Rent after special</span><span class="v num">${a.price == null ? '—' : hasSpecial(a) ? `<span class="strike">${money(a.price)}</span> ${money(c.effectiveRent)}` : money(a.price)}</span>${a.priceSource && a.priceSource !== 'website' ? '<div class="tiny mute">price from listing site</div>' : ''}</div>
-      <div><span class="k">Fees + parking</span><span class="v num">${fp}</span></div>
-      <div><span class="k">Size</span><span class="v num">${sqftOf(a) ? sqftOf(a) + ' ft²' : '—'}</span></div>
-    </div>
+    <div class="c-line"><span class="grade ${a.grade[0] === 'B' ? 'b' : ''}" title="Grade on ApartmentRatings (score ${a.epiq})">${a.grade}</span><span>${rating}</span>${am(a) != null ? `<span class="num"><span class="dot" style="background:${commuteColor(am(a))}"></span><b>${am(a)}</b> min drive</span>` : ''}</div>
     ${saved.has(a.id) && SL.notes[a.id] ? `<div class="small note-line">📝 ${esc(SL.notes[a.id].slice(0, 80))}</div>` : ''}
-    ${near ? `<details class="cd"><summary>Nearby</summary><div class="small">${near}</div></details>` : ''}
-    <div class="c-foot"><span>${tags}</span>${a.website ? `<a class="btnlink" href="${a.website}" target="_blank" rel="noopener">Website ↗</a>` : ''}</div>
+    ${cue || tags ? `<div class="c-foot">${cue}${tags}</div>` : ''}
+    <details class="cd"><summary>Details</summary><div class="small">
+      ${row('Rent after deals', a.price == null ? '—' : hasSpecial(a) ? `<span class="strike">${money(a.price)}</span> ${money(c.effectiveRent)}` : money(a.price))}${a.priceSource && a.priceSource !== 'website' ? '<div class="tiny mute">price from a listing site</div>' : ''}
+      ${row('Required fees + parking', fp)}${row('Size', sqftOf(a) ? sqftOf(a) + ' ft²' : '—')}${row('Drive home (3–4 PM)', pm(a) != null ? pm(a) + ' min' : '—')}
+      ${row('Residents', `${a.stars}★ (${a.reviews})`)}
+      ${near}
+      ${a.website ? `<div><a class="btnlink" href="${a.website}" target="_blank" rel="noopener">Website ↗</a></div>` : ''}
+    </div></details>
   </article>`;
 }
 
@@ -832,7 +845,7 @@ function render(keep) {
   lastR = r;
   computeBands(r);
   const txt = `${r.length} of ${A.length} apartments`;
-  $('n').textContent = isMobile() ? `${r.length} of ${A.length}` : txt; $('n2').textContent = txt;
+  $('n').textContent = isMobile() ? `${r.length} of ${A.length}` : txt;
   $('applyFilters').textContent = r.length ? `Show ${r.length} apartments` : 'No matches';
   activeFilters();
   updateSavedUI();
@@ -892,6 +905,12 @@ map.on('moveend', () => {
   clearTimeout(moveT);
   moveT = setTimeout(() => { if (openId && markers[openId]?.isPopupOpen()) return; render(); }, 250);
 });
+
+const showArea = () => { if (!state.inView) $('areaBtn').hidden = false; };
+map.on('dragend', showArea);
+map.getContainer().addEventListener('wheel', showArea, { passive: true });
+document.querySelector('.leaflet-control-zoom').addEventListener('click', showArea);
+$('areaBtn').onclick = () => { state.inView = true; $('areaBtn').hidden = true; render(); };
 
 // ---------- list sheet: min / peek / half / full on phones, open / hidden on desktop ----------
 let started = false;
@@ -964,14 +983,15 @@ function toggleSave(id) {
 }
 function updateSavedUI() {
   const k = saved.size;
-  $('savedN').textContent = k; $('savedN2').textContent = k;
-  $('savedChip').classList.toggle('on', state.savedOnly); $('savedBtn').classList.toggle('on', state.savedOnly);
-  $('cmpBtn').hidden = $('cmpHead').hidden = k < 2; $('exportBtn').hidden = k < 1;
+  $('savedN2').textContent = k;
+  $('savedBtn').classList.toggle('on', state.savedOnly);
+  $('slMenu').hidden = k < 1;
+  $('cmpBtn').hidden = k < 2; $('cmpHead').hidden = !(state.savedOnly && k >= 2);
   $('cmpBtn').textContent = $('cmpHead').textContent = `Compare (${k})`;
   $('banner').hidden = !state.onlyIds;
   if (state.onlyIds) $('bannerText').textContent = `Showing a shared list of ${state.onlyIds.size} apartment${state.onlyIds.size === 1 ? '' : 's'}`;
 }
-$('savedChip').onclick = $('savedBtn').onclick = () => {
+$('savedBtn').onclick = () => {
   if (!saved.size && !state.savedOnly) { toast('Tap ☆ on an apartment to add it to your shortlist'); return; }
   state.savedOnly = !state.savedOnly; state.onlyIds = null;
   render();
@@ -994,15 +1014,15 @@ map.on('popupopen', e => {
 
 // ---------- shareable links: filters live in the URL hash ----------
 const H_FIELDS = { pmin: 'pmin', pmax: 'pmax', maxCommute: 'mc', stars: 'st', minReviews: 'mr', gstars: 'gs', gReviews: 'gr', grocWithin: 'gw', gymWithin: 'yw', evWithin: 'ev', sqft: 'sq', sort: 'so', q: 'q' };
-const H_FLAGS = { onlySpecial: 'sp', onlyComplete: 'ok', onlyVerified: 'vf', inView: 'iv' };
+const H_FLAGS = { onlySpecial: 'sp', onlyComplete: 'ok', onlyVerified: 'vf' };
 function hashString() {
   const p = new URLSearchParams();
   for (const [id, k] of Object.entries(H_FIELDS)) { const v = $(id).value; if (v && v !== '0' && !(id === 'sort' && v === 'cost')) p.set(k, v); }
   for (const [st, k] of Object.entries(H_FLAGS)) if (state[st]) p.set(k, '1');
   if (!state.hideAge) p.set('ha', '0');
   if (!state.hideNoPrice) p.set('hn', '0');
-  if (state.basis !== 'total') p.set('b', state.basis);
-  if (state.pinFill !== 'price') p.set('pf', state.pinFill);
+  if (state.pinBy !== 'price') p.set('pf', state.pinBy);
+  if (state.inView) p.set('iv', '1');
   if (isMobile() ? snap !== 'peek' : snap === 'min') p.set('lv', snap);
   if (state.minGrade) p.set('g', state.minGrade);
   if (state.grades.size) p.set('gl', [...state.grades].join(','));
@@ -1016,17 +1036,12 @@ function applyHash() {
   const p = new URLSearchParams(location.hash.replace(/^#/, ''));
   if (![...p.keys()].length) return;
   for (const [id, k] of Object.entries(H_FIELDS)) if (p.has(k)) $(id).value = p.get(k);
-  $('q2').value = $('q').value;
   for (const [st, k] of Object.entries(H_FLAGS)) { state[st] = p.get(k) === '1'; $(st).classList.toggle('on', state[st]); }
   if (p.get('ha') === '0') { state.hideAge = false; $('hideAge').classList.remove('on'); }
-  if (p.get('pf') === 'plain') state.pinFill = 'plain';
+  if (p.get('pf') === 'commute' && DEST) state.pinBy = 'commute';
+  state.inView = p.get('iv') === '1';
   { const lv = p.get('lv'); if (SNAPS.includes(lv)) setSnap(lv); }
   if (p.get('hn') === '0') { state.hideNoPrice = false; $('hideNoPrice').classList.remove('on'); }
-  if (BASIS_LABEL[p.get('b')]) {
-    state.basis = p.get('b');
-    document.querySelectorAll('#basis button').forEach(x => x.classList.toggle('on', x.dataset.v === state.basis));
-    $('budgetLabel').textContent = BASIS_LABEL[state.basis];
-  }
   if (p.has('g')) { state.minGrade = p.get('g'); document.querySelectorAll('#minGrade button').forEach(x => x.classList.toggle('on', x.dataset.v === state.minGrade)); }
   if (p.has('gl')) p.get('gl').split(',').forEach(g => state.grades.add(g));
   if (p.has('am')) p.get('am').split(',').forEach(g => state.amen.add(g));
