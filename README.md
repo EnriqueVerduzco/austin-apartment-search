@@ -46,6 +46,13 @@ How to refresh or extend the data, and which steps go to Opus or Sonnet agents: 
 | `prompts/price_check_agent.md` | Prompt template for price-check agents |
 | `.claude/agents/` | Sonnet subagent definitions: `price-checker`, `listing-refresher` |
 
+## Using the map
+
+- **Shortlist:** tap the ☆ next to an apartment (or **Save** in its popup) to keep it. Add a private note in the popup. Tap **★ Saved** to see only your shortlist. Saved apartments and notes live in your browser only; they are never uploaded or part of the site.
+- **Compare:** with two or more saved, tap **Compare** to see up to four side by side, with the best value in each row highlighted.
+- **Share:** **Copy link** copies a link that restores your filters. If you are viewing your shortlist, the link shows exactly those apartments (without your notes); the person who opens it can save them all.
+- **How sure are we?** Each apartment shows ✓ Verified, ◐ Mostly verified or ! Call to confirm. The last one means the rent, parking cost or fees are unknown or unconfirmed; the popup lists what to double-check and has a Call button with what to ask.
+
 ## Which price the map shows
 1. The newest property-website check (`data/checks`).
 2. Otherwise, the lowest 1 bed / **1 bath** floor plan listed on ApartmentRatings.

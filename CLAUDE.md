@@ -116,6 +116,13 @@ Write a converter that outputs a JSON array to `data/sources/<source>.json`, e.g
 `build.py` matches records to properties by street address and attaches them under `other`.
 To bring in properties that aren't on ApartmentRatings, extend `build.py` (new ids, a `grade` of `null`) and add a filter to the map.
 
+## Map behaviour to preserve (map/index.html)
+
+- Shortlist, notes and the saved-only view use `localStorage` key `apt.shortlist.v1` only; never send them anywhere or write them into data files.
+- Filter state is mirrored into the URL hash (`syncHash` / `applyHash`); a new filter needs an entry in `H_FIELDS` / `H_FLAGS` or `hashString` so links keep working. `#only=id,id` shows exactly those apartments.
+- The confidence badge comes from `sure(a)` (levels 0 verified / 1 minor / 2 call). Assumed-free open parking and "select units" specials are deliberately not caveats; unknown parking, a listing-site rent, unknown fees and no price are.
+- Leaflet rebuilds popup HTML after it opens, so popup behaviour must use one delegated listener on the popup container, not per-element handlers.
+
 ## Known facts / gotchas
 - ApartmentRatings sits behind Cloudflare. curl gets a 403, and the browser needs the user to tick the check once per session.
 - Filters: "A's and above" = `/top-rated/` (epIQ 80+), "B's and above" = `/highly-rated/` (epIQ 60+). Grade cut-offs (inferred from the grades the site shows): A+ 95, A 85, A- 80, B+ 75, B 65, B- 60. The listing-refresher should scrape `/highly-rated/`.

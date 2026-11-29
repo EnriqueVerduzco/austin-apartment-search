@@ -48,6 +48,37 @@
   td.notes { max-width:260px; }
   table.apts td:first-child { min-width:220px; }
   #zoomhint { position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:600; background:rgba(28,25,23,.85); color:#fff; font-size:12px; padding:5px 12px; border-radius:999px; display:none; pointer-events:none; white-space:nowrap; }
+  [hidden] { display:none !important; }
+  button.chip { font:inherit; line-height:inherit; }
+  .toolrow { display:flex; align-items:center; gap:10px; margin-top:8px; flex-wrap:wrap; }
+  .toolrow .linkbtn { padding:4px 0; }
+  .chip.on#savedChip, #savedBtn.on { background:#b45309; border-color:#b45309; color:#fff; }
+  #savedBtn { background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:9px 12px; font:inherit; font-weight:700; cursor:pointer; display:none; }
+  .star { border:0; background:none; cursor:pointer; font-size:18px; line-height:1; padding:0 6px 0 0; color:#a8a29e; vertical-align:-1px; }
+  .star.on, .btnlink.save-btn.on { color:#b45309; }
+  .btnlink.save-btn { cursor:pointer; font-family:inherit; }
+  .btnlink.save-btn.on { background:#fef3c7; border-color:#fcd34d; }
+  .pin.saved { background:#b45309; }
+  .note-line { color:var(--ink2); font-style:italic; margin-top:2px; }
+  .note-box { width:100%; margin-top:8px; font:inherit; font-size:13px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; resize:vertical; }
+  .conf { display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:999px; white-space:nowrap; }
+  .conf.c0 { background:#dcfce7; color:#166534; } .conf.c1 { background:#e0e7ff; color:#3730a3; } .conf.c2 { background:#fef3c7; color:#92400e; }
+  #banner { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 12px; background:#eef2ff; border-bottom:1px solid #c7d2fe; font-size:13px; flex:none; }
+  #banner .linkbtn { margin-left:12px; }
+  #cmpHead { border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 12px; cursor:pointer; font:inherit; font-size:12px; font-weight:700; color:var(--accent); }
+  .modal { position:fixed; inset:0; z-index:3000; background:rgba(28,25,23,.55); display:flex; align-items:center; justify-content:center; padding:20px; }
+  .modal-card { background:#fff; border-radius:14px; width:min(1000px, 100%); max-height:92vh; display:flex; flex-direction:column; box-shadow:0 10px 40px rgba(0,0,0,.35); }
+  .modal-head { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); font-size:16px; }
+  .modal-head .x { border:0; background:var(--soft); width:34px; height:34px; border-radius:50%; font-size:22px; line-height:1; cursor:pointer; }
+  #cmpPick { padding:10px 18px 4px; }
+  .cmp-wrap { overflow:auto; padding:6px 18px 18px; }
+  table.cmp { border-collapse:separate; border-spacing:0; width:100%; min-width:520px; }
+  table.cmp th, table.cmp td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-size:13px; }
+  table.cmp thead th { position:sticky; top:0; background:#fff; z-index:2; font-weight:700; }
+  table.cmp td:first-child, table.cmp th:first-child { position:sticky; left:0; background:#fff; z-index:1; color:var(--mute); font-size:12px; font-weight:600; min-width:110px; }
+  table.cmp td.best { background:#f0fdf4; font-weight:750; color:#166534; }
+  #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:rgba(28,25,23,.92); color:#fff; padding:9px 16px; border-radius:999px; font-size:13px; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:3500; }
+  #toast.show { opacity:1; transform:translateX(-50%); }
   .cluster { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-width:46px; padding:4px 9px; background:var(--accent); color:#fff; border-radius:14px; border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.4); transform:translate(-50%,-50%); line-height:1.15; cursor:pointer; }
   .cluster b { font-size:14px; } .cluster small { font-size:10px; font-weight:600; opacity:.92; white-space:nowrap; }
   .pin.mini { font-size:10px; padding:1px 4px; border-width:1.5px; }
@@ -147,6 +178,10 @@
     main { height:100%; position:relative; }
     #topbar { display:flex; gap:8px; padding:8px 8px 8px 10px; padding-top:calc(8px + env(safe-area-inset-top)); background:var(--panel); border-bottom:1px solid var(--line); flex:none; align-items:center; }
     #topbar input { flex:1; padding:9px 12px; }
+    #savedBtn { display:block; padding:10px 12px; }
+    #toast { bottom:84px; }
+    .modal { padding:0; align-items:flex-end; }
+    .modal-card { width:100%; max-height:94vh; border-radius:16px 16px 0 0; }
     #topbar button { white-space:nowrap; display:flex; gap:6px; align-items:center; padding:10px 14px; }
     #topbar .badge { background:#fff; color:var(--accent); }
     /* filters become a full-screen sheet */
@@ -195,6 +230,7 @@
       <p>1 bed / 1 bath · rated B- or better · Updated <span id="asof"></span></p>
       <input id="q" type="search" placeholder="Search name, address or ZIP" aria-label="Search by name, address or ZIP">
       <div class="resultline"><span><b id="n2"></b></span><button class="linkbtn" id="reset" type="button">Reset</button></div>
+      <div class="toolrow"><button class="chip" id="savedChip" type="button">★ Saved <span id="savedN">0</span></button><button class="linkbtn" id="cmpBtn" type="button" hidden>Compare</button><button class="linkbtn" id="shareBtn" type="button">Copy link</button></div>
     </div>
 
     <details class="group" open data-g="budget">
@@ -310,7 +346,9 @@
     <div id="topbar">
       <button class="primary" id="openFilters" type="button" aria-controls="filters">☰ Filters <span class="badge" id="fbadge"></span></button>
       <input id="q2" type="search" placeholder="Search name, address, ZIP" aria-label="Search by name, address or ZIP">
+      <button id="savedBtn" type="button" aria-label="Show only saved apartments">★ <span id="savedN2">0</span></button>
     </div>
+    <div id="banner" hidden><span id="bannerText"></span><span><button class="linkbtn" id="bannerSave" type="button">Save all</button><button class="linkbtn" id="bannerClear" type="button">Show all</button></span></div>
     <div id="mapwrap">
       <div id="map"></div>
       <div id="zoomhint">Zoom in to see stores and gyms</div>
@@ -332,12 +370,22 @@
             <option value="name">Name A–Z</option>
           </select>
         </label>
+        <button id="cmpHead" type="button" hidden>Compare</button>
         <button id="toggle" aria-expanded="true">▾ Hide list</button>
       </div>
       <div id="list"></div>
     </section>
   </main>
 </div>
+
+<div class="modal" id="cmpModal" hidden role="dialog" aria-modal="true" aria-label="Compare apartments">
+  <div class="modal-card">
+    <div class="modal-head"><b>Compare saved apartments</b><button class="x" id="cmpClose" type="button" aria-label="Close">×</button></div>
+    <div id="cmpPick" class="chips"></div>
+    <div class="cmp-wrap"><table class="cmp" id="cmpTable"></table></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
@@ -366,7 +414,16 @@ const myGym = a => { let best = null; for (const b of myGyms) { const n = a.near
 const $ = id => document.getElementById(id);
 const money = n => n == null ? '—' : '$' + Math.round(n).toLocaleString();
 const AMEN = { 'pet-friendly':'Pets', 'washer-dryer':'In-unit W/D', 'pool':'Pool', 'gym':'Gym', 'garage':'Garage', 'controlled-access':'Gated', 'balcony':'Balcony', 'hardwood-floors':'Hardwood' };
-const state = { basis:'total', grades:new Set(), amen:new Set(), onlySpecial:false, onlyComplete:false, onlyVerified:false, hideAge:true, hideNoPrice:true, sel:null };
+const state = { basis:'total', grades:new Set(), amen:new Set(), onlySpecial:false, onlyComplete:false, onlyVerified:false, hideAge:true, hideNoPrice:true, sel:null, savedOnly:false, onlyIds:null };
+
+// ---------- shortlist (saved in this browser only) ----------
+const esc = x => String(x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const SK = 'apt.shortlist.v1';
+let SL = { ids: [], notes: {} };
+try { SL = { ...SL, ...(JSON.parse(localStorage.getItem(SK)) || {}) }; } catch (_) {}
+const saved = new Set((SL.ids || []).filter(id => A.some(a => a.id === id)));
+const persist = () => { SL.ids = [...saved]; try { localStorage.setItem(SK, JSON.stringify(SL)); } catch (_) {} };
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2000); }
 
 // ---------- derived values ----------
 const C = a => a.cost || {};
@@ -382,8 +439,8 @@ const BASIS_LABEL = { total:'Max monthly total', effective:'Max rent after speci
 
 // ---------- sidebar setup ----------
 { const d = A[0]?.sources[0]?.checkedAt; $('asof').textContent = d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
-for (const [k, v] of Object.entries(AMEN)) chip($('amen'), v, () => toggle(state.amen, k));
-for (const g of ['A+', 'A', 'A-', 'B+', 'B', 'B-']) chip($('grades'), g, () => toggle(state.grades, g));
+for (const [k, v] of Object.entries(AMEN)) chip($('amen'), v, () => toggle(state.amen, k), k);
+for (const g of ['A+', 'A', 'A-', 'B+', 'B', 'B-']) chip($('grades'), g, () => toggle(state.grades, g), g);
 const GRADE_ORDER = ['B-', 'B', 'B+', 'A-', 'A', 'A+'];
 state.minGrade = '';
 document.querySelectorAll('#minGrade button').forEach(b => b.onclick = () => {
@@ -399,7 +456,7 @@ document.querySelectorAll('#basis button').forEach(b => b.onclick = () => {
   $('budgetLabel').textContent = BASIS_LABEL[state.basis];
   render();
 });
-function chip(parent, text, fn) { const c = document.createElement('span'); c.className = 'chip'; c.textContent = text; c.onclick = () => { fn(); c.classList.toggle('on'); render(); }; parent.appendChild(c); }
+function chip(parent, text, fn, key) { const c = document.createElement('span'); c.className = 'chip'; c.textContent = text; if (key !== undefined) c.dataset.k = key; c.onclick = () => { fn(); c.classList.toggle('on'); render(); }; parent.appendChild(c); }
 function toggle(set, v) { set.has(v) ? set.delete(v) : set.add(v); }
 for (const b of GYM_BRANDS) {
   const c = document.createElement('span'); c.className = 'chip on';
@@ -419,7 +476,7 @@ if (!HAS_EV) { $('showEv').style.display = 'none'; $('evFilter').style.display =
 if (!PD.pois.length) $('nearGroup').style.display = 'none';
 if (!A.some(a => a.google)) $('gRow').style.display = 'none';
 ['q', 'pmin', 'pmax', 'stars', 'minReviews', 'sqft', 'sort', 'maxCommute', 'grocWithin', 'gymWithin', 'evWithin', 'gstars', 'gReviews'].forEach(id => $(id).addEventListener('input', render));
-$('reset').onclick = e => { e.preventDefault(); try { localStorage.removeItem('listCollapsed'); } catch (_) {} location.reload(); };
+$('reset').onclick = e => { e.preventDefault(); try { localStorage.removeItem('listCollapsed'); } catch (_) {} history.replaceState(null, '', location.pathname + location.search); location.reload(); };
 $('q2').addEventListener('input', () => { $('q').value = $('q2').value; render(); });
 $('q').addEventListener('input', () => { $('q2').value = $('q').value; });
 if (!DEST) $('commuteGroup').style.display = 'none';
@@ -470,6 +527,8 @@ function filtered() {
   const stars = +$('stars').value, sqft = +$('sqft').value || 0, maxC = +$('maxCommute').value;
   const r = A.filter(a => {
     const v = amount(a);
+    if (state.onlyIds) return state.onlyIds.has(a.id);   // a shared list shows exactly those apartments
+    if (state.savedOnly) return saved.has(a.id);
     if (q && !(a.name + ' ' + a.address + ' ' + a.zip).toLowerCase().includes(q)) return false;
     if ((pmin || pmax < Infinity) && (v == null || v < pmin || v > pmax)) return false;
     if (state.hideNoPrice && a.price == null) return false;
@@ -522,9 +581,11 @@ function popup(a) {
       <div class="small mute">${a.address} · ${a.zip}</div>
       <div class="small" style="margin-top:4px"><span class="grade ${a.grade[0] === 'B' ? 'b' : ''}">${a.grade}</span>${a.stars}★ · ${a.reviews} reviews${gTag(a)}${sqftOf(a) ? ` · ${sqftOf(a)}${one?.sqftMax && one.sqftMax !== sqftOf(a) ? '–' + one.sqftMax : ''} sq ft` : ''}</div>
       ${a.google?.match === 'probable' ? `<div class="tiny mute">Google lists this as "${a.google.googleName || a.name}"</div>` : ''}
-      ${tags ? `<div>${tags}</div>` : ''}
-      <div style="margin-top:8px">${a.website ? `<a class="btnlink primary" href="${a.website}" target="_blank" rel="noopener">Website ↗</a>` : ''}${a.floorPlansUrl && a.floorPlansUrl !== a.website ? `<a class="btnlink" href="${a.floorPlansUrl}" target="_blank" rel="noopener">Floor plans ↗</a>` : ''}<a class="btnlink" href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lng}" target="_blank" rel="noopener">Directions ↗</a>${a.phone ? `<a class="btnlink" href="tel:${a.phone}">${a.phone.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3')}</a>` : ''}</div>
+      <div>${confPill(a)} ${tags}</div>
+      <div style="margin-top:8px"><button class="btnlink save-btn ${saved.has(a.id) ? 'on' : ''}" data-id="${a.id}" type="button" aria-pressed="${saved.has(a.id)}">${saved.has(a.id) ? '★ Saved' : '☆ Save'}</button>${a.website ? `<a class="btnlink primary" href="${a.website}" target="_blank" rel="noopener">Website ↗</a>` : ''}${a.floorPlansUrl && a.floorPlansUrl !== a.website ? `<a class="btnlink" href="${a.floorPlansUrl}" target="_blank" rel="noopener">Floor plans ↗</a>` : ''}<a class="btnlink" href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lng}" target="_blank" rel="noopener">Directions ↗</a>${a.phone ? `<a class="btnlink" href="tel:${a.phone}">${a.phone.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3')}</a>` : ''}</div>
+      <div class="note-wrap" data-id="${a.id}" ${saved.has(a.id) ? '' : 'hidden'}><textarea class="note-box" data-id="${a.id}" rows="2" maxlength="500" placeholder="Your note (stays on this device)">${esc(SL.notes[a.id] || '')}</textarea></div>
     </div>
+    ${sureSection(a)}
     ${a.price == null ? `<div class="sec"><b>No 1 bed / 1 bath price listed.</b>${a.verified?.note ? `<div class="small mute">${a.verified.note}</div>` : ''}</div>` : `
     <div class="sec">
       <h4>Monthly cost (estimate)</h4>
@@ -568,15 +629,41 @@ function popup(a) {
 // ---------- render ----------
 const markers = {};
 // Open a home's popup, but only if its pin is actually on the map (it can be hidden inside a cluster)
+// How sure are we about the numbers for this apartment? level 0 = verified, 1 = minor caveats, 2 = call to confirm
+function sure(a) {
+  const c = C(a), items = [], ask = []; let level = 0;
+  const bump = k => { level = Math.max(level, k); };
+  if (a.price == null) return { level: 2, items: [{ t: 'No 1 bed / 1 bath price is listed' }], ask: ['the current 1 bed / 1 bath rent'] };
+  if (a.priceSource === 'website') items.push({ ok: true, t: "Rent checked on the property's own site" });
+  else { items.push({ t: 'Rent comes from a listing site and was not confirmed' }); ask.push('the current 1 bed / 1 bath rent'); bump(2); }
+  if ((c.incomplete || []).includes('parking')) { items.push({ t: 'Parking cost is unknown' }); ask.push('parking cost for 2 cars'); bump(2); }
+  else items.push({ ok: true, t: c.parkingAssumedFree ? 'Parking assumed free (no charge listed)' : 'Parking cost found' });  // open parking is free at most Austin communities, so this is not a caveat
+  if (!c.feesKnown) { items.push({ t: 'Required monthly fees not confirmed' }); ask.push('required monthly fees'); bump(2); }
+  if (a.google?.match === 'probable') { items.push({ t: 'Google listing has a slightly different name' }); bump(1); }
+  if (a.google && a.google.count < 25) { items.push({ t: `Only ${a.google.count} Google reviews` }); bump(1); }
+  return { level, items, ask };
+}
+const CONF = [['✓ Verified', 'c0', 'Key numbers were checked on official sources'], ['◐ Mostly verified', 'c1', 'A few minor details to double-check'], ['! Call to confirm', 'c2', 'Something important is unknown or unconfirmed']];
+const confPill = a => { const [t, cls, tip] = CONF[sure(a).level]; return `<span class="conf ${cls}" title="${tip}">${t}</span>`; };
+const fmtPhone = ph => String(ph).replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+function sureSection(a) {
+  const s = sure(a), bad = s.items.filter(i => !i.ok);
+  if (!bad.length) return '';
+  return `<div class="sec"><h4>What to double-check</h4>${bad.map(i => `<div class="small">• ${i.t}</div>`).join('')}${s.ask.length && a.phone ? `<div style="margin-top:8px"><a class="btnlink primary" href="tel:${a.phone}">Call ${fmtPhone(a.phone)}</a><div class="tiny mute">Ask about: ${s.ask.join('; ')}.</div></div>` : ''}</div>`;
+}
+
+const pinIcon = (a, full = zmode().full) => {
+  const v = amount(a), sv = saved.has(a.id), t = v == null ? a.grade : full ? money(v) : '$' + (v / 1000).toFixed(1) + 'k';
+  return L.divIcon({ className: '', html: `<span class="pin ${v == null ? 'noprice' : ''} ${full ? '' : 'mini'} ${commuteClass(am(a))} ${state.sel === a.id ? 'sel' : ''} ${sv ? 'saved' : ''}">${sv ? '★ ' : ''}${t}</span>` });
+};
 const showPopup = id => { const m = markers[id]; if (m && m._map) m.openPopup(); };
 function drawPins(r, keepPopup) {
   redrawing = true;
   layer.clearLayers();
   const mh = Math.max(220, Math.round(map.getSize().y * (isMobile() ? 0.55 : 0.62))), full = zmode().full;
-  const pinText = (a, v) => v == null ? a.grade : full ? money(v) : '$' + (v / 1000).toFixed(1) + 'k';
   for (const a of r) {
     const v = amount(a);
-    const m = L.marker([a.lat, a.lng], { price: v, icon: L.divIcon({ className: '', html: `<span class="pin ${v == null ? 'noprice' : ''} ${full ? '' : 'mini'} ${commuteClass(am(a))} ${state.sel === a.id ? 'sel' : ''}">${pinText(a, v)}</span>` }) });
+    const m = L.marker([a.lat, a.lng], { price: v, icon: pinIcon(a, full) });
     m.bindPopup(() => popup(a), { maxWidth: 360, minWidth: 260, maxHeight: mh, autoPanPaddingTopLeft: [12, 12], autoPanPaddingBottomRight: [12, isMobile() ? 72 : 24] });
     m.on('click', () => select(a.id, false));
     m.on('popupopen', () => { openId = a.id; });
@@ -607,6 +694,8 @@ function render() {
   $('n').textContent = isMobile() ? `${r.length} of ${A.length}` : txt; $('n2').textContent = txt;
   $('applyFilters').textContent = r.length ? `Show ${r.length} apartments` : 'No matches';
   activeFilters();
+  updateSavedUI();
+  syncHash();
   drawPins(r);
   if (!r.length) {
     $('list').innerHTML = '<div class="empty"><b>No apartments match.</b><p>Try removing a filter or raising your budget.</p><button class="primary" id="clear2" type="button">Reset filters</button></div>';
@@ -630,7 +719,7 @@ function render() {
       const tags = [hasSpecial(a) ? `<span class="tag special">${(c.special?.text || a.specials[0] || 'Special').slice(0, 48)}${(c.special?.text || '').length > 48 ? '…' : ''}</span>` : '',
                     ...restrictTags(a).map(t => `<span class="tag restrict">${t}</span>`)].join('');
       return `<tr class="item ${state.sel === a.id ? 'sel' : ''}" data-id="${a.id}">
-        <td><div class="aname"><span class="grade ${a.grade[0] === 'B' ? 'b' : ''}">${a.grade}</span>${a.name}</div><div class="small mute">${a.address} · ${a.zip} · ${a.stars}★${gTag(a)}</div></td>
+        <td><div class="aname"><button class="star ${saved.has(a.id) ? 'on' : ''}" data-id="${a.id}" type="button" title="Save to shortlist" aria-pressed="${saved.has(a.id)}" aria-label="Save ${esc(a.name)}">${saved.has(a.id) ? '★' : '☆'}</button><span class="grade ${a.grade[0] === 'B' ? 'b' : ''}">${a.grade}</span>${a.name}</div><div class="small mute">${a.address} · ${a.zip} · ${a.stars}★${gTag(a)} · ${confPill(a)}</div>${saved.has(a.id) && SL.notes[a.id] ? `<div class="tiny note-line">📝 ${esc(SL.notes[a.id].slice(0, 80))}</div>` : ''}</td>
         <td class="r"><div class="big num">${money(v)}</div>${state.basis === 'total' && v != null ? `<div class="tiny mute">${inc ? 'missing: ' + c.incomplete.join(', ') : 'estimate'}</div>` : ''}</td>
         <td class="r wide num">${a.price == null ? '—' : hasSpecial(a) ? `<span class="strike">${money(a.price)}</span> ${money(c.effectiveRent)}` : money(a.price)}${a.priceSource && a.priceSource !== 'website' ? '<div class="tiny mute">price from listing site</div>' : ''}</td>
         <td class="r wide num">${fp}</td>
@@ -643,6 +732,7 @@ function render() {
     }).join('') + `</tbody></table>`;
   document.querySelectorAll('tr.item').forEach(el => el.onclick = () => select(el.dataset.id, true));
   document.querySelectorAll('tr.item a').forEach(el => el.onclick = e => e.stopPropagation());
+  document.querySelectorAll('.star').forEach(b => b.onclick = e => { e.stopPropagation(); toggleSave(b.dataset.id); });
   document.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => { $('sort').value = th.dataset.sort; render(); });
 }
 
@@ -686,8 +776,152 @@ matchMedia('(max-width:860px)').addEventListener('change', () => {
   map.attributionControl.setPosition(isMobile() ? 'topright' : 'bottomright');
   lastMode = zmode(); drawPois(); drawPins(lastR, true); setTimeout(() => map.invalidateSize(), 250);
 });
+// ---------- save / note / banner ----------
+function toggleSave(id) {
+  saved.has(id) ? saved.delete(id) : saved.add(id);
+  persist();
+  const a = A.find(x => x.id === id);
+  if (markers[id]) markers[id].setIcon(pinIcon(a));
+  document.querySelectorAll(`.star[data-id="${id}"], .save-btn[data-id="${id}"]`).forEach(b => {
+    const on = saved.has(id);
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+    b.textContent = b.classList.contains('save-btn') ? (on ? '★ Saved' : '☆ Save') : (on ? '★' : '☆');
+  });
+  document.querySelectorAll(`.note-wrap[data-id="${id}"]`).forEach(w => { w.hidden = !saved.has(id); });
+  updateSavedUI();
+  if (state.savedOnly || state.onlyIds) render();
+  toast(saved.has(id) ? 'Saved to your shortlist' : 'Removed from your shortlist');
+}
+function updateSavedUI() {
+  const k = saved.size;
+  $('savedN').textContent = k; $('savedN2').textContent = k;
+  $('savedChip').classList.toggle('on', state.savedOnly); $('savedBtn').classList.toggle('on', state.savedOnly);
+  $('cmpBtn').hidden = $('cmpHead').hidden = k < 2;
+  $('cmpBtn').textContent = $('cmpHead').textContent = `Compare (${k})`;
+  $('banner').hidden = !state.onlyIds;
+  if (state.onlyIds) $('bannerText').textContent = `Showing a shared list of ${state.onlyIds.size} apartment${state.onlyIds.size === 1 ? '' : 's'}`;
+}
+$('savedChip').onclick = $('savedBtn').onclick = () => {
+  if (!saved.size && !state.savedOnly) { toast('Tap ☆ on an apartment to add it to your shortlist'); return; }
+  state.savedOnly = !state.savedOnly; state.onlyIds = null;
+  render();
+  if (state.savedOnly && lastR.length) map.fitBounds(L.latLngBounds(lastR.map(a => [a.lat, a.lng])), { padding: [50, 50], maxZoom: 14 });
+};
+$('bannerClear').onclick = () => { state.onlyIds = null; render(); };
+$('bannerSave').onclick = () => { const k = saved.size; state.onlyIds.forEach(id => saved.add(id)); persist(); toast(`Saved ${saved.size - k} to your shortlist`); state.onlyIds = null; render(); };
+map.on('popupopen', e => {
+  // One listener on the popup container: Leaflet rebuilds the popup's inner HTML (for example after it pans), which would drop per-button handlers.
+  const el = e.popup.getElement(); if (!el || el._wired) return;
+  el._wired = true;
+  el.addEventListener('click', ev => { const b = ev.target.closest('.save-btn'); if (b) toggleSave(b.dataset.id); });
+  el.addEventListener('input', ev => { const t = ev.target.closest('.note-box'); if (t) { SL.notes[t.dataset.id] = t.value; persist(); } });
+});
+
+// ---------- shareable links: filters live in the URL hash ----------
+const H_FIELDS = { pmin: 'pmin', pmax: 'pmax', maxCommute: 'mc', stars: 'st', minReviews: 'mr', gstars: 'gs', gReviews: 'gr', grocWithin: 'gw', gymWithin: 'yw', evWithin: 'ev', sqft: 'sq', sort: 'so', q: 'q' };
+const H_FLAGS = { onlySpecial: 'sp', onlyComplete: 'ok', onlyVerified: 'vf' };
+function hashString() {
+  const p = new URLSearchParams();
+  for (const [id, k] of Object.entries(H_FIELDS)) { const v = $(id).value; if (v && v !== '0' && !(id === 'sort' && v === 'cost')) p.set(k, v); }
+  for (const [st, k] of Object.entries(H_FLAGS)) if (state[st]) p.set(k, '1');
+  if (!state.hideAge) p.set('ha', '0');
+  if (!state.hideNoPrice) p.set('hn', '0');
+  if (state.basis !== 'total') p.set('b', state.basis);
+  if (state.minGrade) p.set('g', state.minGrade);
+  if (state.grades.size) p.set('gl', [...state.grades].join(','));
+  if (state.amen.size) p.set('am', [...state.amen].join(','));
+  const only = state.savedOnly ? [...saved] : state.onlyIds ? [...state.onlyIds] : null;
+  if (only && only.length) p.set('only', only.join(','));
+  return p.toString();
+}
+function syncHash() { const h = hashString(); history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); }
+function applyHash() {
+  const p = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (![...p.keys()].length) return;
+  for (const [id, k] of Object.entries(H_FIELDS)) if (p.has(k)) $(id).value = p.get(k);
+  $('q2').value = $('q').value;
+  for (const [st, k] of Object.entries(H_FLAGS)) { state[st] = p.get(k) === '1'; $(st).classList.toggle('on', state[st]); }
+  if (p.get('ha') === '0') { state.hideAge = false; $('hideAge').classList.remove('on'); }
+  if (p.get('hn') === '0') { state.hideNoPrice = false; $('hideNoPrice').classList.remove('on'); }
+  if (BASIS_LABEL[p.get('b')]) {
+    state.basis = p.get('b');
+    document.querySelectorAll('#basis button').forEach(x => x.classList.toggle('on', x.dataset.v === state.basis));
+    $('budgetLabel').textContent = BASIS_LABEL[state.basis];
+  }
+  if (p.has('g')) { state.minGrade = p.get('g'); document.querySelectorAll('#minGrade button').forEach(x => x.classList.toggle('on', x.dataset.v === state.minGrade)); }
+  if (p.has('gl')) p.get('gl').split(',').forEach(g => state.grades.add(g));
+  if (p.has('am')) p.get('am').split(',').forEach(g => state.amen.add(g));
+  $('grades').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', state.grades.has(c.dataset.k)));
+  $('amen').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', state.amen.has(c.dataset.k)));
+  if (p.has('only')) { const ids = new Set(p.get('only').split(',').filter(id => A.some(a => a.id === id))); if (ids.size) state.onlyIds = ids; }
+}
+$('shareBtn').onclick = async () => {
+  syncHash();
+  try { await navigator.clipboard.writeText(location.href); toast(state.savedOnly ? 'Link to your shortlist copied (notes are not shared)' : 'Link copied'); }
+  catch (_) { prompt('Copy this link:', location.href); }
+};
+
+// ---------- compare ----------
+let cmpIds = [];
+const CMP_ROWS = [
+  ['Monthly total', a => C(a).total == null ? '—' : money(C(a).total) + ((C(a).incomplete || []).length ? ' <span class="tiny">+ unknowns</span>' : ''), a => (C(a).incomplete || []).length ? null : C(a).total, 'low'],  // a total with unknown parts can't be "best"
+  ['Base rent', a => money(a.price), a => a.price, 'low'],
+  ['Rent after special', a => money(C(a).effectiveRent ?? a.price), a => C(a).effectiveRent ?? a.price, 'low'],
+  ['Required fees', a => C(a).rentIncludesFees ? 'in rent' : C(a).feesKnown ? money(C(a).feesTotal) : 'unknown', a => C(a).rentIncludesFees || !C(a).feesKnown ? null : C(a).feesTotal, 'low'],
+  ['Parking (2 cars)', a => C(a).parking == null ? 'unknown' : C(a).parking === 0 ? 'free' + (C(a).parkingAssumedFree ? ' (assumed)' : '') : money(C(a).parking), a => C(a).parking, 'low'],
+  ['Utilities (est.)', a => money(C(a).utilitiesTotal), a => C(a).utilitiesTotal, 'low'],
+  ['Size', a => sqftOf(a) ? sqftOf(a) + ' ft²' : '—', a => sqftOf(a), 'high'],
+  ['Resident rating', a => `${a.stars}★ (${a.reviews})`, a => a.stars, 'high'],
+  ['Google rating', a => a.google ? `${a.google.rating}★ (${a.google.count.toLocaleString()})` : '—', a => a.google ? gScore(a) : null, 'high'],
+  ['Grade', a => a.grade, () => null, ''],
+  ['Drive to work (AM / PM)', a => am(a) == null ? '—' : `${am(a)} / ${pm(a)} min`, a => am(a), 'low'],
+  ['Closest grocery', a => groc(a) ? `${groc(a).brand} · ${groc(a).mi} mi` : '—', a => groc(a)?.mi, 'low'],
+  ['Closest gym', a => myGym(a) ? `${myGym(a).brand} · ${myGym(a).mi} mi` : '—', a => myGym(a)?.mi, 'low'],
+  ['EV charger', a => ev(a) ? evText(ev(a)) : '—', a => ev(a)?.mi, 'low'],
+  ['Move-in special', a => hasSpecial(a) ? esc(C(a).special?.text || a.specials[0] || 'Special').slice(0, 90) : '—', () => null, ''],
+  ['How sure are we?', a => confPill(a), () => null, ''],
+  ['My note', a => SL.notes[a.id] ? esc(SL.notes[a.id]) : '—', () => null, ''],
+  ['Links', a => `${a.website ? `<a href="${a.website}" target="_blank" rel="noopener">Website ↗</a><br>` : ''}<a href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lng}" target="_blank" rel="noopener">Directions ↗</a>`, () => null, ''],
+];
+function renderCompare() {
+  const all = [...saved].map(id => A.find(a => a.id === id)).filter(Boolean);
+  $('cmpPick').innerHTML = '';
+  all.forEach(a => {
+    const c = document.createElement('span'); c.className = 'chip' + (cmpIds.includes(a.id) ? ' on' : ''); c.textContent = a.name; c.tabIndex = 0; c.setAttribute('role', 'button');
+    c.onclick = () => { cmpIds = cmpIds.includes(a.id) ? cmpIds.filter(x => x !== a.id) : [...cmpIds, a.id].slice(-4); renderCompare(); };
+    $('cmpPick').appendChild(c);
+  });
+  if (all.length > 4) { const t = document.createElement('div'); t.className = 'tiny mute'; t.style.width = '100%'; t.textContent = 'Pick up to 4 to compare.'; $('cmpPick').appendChild(t); }
+  const apts = cmpIds.map(id => A.find(a => a.id === id)).filter(Boolean);
+  if (!apts.length) { $('cmpTable').innerHTML = '<tbody><tr><td>Pick at least one apartment above.</td></tr></tbody>'; return; }
+  const rows = CMP_ROWS.filter(([label]) => label !== 'Drive to work (AM / PM)' || DEST);
+  $('cmpTable').innerHTML = `<thead><tr><th></th>${apts.map(a => `<th>${esc(a.name)}<div class="tiny mute" style="font-weight:400">${esc(a.address)}</div></th>`).join('')}</tr></thead><tbody>` +
+    rows.map(([label, get, num, better]) => {
+      const nums = apts.map(a => { const v = num(a); return typeof v === 'number' && isFinite(v) ? v : null; }), vals = nums.filter(v => v != null);
+      const best = better && vals.length > 1 && Math.min(...vals) !== Math.max(...vals) ? (better === 'low' ? Math.min(...vals) : Math.max(...vals)) : null;
+      return `<tr><td>${label}</td>${apts.map((a, i) => `<td class="${best != null && nums[i] === best ? 'best' : ''}">${get(a)}</td>`).join('')}</tr>`;
+    }).join('') + '</tbody>';
+}
+function openCompare() {
+  const ids = [...saved];
+  if (ids.length < 2) return;
+  cmpIds = cmpIds.filter(id => saved.has(id));
+  if (cmpIds.length < 2) cmpIds = ids.slice(0, 4);
+  renderCompare();
+  $('cmpModal').hidden = false; document.body.classList.add('noscroll');
+}
+const closeCompare = () => { $('cmpModal').hidden = true; if (!$('filters').classList.contains('open')) document.body.classList.remove('noscroll'); };
+$('cmpBtn').onclick = $('cmpHead').onclick = openCompare;
+$('cmpClose').onclick = closeCompare;
+$('cmpModal').addEventListener('click', e => { if (e.target === $('cmpModal')) closeCompare(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cmpModal').hidden) closeCompare(); });
+
+// ---------- start ----------
+applyHash();
+document.querySelectorAll('details.group[data-g]').forEach(d => { /* open sections that a shared link has filters in */ });
 drawPois();
 render();
+document.querySelectorAll('details.group[data-g]').forEach(d => { if (+d.querySelector('.badge').textContent > 0) d.open = true; });
 </script>
 </body>
 </html>
