@@ -67,7 +67,6 @@
   .conf.c0 { background:#dcfce7; color:#166534; } .conf.c1 { background:#e0e7ff; color:#3730a3; } .conf.c2 { background:#fef3c7; color:#92400e; }
   #banner { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 12px; background:#eef2ff; border-bottom:1px solid #c7d2fe; font-size:13px; flex:none; }
   #banner .linkbtn { margin-left:12px; }
-  #cmpHead { border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 12px; cursor:pointer; font:inherit; font-size:12px; font-weight:700; color:var(--accent); }
   .modal { position:fixed; inset:0; z-index:3000; background:rgba(28,25,23,.55); display:flex; align-items:center; justify-content:center; padding:20px; }
   .modal-card { background:#fff; border-radius:14px; width:min(1000px, 100%); max-height:92vh; display:flex; flex-direction:column; box-shadow:0 10px 40px rgba(0,0,0,.35); }
   .modal-head { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); font-size:16px; }
@@ -141,10 +140,7 @@
   .c-line .grade { margin-right:-6px; }
   .warn { color:var(--warn); font-weight:600; }
   .drow { display:flex; justify-content:space-between; gap:12px; }
-  .menu { display:inline-block; }
-  .menu > summary { cursor:pointer; list-style:none; color:var(--accent); font-size:12px; font-weight:600; padding:4px 0; }
-  .menu > summary::-webkit-details-marker { display:none; }
-  .menu-body { display:grid; justify-items:start; gap:0; margin-top:2px; padding:4px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .linkbtn:disabled { color:var(--mute); opacity:.55; cursor:not-allowed; }
   .gbody.nested { padding:0; gap:0; }
   .gbody.nested > details.group:last-child { border-bottom:0; }
   .gbody.nested > details.group > summary { padding-left:24px; }
@@ -169,8 +165,8 @@
   @media (prefers-reduced-motion: reduce) { .skeleton i { animation:none; } #drawer { transition:none; } }
   input[type=range] { padding:0; border:0; height:28px; accent-color:var(--accent); background:none; }
   .rangeout { font-weight:700; color:var(--ink); }
-  details.info > summary::before { content:'ⓘ '; }
-  details.info[open] > summary::before { content:'ⓘ '; }
+  .infobtn { border:0; background:none; color:var(--accent); font-size:15px; line-height:1; cursor:pointer; padding:2px 4px; }
+  .infonote { background:var(--soft); border-radius:8px; padding:8px 10px; color:var(--ink2); }
   .empty .fchip { margin:2px; }
   .aname { font-weight:650; }
   .big { font-size:16px; font-weight:750; }
@@ -271,26 +267,26 @@
     <div class="sheet-head"><strong>Filters</strong><button class="x" id="closeFilters" aria-label="Close filters">×</button></div>
     <div class="brand">
       <h1>Austin apartment search</h1>
-      <p>1 bed / 1 bath · rated B- or better · Updated <span id="asof"></span></p>
-      <div class="resultline"><button class="linkbtn" id="reset" type="button">Reset all filters</button></div>
-      <div class="toolrow"><button class="linkbtn" id="shareBtn" type="button">Copy link</button>
-        <details class="menu" id="slMenu" hidden><summary>★ Shortlist ▾</summary>
-          <div class="menu-body"><button class="linkbtn" id="cmpBtn" type="button" hidden>Compare saved</button><button class="linkbtn" id="exportBtn" type="button">Copy as text</button></div>
-        </details></div>
+      <p>1 bed / 1 bath · B- or better · <span id="asof"></span></p>
+      <div class="toolrow">
+        <button class="linkbtn" id="shareBtn" type="button" title="Copy a link to these filters and this map view">Copy link</button>
+        <button class="linkbtn" id="cmpBtn" type="button" title="Save at least 2 apartments (☆) to compare them">Compare saved</button>
+        <button class="linkbtn" id="exportBtn" type="button" title="Save an apartment (☆) to copy your list as text">Copy saved as text</button>
+      </div>
     </div>
 
     <details class="group" open data-g="budget">
       <summary><h2>Budget</h2><span class="badge"></span></summary>
       <div class="gbody">
-        <label class="f"><span id="budgetLabel">Max monthly cost <span class="tiny mute">(rent, fees, parking, utilities)</span></span>
+        <label class="f"><span id="budgetLabel">Max monthly cost <button class="infobtn" id="infoBtn" type="button" aria-expanded="false" aria-controls="assumptions" aria-label="How the monthly cost is calculated" title="How the monthly cost is calculated">ⓘ</button></span>
           <div class="row"><input id="pmin" type="number" inputmode="numeric" step="50" placeholder="Min $"><input id="pmax" type="number" inputmode="numeric" step="50" placeholder="Max $"></div>
           <input id="pmaxRange" type="range" min="600" max="3500" step="50" aria-label="Maximum price slider"><span class="rangeout" id="pmaxOut"></span>
         </label>
+        <div class="tiny infonote" id="assumptions" hidden></div>
         <div class="chips">
           <span class="chip" id="onlySpecial">Has a move-in deal</span>
           <span class="chip" id="onlyComplete">Costs fully known</span>
         </div>
-        <details class="more info"><summary>How the monthly total works</summary><div class="tiny" id="assumptions"></div></details>
       </div>
     </details>
 
@@ -417,7 +413,6 @@
             <option value="name">Name A–Z</option>
           </select>
         </label>
-        <button id="cmpHead" type="button" hidden>Compare</button>
         <button id="toggle" aria-expanded="true">▾ Hide list</button>
       </div>
       <div id="activebar" hidden><span id="fchips"></span></div>
@@ -486,7 +481,7 @@ const hasSpecial = a => C(a).effectiveRent != null && a.price != null && C(a).ef
 const restrictTags = a => [a.restriction?.age, a.restriction?.student ? 'Student housing' : null, a.restriction?.income === 'all' ? 'Income-restricted' : a.restriction?.income === 'some' ? 'Some income-restricted units' : null].filter(Boolean);
 
 // ---------- sidebar setup ----------
-{ const d = A[0]?.sources[0]?.checkedAt; $('asof').textContent = d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
+{ const d = A[0]?.sources[0]?.checkedAt; $('asof').textContent = d ? 'updated ' + new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''; }
 for (const [k, v] of Object.entries(AMEN)) chip($('amen'), v, () => toggle(state.amen, k), k);
 for (const g of ['A+', 'A', 'A-', 'B+', 'B', 'B-']) chip($('grades'), g, () => toggle(state.grades, g), g);
 const GRADE_ORDER = ['B-', 'B', 'B+', 'A-', 'A', 'A+'];
@@ -518,7 +513,8 @@ if (!HAS_EV) { $('showEv').style.display = 'none'; $('evFilter').style.display =
 if (!PD.pois.length) $('nearGroup').style.display = 'none';
 if (!A.some(a => a.google)) $('gRow').style.display = 'none';
 ['q', 'pmin', 'pmax', 'stars', 'minReviews', 'sqft', 'sort', 'maxCommute', 'grocWithin', 'gymWithin', 'evWithin', 'gstars', 'gReviews'].forEach(id => $(id).addEventListener('input', render));
-$('reset').onclick = e => { e.preventDefault(); try { localStorage.removeItem('listCollapsed'); } catch (_) {} history.replaceState(null, '', location.pathname + location.search); location.reload(); };
+$('infoBtn').onclick = e => { e.preventDefault(); const n = $('assumptions'); n.hidden = !n.hidden; $('infoBtn').setAttribute('aria-expanded', String(!n.hidden)); };
+function resetAll() { try { localStorage.removeItem('listCollapsed'); } catch (_) {} history.replaceState(null, '', location.pathname + location.search); location.reload(); }
 if (!DEST) $('commuteGroup').style.display = 'none';
 const U = Object.values(CC.utilities || {});
 $('assumptions').innerHTML = `Rent after move-in specials + required fees + parking for ${CC.cars} cars + estimated utilities (${U.map(u => `${u.label.split(' (')[0].toLowerCase()} $${u.amount}`).join(', ')}). A utility is left out when the property already charges for it.${DEST ? ' Drive times are estimates for a typical weekday, with no tolls.' : ''}`;
@@ -728,8 +724,7 @@ function activeFilters() {
   const total = (g.budget + g.commute + g.more) + ($('q').value.trim() ? 1 : 0);
   document.querySelectorAll('details.group[data-g]').forEach(d => { const b = d.querySelector('.badge'), c = g[d.dataset.g] || 0; b.textContent = c; b.classList.toggle('on', c > 0); });
   $('fbadge').textContent = total; $('fbadge').classList.toggle('on', total > 0);
-  $('reset').closest('.resultline').hidden = !total;
-}
+  }
 
 // Cards, active-filter chips, legend, map<->list linking
 const BAND_COL = ['#0f766e', '#57534e', '#6b21a8'];
@@ -801,7 +796,7 @@ function drawChips() {
   if (state.inView) $('areaBtn').hidden = true;
 }
 document.addEventListener('click', e => {
-  if (e.target.closest('#clearAll')) { $('reset').click(); return; }
+  if (e.target.closest('#clearAll')) { resetAll(); return; }
   const b = e.target.closest('.fchip'); if (!b) return;
   const it = lastChips[+b.dataset.i]; if (it) { it.clear(); render(); }
 });
@@ -856,7 +851,7 @@ function render(keep) {
   $('list').removeAttribute('aria-busy');
   if (!r.length) {
     $('list').innerHTML = `<div class="empty"><b>No apartments match.</b>${lastChips.length ? `<p>Remove a filter to see more:</p><div>${chipsHtml(lastChips)}</div>` : '<p>Try zooming the map out.</p>'}<p><button class="primary" id="clear2" type="button">Reset all filters</button></p></div>`;
-    $('clear2').onclick = () => $('reset').click();
+    $('clear2').onclick = resetAll;
     return;
   }
   $('list').innerHTML = `<div class="cards">${r.map(cardHtml).join('')}</div>`;
@@ -985,9 +980,8 @@ function updateSavedUI() {
   const k = saved.size;
   $('savedN2').textContent = k;
   $('savedBtn').classList.toggle('on', state.savedOnly);
-  $('slMenu').hidden = k < 1;
-  $('cmpBtn').hidden = k < 2; $('cmpHead').hidden = !(state.savedOnly && k >= 2);
-  $('cmpBtn').textContent = $('cmpHead').textContent = `Compare (${k})`;
+  $('cmpBtn').disabled = k < 2; $('exportBtn').disabled = k < 1;
+  $('cmpBtn').textContent = k ? `Compare saved (${k})` : 'Compare saved';
   $('banner').hidden = !state.onlyIds;
   if (state.onlyIds) $('bannerText').textContent = `Showing a shared list of ${state.onlyIds.size} apartment${state.onlyIds.size === 1 ? '' : 's'}`;
 }
@@ -1134,7 +1128,7 @@ function openCompare() {
   $('cmpModal').hidden = false; document.body.classList.add('noscroll');
 }
 const closeCompare = () => { $('cmpModal').hidden = true; if (!$('filters').classList.contains('open')) document.body.classList.remove('noscroll'); };
-$('cmpBtn').onclick = $('cmpHead').onclick = openCompare;
+$('cmpBtn').onclick = openCompare;
 $('cmpClose').onclick = closeCompare;
 $('cmpModal').addEventListener('click', e => { if (e.target === $('cmpModal')) closeCompare(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('cmpModal').hidden) closeCompare(); });
