@@ -7,6 +7,8 @@ Each line of a check log is one observation of one property:
 
 Logs are append-only. For each property, the newest checkedAt wins (ties go to the later file/line).
 A newer check with "min": null is kept: it means the site no longer shows a 1x1 price.
+On the same day, though, a null line doesn't replace a priced one (a rerun that failed), unless its
+method is "orchestrator review", which deliberately rejects a price.
 Writes data/price_history.csv with every observation, so price changes stay visible over time.
 
 Run:  python3 scripts/merge_checks.py     (build.py calls this automatically)
@@ -45,6 +47,10 @@ def main():
         print(f"warning: {len(unknown)} check(s) for ids not in apartmentratings.json: {unknown[:5]}")
     latest = {}
     for r in sorted(rows, key=lambda r: r["checkedAt"]):  # stable sort keeps file/line order on ties
+        prev = latest.get(r["id"])
+        if (prev and prev["checkedAt"] == r["checkedAt"] and prev.get("min") is not None
+                and r.get("min") is None and r.get("method") != "orchestrator review"):
+            continue
         latest[r["id"]] = r
     out = {pid: {k: v for k, v in r.items() if k not in ("id", "_src")} for pid, r in latest.items()}
     (ROOT / "data/sources/website_prices.json").write_text(json.dumps(out, indent=1))

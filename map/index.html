@@ -373,7 +373,7 @@
         <label class="f">Min sq ft <input id="sqft" type="number" inputmode="numeric" step="50" placeholder="Any"></label>
         <div class="chips">
           <span class="chip" id="onlyVerified">Verified prices only</span>
-          <span class="chip on" id="hideAge">Hide senior &amp; student housing</span>
+          <span class="chip on" id="hideAge">Hide student housing</span>
           <span class="chip on" id="hideNoPrice">Hide listings without a price</span>
         </div>
       </div>
@@ -570,7 +570,7 @@ function filtered() {
     if (state.onlySpecial && !hasSpecial(a)) return false;
     if (state.onlyComplete && (C(a).incomplete || ['?']).length) return false;
     if (state.onlyVerified && a.priceSource !== 'website') return false;
-    if (state.hideAge && (a.restriction?.age || a.restriction?.student)) return false;
+    if (state.hideAge && a.restriction?.student) return false;
     if (state.grades.size) { if (!state.grades.has(a.grade)) return false; }
     else if (state.minGrade && GRADE_ORDER.indexOf(a.grade) < GRADE_ORDER.indexOf(state.minGrade)) return false;
     if ((a.reviews || 0) < (+$('minReviews').value || 0)) return false;
@@ -781,7 +781,7 @@ function chipItems() {
   if (+v('sqft')) add(`≥ ${v('sqft')} sq ft`, () => { $('sqft').value = ''; });
   for (const k of state.amen) add(AMEN[k] || k, () => { state.amen.delete(k); document.querySelectorAll(`#amen .chip[data-k="${k}"]`).forEach(c => c.classList.remove('on')); });
   if (state.onlyVerified) add('Verified prices only', flag('onlyVerified', false));
-  if (!state.hideAge) add('Including senior / student', flag('hideAge', true));
+  if (!state.hideAge) add('Including student', flag('hideAge', true));
   if (!state.hideNoPrice) add('Including unpriced', flag('hideNoPrice', true));
   if (state.inView) add('Map area only', () => { state.inView = false; });
   if (state.savedOnly) add('Saved only', () => { state.savedOnly = false; });

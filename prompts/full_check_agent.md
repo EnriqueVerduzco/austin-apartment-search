@@ -19,6 +19,7 @@ OUTPUT: two append-only files. Write each property's lines as soon as you finish
 
 Rules (use null for unknown values and never guess a number):
 - Rent min/max: the lowest and highest advertised monthly rent across plans or units that are exactly 1 bed AND 1 bath. Exclude 1 bed/1.5 bath, studios and 2+ beds. If both base rent and a total with fees are shown, use base rent for min and the total for totalMin. If only the total is shown, use it as min and say "total monthly" in note. Leave income-restricted or affordable plans out of min/max and name them in note. If 1x1 plans show no price, write "min":null with a note. If the site is unreachable, write "min":null with note "could not check: <reason>".
+- `mixedIncome: true` → this community has restricted units: restricted/affordable unit rents never go in min/max.
 - If the community is age-restricted (55+, 60+, senior) or every 1x1 is income-restricted, start BOTH notes with "RESTRICTION:".
 - special: the best current move-in special a 1x1 can get. "1 month free" → monthsFree 1; "6 weeks free" → weeksFree 6; "$500 off" → dollarsOff 500. Set appliesTo1x1 false if it's for other plans only, and null if it says "select units".
 - fees: only recurring monthly charges every resident must pay (trash, valet trash, pest, amenity, tech/internet bundle, flat water/sewer, utility admin, required renter's-insurance minimum). Usage-based utilities (metered or RUBS water, electric, gas) are NOT fees: mention them in note only.

@@ -12,6 +12,8 @@ Only the rating, the review count and the place URL are stored - no review text.
 import argparse, datetime, json
 from pathlib import Path
 
+import exclusions
+
 ROOT = Path(__file__).resolve().parent.parent
 CHECKS = ROOT / "data/ratings/checks"
 OUT = ROOT / "data/sources/google_ratings.json"
@@ -58,7 +60,7 @@ def merge():
 
 
 def split(n, days):
-    apts = json.loads((ROOT / "data/apartments.json").read_text())
+    apts = exclusions.apply(json.loads((ROOT / "data/apartments.json").read_text()))
     have = json.loads(OUT.read_text()) if OUT.exists() else {}
     cutoff = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
     tried = {r["id"] for r in load_checks() if r.get("id") and r.get("checkedAt", "") >= cutoff}  # failed lookups aren't retried until stale
@@ -83,7 +85,11 @@ def review():
     apts = {a["id"]: a for a in json.loads((ROOT / "data/apartments.json").read_text())}
     best, out = merge()
     flags = []
+    skip = exclusions.excluded_ids()
+    apts = {pid: a for pid, a in apts.items() if pid not in skip}
     for pid, r in best.items():
+        if pid in skip:
+            continue
         a = apts.get(pid, {}); nm = a.get("name", pid)
         if r.get("match") in ("ambiguous", "none"):
             flags.append(f"{nm}: match={r['match']} - {r.get('note', '')[:100]}")

@@ -3,6 +3,7 @@
 import json, sys, subprocess, hashlib, re
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+import exclusions
 ROOT = Path(__file__).resolve().parent.parent
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
@@ -32,7 +33,7 @@ def one(a):
             res.append((u, c, f, len(b)))
     return a["id"], res
 
-apts = json.load(open(ROOT / "data/apartments.json"))
+apts = exclusions.apply(json.load(open(ROOT / "data/apartments.json")))
 with ThreadPoolExecutor(12) as ex:
     log = dict(ex.map(one, apts))
 json.dump(log, open(out / "_log.json", "w"), indent=1)

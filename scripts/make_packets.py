@@ -15,6 +15,8 @@ Agents append to data/checks/<date>_full{N}.jsonl and data/costs/<date>_full{N}.
 import argparse, datetime as dt, json, re, shutil
 from pathlib import Path
 
+import exclusions
+
 ROOT = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
 ap.add_argument("--split", type=int, default=4)
@@ -24,7 +26,8 @@ ap.add_argument("--tag", default="full", help="packet/output name prefix, so bat
 ap.add_argument("--only", choices=["new", "retry"], help="only new properties, or only retries")
 a = ap.parse_args()
 
-apts = json.loads((ROOT / "data/apartments.json").read_text())
+apts = exclusions.apply(json.loads((ROOT / "data/apartments.json").read_text()))
+mixed = exclusions.mixed_income_ids()
 ids = set(filter(None, a.ids.split(",")))
 NO_1X1 = re.compile(r"no 1 ?bed|no 1x1|only (lists )?2-bed|2-bed only|only studios|no market-rate 1x1", re.I)
 today = dt.date.today().isoformat()
@@ -56,6 +59,7 @@ for p in apts:
                  "listedRent": (p.get("oneBedOneBath") or {}).get("min"), "listedSpecials": p.get("specials", [])[:2],
                  "listedFees": [f for f in p.get("mandatoryFees", []) if str(f.get("amt")) not in ("", "0", "0.00", "None")],
                  "listedParking": p.get("listedParking", []), "needs": needs,
+                 **({"mixedIncome": True} if p["id"] in mixed else {}),
                  **({"retryReason": "; ".join(w for w in why if w)} if any("failed" in w or "unknown" in w for w in why if w) else {})})
 
 print(f"{len(todo)} properties need work: "

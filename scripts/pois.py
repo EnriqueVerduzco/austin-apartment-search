@@ -173,10 +173,15 @@ def merge():
     cf = ROOT / "data/sources/chargers.json"
     if cf.exists():
         for c in json.loads(cf.read_text())["stations"]:
-            if s <= c["lat"] <= n and w <= c["lng"] <= e and (c.get("access") or "").lower() not in ("private", "no"):
+            hrs = c.get("hours") or ""
+            if s <= c["lat"] <= n and w <= c["lng"] <= e and (c.get("access") or "").lower() not in ("private", "no") \
+                    and not re.search(r"employee|residents? only|tenants? only", hrs, re.I):
                 final.append({**c, "brand": "ChargePoint", "status": "listed",
+                              "open24h": True if re.search(r"24 hours", hrs, re.I) else (None if not hrs else False),
                               "note": "; ".join(filter(None, [f"access: {c['access']}" if c.get("access") else "", f"{c['ports']} ports" if c.get("ports") else "",
-                                                             "DC fast" if c.get("dcFast") else "", f"source: {c.get('source')}"]))})
+                                                             "DC fast" if c.get("dcFast") else "", f"pricing: {c['fee']}" if c.get("fee") else "",
+                                                             f"hours: {hrs}" if hrs and not re.search(r"24 hours", hrs, re.I) else "",
+                                                             f"source: {c.get('source')}"]))})
     for i, r in enumerate(final):
         r["id"] = f"poi{i}"
     cache_f.write_text(json.dumps(cache, indent=1))

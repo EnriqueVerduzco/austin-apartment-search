@@ -4,8 +4,8 @@
   python3 scripts/chargers.py                 # OpenStreetMap (retries across Overpass mirrors)
   python3 scripts/chargers.py --afdc FILE     # import a DOE AFDC alt-fuel-stations JSON (most complete; has port counts)
 
-AFDC query (needs network access to developer.nrel.gov, DEMO_KEY is fine):
-  https://developer.nrel.gov/api/alt-fuel-stations/v1.json?api_key=DEMO_KEY&fuel_type=ELEC&state=TX&ev_network=ChargePoint%20Network&status=E&limit=all
+AFDC query (needs network access to developer.nlr.gov, DEMO_KEY is fine):
+  https://developer.nlr.gov/api/alt-fuel-stations/v1.json?api_key=DEMO_KEY&fuel_type=ELEC&state=TX&ev_network=ChargePoint%20Network&status=E&limit=all
 """
 import argparse, json, sys, time, urllib.parse, urllib.request
 from pathlib import Path

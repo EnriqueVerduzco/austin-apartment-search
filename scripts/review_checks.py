@@ -6,10 +6,14 @@
 
 Flags: website min differs from the listing-site 1x1 price by >20%; min < $700 (often income-restricted);
 max < min; sqft outside 350-1300; no price with no note; missing url.
+Any latest price or cost note containing "RESTRICTION:" for an id not in restrictions.json is listed first
+("ADD TO restrictions.json"), regardless of --since. Excluded properties are otherwise ignored.
 Exit code 1 if anything is flagged.
 """
 import argparse, json, sys
 from pathlib import Path
+
+import costs, exclusions
 
 ROOT = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser(); ap.add_argument("--since", default="")
@@ -17,9 +21,24 @@ a = ap.parse_args()
 
 apts = {p["id"]: p for p in json.loads((ROOT / "data/apartments.json").read_text())}
 wp = json.loads((ROOT / "data/sources/website_prices.json").read_text())
+known, skip = exclusions.load(), exclusions.excluded_ids()
+restricted = {}
+for kind, checks in (("price", wp), ("cost", costs.load_checks())):
+    for pid, v in checks.items():
+        note = str(v.get("note") or "")
+        if "RESTRICTION:" in note and pid not in known:
+            restricted.setdefault(pid, []).append(f"{kind} {v.get('checkedAt', '')}: {note}")
+if restricted:
+    print(f"=== ADD TO restrictions.json ({len(restricted)}) ===")
+    for pid, notes in restricted.items():
+        print(f"- {apts.get(pid, {}).get('name', '<unknown id>')} ({pid})")
+        for n in notes:
+            print(f"    {n}")
+    print()
+
 flags = []
 for pid, v in wp.items():
-    if v.get("checkedAt", "") < a.since:
+    if pid in skip or v.get("checkedAt", "") < a.since:
         continue
     p = apts.get(pid, {"name": f"<unknown id {pid}>"})
     lst = (p.get("oneBedOneBath") or {}).get("min")
@@ -38,7 +57,7 @@ for pid, v in wp.items():
         flags.append((p["name"], pid, "; ".join(why), v.get("url", ""), v.get("note", "")))
 
 # Cost checks (data/costs): flag numbers that are probably mis-read.
-for p in apts.values():
+for p in exclusions.apply(apts.values()):
     c = p.get("cost") or {}
     if not c.get("checkedAt") or c["checkedAt"] < a.since or p.get("price") is None:
         continue
@@ -52,4 +71,4 @@ for p in apts.values():
 for f in flags:
     print(f"- {f[0]} ({f[1]}): {f[2]}\n    {f[3]}\n    note: {f[4]}")
 print(f"{len(flags)} flagged of {len(wp)} checks")
-sys.exit(1 if flags else 0)
+sys.exit(1 if flags or restricted else 0)

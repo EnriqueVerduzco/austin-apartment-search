@@ -141,8 +141,12 @@ def main():
         g = google.get(a["id"])
         a["google"] = {k: g[k] for k in ("rating", "count", "url", "match", "googleName", "checkedAt") if k in g} if g else None
 
-    rs = SRC / "restrictions.json"
-    restrictions = json.loads(rs.read_text()) if rs.exists() else {}
+    import exclusions
+    restrictions = exclusions.load()
+    # Age-restricted and fully income-restricted communities are left out of every output (source data keeps them).
+    listed = exclusions.apply(out.values())
+    print(f"{len(out) - len(listed)} age/income-restricted properties left out")
+    out = {a["id"]: a for a in listed}
     for a in out.values():
         a["restriction"] = {k: v for k, v in restrictions.get(a["id"], {}).items() if k in ("age", "income", "student", "note")}
         if a["website"] and DEAD.search(a["website"]):

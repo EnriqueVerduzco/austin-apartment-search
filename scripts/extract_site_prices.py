@@ -7,6 +7,7 @@ Prints candidates as JSON. Results are reviewed before they go into data/sources
 import json, re, sys, html
 from pathlib import Path
 from collections import defaultdict
+import exclusions
 
 cache = Path(sys.argv[1])
 found = defaultdict(lambda: {"prices": [], "sqft": [], "how": set()})
@@ -16,8 +17,11 @@ BATH1 = r'"?(?:bathrooms|baths|bath|bathroom|numberOfBathrooms)"?\s*:\s*"?1(?:\.
 RENT = r'"(?:rent_min|minRent|min_rent|rentMin|lowPrice|price_min|minimumRent|rent|price|startingPrice|starting_price)"\s*:\s*"?\$?([0-9][0-9,]{2,5})'
 SQFT = r'"(?:square_feet|sqft|squareFeet|sq_ft|minSqft|sqftMin|square_feet_min)"\s*:\s*"?([0-9]{3,4})'
 
+skip = exclusions.excluded_ids()  # an older cache may still hold them
 for f in cache.glob("*.html"):
     pid = f.name.split("_")[0]
+    if pid in skip:
+        continue
     raw = f.read_text(errors="replace").replace('\\"', '"').replace("\\/", "/")
     # 1) JSON objects describing a unit/floor plan with 1 bed and 1 bath
     for m in re.finditer(ONE, raw):

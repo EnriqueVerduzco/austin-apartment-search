@@ -19,15 +19,16 @@
  },
  "9199332346275216479": {
   "age": "55+",
-  "note": "Heritage Estates at Wells Branch: 55+; $849 A1 may be a lower/income-restricted unit (unverified)"
+  "income": "some",
+  "note": "Heritage Estates at Wells Branch: 55+ senior community; also has income-limited units. Evidence (2026-12-30): https://www.heritageestatesatwellsbranch.com/"
  },
  "9199332346275202772": {
   "income": "all",
   "note": "La Cima: every 1x1 is income-restricted (40%/60% AMI)"
  },
  "9199332346275153670": {
-  "income": "all",
-  "note": "Corazon: affordable community; no market-rate 1x1 listed"
+  "income": "some",
+  "note": "Corazon: mixed-income: market-rate 1x1s from $2,018 plus 60/80% MFI units (was wrongly \"all\"). Evidence (2026-12-30): https://www.corazonatxapartments.com/apartments/tx/austin/affordable"
  },
  "512345176878759": {
   "income": "some",
@@ -96,5 +97,157 @@
  "512674410078724": {
   "income": "all",
   "note": "Park Place at Loyola: every 1x1 is income-restricted (50%/60% AMI)"
+ },
+ "9199332346275185735": {
+  "income": "all",
+  "note": "Bridge at Henley: every priced 1x1 is labelled 'Affordable' (income-restricted Affordable Living program), verified on its site 2026-12-24; a few unlabelled 1x1 plans exist but are unavailable"
+ },
+ "512719100078759": {
+  "income": "all",
+  "note": "Bridge at Mesa Verde: every priced 1x1 is labelled 'Affordable' (income-restricted Affordable Living program), verified on its site 2026-12-24"
+ },
+ "9199332346275153590": {
+  "income": "all",
+  "note": "Bridge at the Kenzie: every priced 1x1 is labelled 'Affordable' (income-restricted Affordable Living program), verified on its site 2026-12-24"
+ },
+ "9199332346275202978": {
+  "income": "all",
+  "note": "Bridge at Heritage Woods: every priced 1x1 is labelled 'Affordable' (income-restricted Affordable Living program), verified on its site 2026-12-24"
+ },
+ "512445500078745": {
+  "income": "all",
+  "note": "SoCo Park: affordable housing community with income restrictions (LIHTC, 60% AMI). Evidence (2026-12-30): https://www.socoapartment.com/affordableliving"
+ },
+ "9199332346275157327": {
+  "income": "all",
+  "note": "The Royce at 8100: every priced 1x1 is labelled \"Affordable\" (income-restricted). Evidence (2026-12-30): https://www.theroyce8100apts.com/models"
+ },
+ "9199332346275204340": {
+  "income": "all",
+  "note": "Cascades at Onion Creek: City of Austin and TDHCA inventories list 264 of 264 units income-restricted; site labels 1x1 plans 60%/80%, so unlabelled plans are restricted too. Evidence (2026-12-30): https://www.cascadesonioncreek.com/models ; https://data.austintexas.gov/d/ifzc-3xz8"
+ },
+ "9199332346275152621": {
+  "income": "some",
+  "note": "Bridge at Southpark Meadows: mixed income: 'designated residences for essential workers in the median income bracket' (45-80% AMI limits); priced 1x1s on /models not labelled affordable. Evidence (2026-12-30): https://www.bridgeatsouthparkmeadows.com/essential-living"
+ },
+ "9199332346275207024": {
+  "income": "some",
+  "note": "Bridge at Tech Crossing: mixed income: 'designated residences for essential workers in the median income bracket'; priced 1x1s unlabelled. Evidence (2026-12-30): https://www.bridgeattechcrossing.com/essential-living"
+ },
+ "512326500078745": {
+  "income": "some",
+  "note": "Bridge at Soco Crossing: mixed income: designated income-limited residences (60-80% AMI); priced 1x1s unlabelled. Evidence (2026-12-30): https://www.bridgeatsococrossing.com/essential-living"
+ },
+ "512918089078726": {
+  "income": "some",
+  "note": "Bridge at Canyon Creek: mixed income: designated essential-worker income-limited residences; 1x1s unlabelled. Official site is bridgeatcanyoncreek.com (old 620canyoncreek.com is bad). Evidence (2026-12-30): https://www.bridgeatcanyoncreek.com/essential-living"
+ },
+ "9199332346275197340": {
+  "income": "some",
+  "note": "Bridge at Davenport Place: mixed income: site has 'Affordable Living' page (no text rendered); RentCafe property-level 'Income restricted' tag; official 1x1 units unlabelled. Official site is bridgeatdavenportplace.com. Evidence (2026-12-30): https://www.bridgeatdavenportplace.com/essential-living"
+ },
+ "512912000578745": {
+  "income": "some",
+  "note": "Agave at South Congress: mixed income: 'designated residences for essential workers in the median income bracket' (80% AMI); priced 1x1s unlabelled. Evidence (2026-12-30): https://www.agavesouthcongress.com/essential-living"
+ },
+ "512345705778759": {
+  "income": "some",
+  "note": "Bent Tree Apartments: mixed income: 'designated residences for essential workers in the median income bracket' (60-80% AMI); listed 1x1 unlabelled. Evidence (2026-12-30): https://www.benttreeaustin.com/essential-living"
+ },
+ "512346469778759": {
+  "income": "some",
+  "note": "Arboretum Oaks: mixed income: 'We offer both market-rate and essential housing options'; restricted plans labelled Affordable. Evidence (2026-12-30): https://www.arboretumoaks.com/essentialhousing"
+ },
+ "9199332346275217736": {
+  "income": "some",
+  "note": "The Amber: mixed income: 'Mixed Income Housing'; AFF units for qualifying households; market 1x1s listed. Evidence (2026-12-30): https://theamberliving.com/floorplans/"
+ },
+ "512448360078744": {
+  "income": "some",
+  "note": "Hillside on Cannon: mixed income: 'Along with market rate rents... households earning 80% or 140%'; not wholly restricted; no 1x1 plans at all. Evidence (2026-12-30): https://www.hillsideoncannon.com/apartments/tx/austin/affordable-housing-program"
+ },
+ "9199332346275221675": {
+  "income": "some",
+  "note": "Citizen House Decker: mixed income: fee notes cite 'affordable units'; .6/.8 suffix plans from $1,172 (inferred 60/80% AMI), unsuffixed plans from $1,393. Evidence (2026-12-30): https://www.greystar.com/citizen-house-decker-austin-tx/p_23206 Plans with .6/.8 suffix are the restricted ones (inferred): never use them as min."
+ },
+ "512218414478728": {
+  "income": "some",
+  "note": "Preserve at Rolling Oaks: mixed income: designated income-limited residences; priced 1x1s unlabelled; official site exists. Evidence (2026-12-30): https://www.preserverollingoaks.com/essential-living"
+ },
+ "9199332346275195794": {
+  "income": "some",
+  "note": "The Haywood: mixed income: 'designated residences for essential workers in the median income bracket'; priced 1x1s unlabelled on official site. Evidence (2026-12-30): https://www.thehaywoodapts.com/essential-living"
+ },
+ "512218067278727": {
+  "income": "some",
+  "note": "The Park at Summers Grove: mixed income: 'designated residences for essential workers in the median income bracket' (60-80% AMI). Evidence (2026-12-30): https://www.parkatsummersgrove.com/essentialliving UNCLEAR: TDHCA (2023 copy) lists 240/240 units restricted; confirm by phone."
+ },
+ "9199332346275145928": {
+  "income": "some",
+  "note": "Tree Apartments: some affordable units (City of Austin inventory: 34/336). Evidence (2026-12-30): https://www.greystar.com/tree-apartments-austin-tx/p_11261"
+ },
+ "9199332346275151682": {
+  "income": "some",
+  "note": "Bell South Shore: some affordable units (City of Austin inventory: 13/500). Evidence (2026-12-30): https://www.bellsouthshore.com/floor-plans/"
+ },
+ "9199332346275151177": {
+  "income": "some",
+  "note": "Camden Lamar Heights: some affordable units (City of Austin inventory: 31/314). Evidence (2026-12-30): https://www.camdenliving.com/apartments/austin-tx/camden-lamar-heights"
+ },
+ "9199332346275170696": {
+  "income": "some",
+  "note": "Camden Rainey Street: some affordable units (City of Austin inventory: 16/326). Evidence (2026-12-30): https://www.camdenliving.com/apartments/austin-tx/camden-rainey-street"
+ },
+ "9199332346275196741": {
+  "income": "some",
+  "note": "Alexan Waterloo: some affordable units (City of Austin inventory: 4/276). Evidence (2026-12-30): https://alexanwaterloo.com/floorplans/"
+ },
+ "9199332346275212124": {
+  "income": "some",
+  "note": "700 River: some affordable units (City of Austin inventory: 23/409). Evidence (2026-12-30): https://700river.com/floorplans/"
+ },
+ "9199332346275161054": {
+  "income": "some",
+  "note": "SYNC at Mueller: some affordable units (City of Austin inventory: 30/301). Evidence (2026-12-30): https://www.syncatmueller.com/models"
+ },
+ "9199332346275185654": {
+  "income": "some",
+  "note": "Flatiron Domain: some affordable units (City of Austin inventory: 31/363). Evidence (2026-12-30): https://flatirondomain.com/floorplans/"
+ },
+ "9199332346275183296": {
+  "income": "some",
+  "note": "Northshore Apartments: some affordable units (City of Austin inventory: 50/439). Evidence (2026-12-30): https://northshoreaustin.com/floorplans/"
+ },
+ "9199332346275153668": {
+  "income": "some",
+  "note": "Lamar Union: some affordable units (City of Austin inventory: 44/441). Evidence (2026-12-30): https://www.lamarunion.com/floorplans"
+ },
+ "9199332346275173923": {
+  "income": "some",
+  "note": "Ella Parkside: some affordable units (City of Austin inventory: 31/309). Evidence (2026-12-30): https://www.ellaparkside.com/floorplans"
+ },
+ "9199332346275192081": {
+  "income": "some",
+  "note": "Korina & Alder at The Grove: some affordable units (City of Austin inventory: 50/373). Evidence (2026-12-30): https://thegroveaptsatx.com/floorplans/"
+ },
+ "9199332346275186027": {
+  "income": "some",
+  "note": "Park at Estancia: some affordable units (City of Austin inventory: 32/320). Evidence (2026-12-30): https://www.parkatestancia.com/austin/park-at-estancia/conventional/"
+ },
+ "9199332346275208871": {
+  "income": "some",
+  "note": "The Met: some affordable units (City of Austin inventory: 21/297). Evidence (2026-12-30): https://themetatx.com/floorplans/"
+ },
+ "9199332346275204447": {
+  "income": "some",
+  "note": "Presidium Waterford: some affordable units (City of Austin inventory: 68/374). Evidence (2026-12-30): https://www.presidiumwaterford.com/floorplans"
+ },
+ "9199332346275192832": {
+  "income": "some",
+  "note": "Sentral East Austin: some affordable units (City of Austin inventory: 20/115). Evidence (2026-12-30): https://www.rentcafe.com/apartments/tx/austin/sentral-east-austin/default.aspx"
+ },
+ "877661062478704": {
+  "income": "some",
+  "note": "MAA South Lamar: some affordable units (City of Austin inventory: 30/298). Evidence (2026-12-30): https://www.maac.com/texas/austin/maa-south-lamar/"
  }
 }

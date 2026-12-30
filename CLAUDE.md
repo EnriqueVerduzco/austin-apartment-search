@@ -42,10 +42,12 @@ To fix a value, append a new check line, with a later `checkedAt` or in a later 
 |---|---|
 | Rebuild everything | `python3 scripts/build.py` |
 | What needs a price check? | `python3 scripts/todo.py` (default: never checked or older than 14 days) |
-| Weekly price refresh | `python3 scripts/todo.py --days 7 --split 4` → 4× `price-checker` with `data/todo/prompt{1..4}.md` → `python3 scripts/build.py` → `python3 scripts/review_checks.py --since <today>` |
+| Price refresh (scheduled Mon + Thu, task `apartment-price-refresh`; use `--days 2`) | `python3 scripts/quick_prices.py --days 7` (no model calls) → `python3 scripts/build.py` → `python3 scripts/todo.py --days 7 --split N` (about 15 per packet, at most 4–5 agents at once) → `price-checker` agents with `data/todo/prompt{N}.md` → `python3 scripts/build.py` → `python3 scripts/review_checks.py --since <today>` |
 | Monthly listing refresh | `listing-refresher` agent (the user may need to clear Cloudflare first) → `scripts/commute.py` → `scripts/todo.py --split N` for new properties |
 | Offline helper (no browser) | `python3 scripts/fetch_sites.py <cache_dir>` then `python3 scripts/extract_site_prices.py <cache_dir>`. This gives candidates only, from about half the sites. Copy only the obviously right ones into a check log with `"method": "script"` |
 | View the map | open `map/index.html`, or run `python3 -m http.server 8765 --directory map` (the `map` entry in `.claude/launch.json`) |
+
+`quick_prices.py` reads the SightMap unit widget or JSON-LD on each last-verified price page and accepts only readings near the last agent check (8% / 3%, check no older than 45 days). Sites that return 403 or have no structured data go to agents; don't try to get around a block. `--backtest` writes nothing. Quick-pass lines have `"method": "script (quick)"`.
 
 ## Commute estimates (private, local-only)
 
@@ -70,9 +72,12 @@ The work address is personal, so it is never in the shared data. This repo is pu
 
 ## EV chargers (ChargePoint)
 
-- `python3 scripts/chargers.py` pulls ChargePoint stations from OpenStreetMap, retrying across Overpass mirrors. It writes `data/sources/chargers.json`, and `pois.py` merges them as the brand "ChargePoint".
-- Private chargers are hidden. "On-site / next door" means within 0.1 mi.
-- The more complete source is the DOE AFDC API, which has port counts, pricing and hours. It was unreachable from this machine (developer.nrel.gov was blocked on 2026-11-28). If it becomes reachable, save its JSON and run `python3 scripts/chargers.py --afdc FILE`. The query URL is in the script header.
+- Source: the DOE AFDC station API, which has port counts, DC-fast counts and hours. It moved from developer.nrel.gov to **developer.nlr.gov** in 2026; the old host no longer resolves. Refresh:
+  `curl -o data/afdc/chargepoint_tx.json "https://developer.nlr.gov/api/alt-fuel-stations/v1.json?api_key=DEMO_KEY&fuel_type=ELEC&state=TX&ev_network=ChargePoint%20Network&status=E&limit=all"`
+  then `python3 scripts/chargers.py --afdc data/afdc/chargepoint_tx.json`, `python3 scripts/pois.py` and `python3 scripts/build.py`.
+- `chargers.py` keeps stations inside the map box and writes `data/sources/chargers.json`; `pois.py` merges them as the brand "ChargePoint".
+- Fallback: `python3 scripts/chargers.py` with no arguments pulls from OpenStreetMap, which is less complete (257 vs 647 stations in Nov 2026).
+- Private chargers and ones whose hours say employee/resident only are hidden. "On-site / next door" means within 0.1 mi. The DOE has no ChargePoint pricing; it's set per site in the ChargePoint app.
 
 ## Google ratings (no API, no key)
 
